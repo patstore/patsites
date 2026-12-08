@@ -3,19 +3,8 @@ import React, { useState, useEffect } from "react";
 import { motion, Variants } from "motion/react";
 import { useMediaQuery } from "usehooks-ts";
 import settings from "@settings";
-import call_for_abstracts from "./images/call_for_abstracts.png";
-import wiss_preise from "./images/wiss_preise.png";
 import { topline } from "@styles";
 import { Button, FlexBox } from "@ui";
-
-const bannerImageCss = (matches: boolean) => ({
-	display: "block",
-	height: matches ? "clamp(48px, 10vw, 120px)" : "auto",
-	width: matches ? "auto" : "100%",
-	maxWidth: "100%",
-	objectFit: "contain" as const,
-	...(matches && { flex: "1 1 0", minWidth: 0 })
-});
 
 export const mediBannerContainer = (isFixed: boolean) =>
 	settings.mq({
@@ -55,8 +44,6 @@ const Banner: React.FC<{ isFixed: boolean }> = ({ isFixed }) => {
 		initializeWithValue: false,
 		defaultValue: true
 	});
-
-	console.log(isVisible);
 
 	useEffect(() => {
 		const handleScroll = () => {
@@ -111,6 +98,7 @@ const Banner: React.FC<{ isFixed: boolean }> = ({ isFixed }) => {
 					maxWidth: "1080px",
 					margin: "0 auto"
 				}}
+				changeToColumn
 			>
 				<FlexBox direction="column" align="start" justify="start">
 					<div
@@ -138,6 +126,7 @@ const Banner: React.FC<{ isFixed: boolean }> = ({ isFixed }) => {
 						Nachwuchsinitiative von DGK und BCD
 					</p>
 					<Button
+						size="large"
 						text="Entdecke die Welt der Koloproktologie"
 						background={settings.colors.white}
 						color={settings.colors.primary}

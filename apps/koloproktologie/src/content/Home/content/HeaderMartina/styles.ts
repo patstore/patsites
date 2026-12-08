@@ -18,37 +18,155 @@ export const headerMartinaContainer = settings.mq({
 export const headerMartinaIntro = settings.mq({
 	position: "relative",
 	width: "100%",
-	maxWidth: "1180px",
+	maxWidth: "960px",
 	margin: "0 auto",
-	padding: ["8px 18px 28px", "12px 24px 32px", "16px 32px 28px"],
 	display: "flex",
+	minHeight: ["80vh"],
 	flexDirection: ["column", "column", "row"] as const,
 	alignItems: ["flex-start", "flex-start", "center"],
-	gap: ["16px", "16px", "28px"]
+	gap: ["18px", "24px", "36px"]
 });
 
-export const headerMartinaIntroImage = {
-	display: "block",
-	width: "100%",
-	minWidth: 0,
+export const headerMartinaIntroText = settings.mq({
+	position: "relative" as const,
 	flex: "1 1 auto",
-	height: "auto"
-};
+	minWidth: 0,
+	width: "100%",
+	// leave room so the logo above the text is fully visible (never cropped)
+	paddingTop: ["120px"],
+	paddingBottom: "60px",
+	h1: {
+		position: "relative" as const,
+		zIndex: 1,
+		maxWidth: "none",
+		margin: "0 0 28px !important",
+		letterSpacing: "0 !important",
+		fontFamily: "Montserrat",
+		fontWeight: 400,
+		fontSize: ["30px !important", "36px !important", "36px !important"],
+		lineHeight: 1.15,
+		color: settings.colors.primary,
+		strong: {
+			display: "block",
+			fontWeight: 700
+		},
+		span: {
+			display: "block"
+		}
+	},
+	h2: {
+		fontSize: ["18px !important", "18px !important", "18px !important"]
+	},
+	hr: {
+		position: "relative" as const,
+		zIndex: 1,
+		border: 0,
+		height: "1px",
+		margin: "0 0 28px",
+		backgroundColor: settings.colors.primary,
+		opacity: 0.8
+	},
+	h2: {
+		position: "relative" as const,
+		zIndex: 1,
+		maxWidth: "none",
+		margin: "0 0 18px !important",
+		letterSpacing: "0 !important",
+		fontFamily: "Montserrat",
+		fontWeight: 400,
+		// fontSize: ["16px", "22px", "24px"],
+		lineHeight: 1.3,
+		color: settings.colors.primary
+	},
+	p: {
+		position: "relative" as const,
+		zIndex: 1,
+		maxWidth: "none",
+		margin: "0 !important",
+		letterSpacing: "0 !important",
+		fontFamily: "Montserrat",
+		fontWeight: 400,
+		fontSize: ["18px"],
+		lineHeight: 1.4,
+		color: settings.colors.darkgrey
+	}
+});
+
+export const headerMartinaIntroLogo = settings.mq({
+	position: "absolute" as const,
+	top: 0,
+	left: 0,
+	width: ["200px", "260px", "340px"],
+	height: "auto",
+	opacity: 0.12,
+	pointerEvents: "none" as const,
+	userSelect: "none" as const,
+	zIndex: 0,
+	transform: "translateX(-20%) translateY(-20%)"
+});
 
 export const headerMartinaProgram = settings.mq({
 	position: "relative" as const,
 	flex: "0 0 auto",
-	alignSelf: ["flex-start", "flex-start", "center"],
+	alignSelf: ["stretch", "stretch", "flex-end"],
 	display: "flex",
-	marginRight: ["0", "0", "0", "36px", "120px"],
-	marginTop: ["0", "0", "60px", "72px"],
-	zIndex: 1,
+	paddingBottom: "60px",
+	flexDirection: "column" as const,
+	gap: ["16px", "16px", "20px"],
+	width: ["auto", "auto", "340px"],
+	zIndex: 1
+});
+
+export const headerMartinaAnnouncement = settings.mq({
+	display: "flex",
+	flexDirection: "column" as const,
+	alignItems: "flex-start",
+	textAlign: "left" as const,
+	backgroundColor: settings.colors.light,
+	// border: `1px solid ${settings.colors.primary}`,
+	borderRadius: "8px",
+	// boxShadow: "0 10px 28px rgba(0, 0, 0, 0.14)",
+	padding: ["18px 18px 16px", "20px 22px 18px", "20px 22px 18px"],
+	width: ["auto", "auto", "300px"],
+	// second box sits slightly offset to the right
+	"&:nth-of-type(even)": {
+		alignSelf: ["stretch", "stretch", "flex-end"],
+		marginLeft: ["24px", "40px", "0"]
+	},
+	h3: {
+		margin: "0 0 8px !important",
+		maxWidth: "none",
+		letterSpacing: "0 !important",
+		fontFamily: "Montserrat",
+		fontWeight: 700,
+		fontSize: ["16px", "17px", "18px"],
+		lineHeight: 1.3,
+		color: settings.colors.primary
+	},
+	p: {
+		margin: "0 !important",
+		maxWidth: "none",
+		letterSpacing: "0 !important",
+		fontFamily: "Montserrat",
+		fontWeight: 400,
+		fontSize: "14px",
+		lineHeight: 1.4,
+		color: settings.colors.darkgrey
+	}
+});
+
+export const headerMartinaAnnouncementButton = {
+	paddingTop: "14px",
+	display: "flex",
 	a: {
 		textDecoration: "none !important",
 		margin: "0 !important"
 	},
-	button: headerButton
-});
+	button: {
+		...headerButton,
+		padding: "8px 18px"
+	}
+};
 
 export const headerMartinaStage = settings.mq({
 	position: "relative",
@@ -131,4 +249,12 @@ export const headerMartinaEventButton = {
 		padding: "8px 22px",
 		fontSize: "14px"
 	}
+};
+
+export const headerMartinaIntroImage = {
+	display: "block",
+	width: "100%",
+	minWidth: 0,
+	flex: "1 1 auto",
+	height: "auto"
 };

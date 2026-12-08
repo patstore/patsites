@@ -45,7 +45,12 @@ const Kongress = () => {
 		if (currentPath.includes("/videos/")) {
 			setShowContent(false);
 		}
+		if (currentPath === "/") {
+			setShow(false);
+		}
 	}, []);
+
+	console.log(showContent);
 
 	const renderedEvent = currentEvents?.upcoming ?? currentEvents?.current;
 
