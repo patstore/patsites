@@ -72,9 +72,56 @@ const Banner: React.FC<{ isFixed: boolean }> = ({ isFixed }) => {
 					{ flexDirection: matches ? "row" : "column", zIndex: 1 }
 				]}
 			>
-				<div css={topline}>Nachwuchsinitiative von DGK und BCD</div>
-				<div>Koloproktologie</div>
-				<div>Next Generation</div>
+				<FlexBox
+					direction="row"
+					align="end"
+					justify="space-between"
+					hasFullWidth
+					styles={{
+						maxWidth: "1080px",
+						margin: "0 auto"
+					}}
+					changeToColumn
+				>
+					<FlexBox
+						direction="column"
+						align="start"
+						justify="start"
+						gap="12px"
+					>
+						<div
+							css={{
+								fontWeight: "bold",
+								fontSize: "24px",
+								color: settings.colors.tertiary
+							}}
+						>
+							Koloproktologie
+						</div>
+						<div
+							css={{
+								fontWeight: "bold",
+								fontSize: "48px",
+								color: "white",
+								lineHeight: "1"
+							}}
+						>
+							Next Generation
+						</div>
+					</FlexBox>
+					<div>
+						<p css={{ color: settings.colors.white }}>
+							Nachwuchsinitiative von DGK und BCD
+						</p>
+						<Button
+							size="large"
+							text="Mehr Informationen über die Initiative"
+							background={settings.colors.white}
+							color={settings.colors.primary}
+							externalLink="https://www.coloproktologen.de/Flyer_Next_Generation_DGK2027.pdf"
+						/>
+					</div>
+				</FlexBox>
 			</div>
 		);
 	}

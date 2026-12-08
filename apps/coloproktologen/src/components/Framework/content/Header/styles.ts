@@ -155,11 +155,11 @@ export const mobileContainer = settings.mq({
 export const mobileMenu = settings.mq({
 	overflow: "hidden",
 	position: "fixed",
-	width: "70vw",
+	width: "90vw",
 	height: "100vh",
 	top: 0,
 	padding: settings.padding.medium,
-	left: "30vw",
+	left: "10vw",
 	backgroundColor: settings.colors.white,
 	border: `1px solid ${settings.colors.grey}`,
 	zIndex: 13
