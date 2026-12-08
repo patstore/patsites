@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generatedAt": "2026-11-19T09:32:58.758Z",
+    "generatedAt": "2026-12-08T09:39:50.912Z",
     "projectId": "H7eK6Fv3cn",
     "moduleCount": 8,
     "states": null,
@@ -2011,7 +2011,7 @@
       "objectId": "wTsHhE9JhW",
       "categories": null,
       "title": "test",
-      "text": "<p>NO to Nordic Combined women. NO to Nordic Combined. The IOC erases Nordic Combined from the Olympics. We are lost for words. We are heartbroken.</p><p>We need some time to process these brutal news. We will be back.</p>",
+      "text": "<p>Nordische Kombination fehlt bei Olympia.</p>",
       "image": "Z3q5sUA4FQ",
       "state": "published",
       "gallery": null,
@@ -2019,11 +2019,11 @@
       "lang": "en",
       "translations": {
         "de-DE": {
-          "text": "<p>Nordische Kombination fehlt bei Olympia</p>",
+          "text": "<p>Nordische Kombination fehlt bei Olympia.</p>",
           "title": "test"
         },
         "en-GB": {
-          "text": "<p>NO to Nordic Combined women. NO to Nordic Combined. The IOC erases Nordic Combined from the Olympics. We are lost for words. We are heartbroken.</p><p>We need some time to process these brutal news. We will be back.</p>",
+          "text": "<p>NO to Nordic Combined women. NO to Nordic Combined. The IOC erases Nordic Combined from the Olympics. We are lost for words. We are heartbroken.</p><p>We need some time to process these brutal news. </p>",
           "title": "test de"
         }
       }
@@ -2234,7 +2234,7 @@
       "categories": [
         "U3wjSalEJZ"
       ],
-      "title": "Maria Gerboth",
+      "title": "Maria Gerboth ",
       "description": null,
       "text": null,
       "image": "2L7qNgJqxO",

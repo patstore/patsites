@@ -17,7 +17,7 @@ export function Home() {
 	return (
 		<>
 			<HomeHero events={events.slice(0, 6)} />
-			<HomeNews news={news.slice(0, 6)} />
+			<HomeNews news={news.slice(0, 8)} />
 			<HomeGallery gallery={gallery} />
 			<HomeAthletes athletes={athletes.slice(0, 20)} />
 			<Footer />

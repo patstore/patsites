@@ -58,7 +58,7 @@ function tweenExpandedOpen(expanded: HTMLElement, open: boolean) {
 
 export function Header() {
 	const navigate = useNavigate();
-	const { language } = useLocalization();
+	const { language, canonicalPath } = useLocalization();
 	const scroll = useOptionalScroll();
 	const navItems = getHeaderNavItems(
 		language,
@@ -70,6 +70,8 @@ export function Header() {
 	const isScrolledRef = useRef(isScrolled);
 	const logoTextRef = useRef<HTMLDivElement>(null);
 	const hasAnimatedLogo = useRef(false);
+	const isHome = canonicalPath === "/";
+	const onHero = isHome && !isScrolled;
 
 	isScrolledRef.current = isScrolled;
 
@@ -113,8 +115,26 @@ export function Header() {
 		};
 	}, [isScrolled]);
 
+	useEffect(() => {
+		const desktop = window.matchMedia("(min-width: 769px)");
+		const closeOnDesktop = () => {
+			if (desktop.matches) {
+				setIsNavOpen(false);
+			}
+		};
+		desktop.addEventListener("change", closeOnDesktop);
+		return () => desktop.removeEventListener("change", closeOnDesktop);
+	}, []);
+
 	return (
-		<header className={styles.site_header}>
+		<header
+			className={
+				styles.site_header +
+				(onHero ? " " + styles.on_hero : "") +
+				(isScrolled ? " " + styles.is_scrolled : "")
+			}
+		>
+			<div className={styles.scroll_bar} aria-hidden />
 			<div className={styles.inner}>
 				<a
 					className={styles.logo}
@@ -140,7 +160,25 @@ export function Header() {
 				</a>
 
 				<div className={styles.nav_cluster}>
-					<nav className={styles.nav} aria-label="Main">
+					<nav className={styles.desktop_nav} aria-label="Main">
+						<ul className={styles.nav_list}>
+							{navItems.map((item) => (
+								<HeaderNavLink
+									key={item.path}
+									item={item}
+									setIsNavOpen={setIsNavOpen}
+								/>
+							))}
+						</ul>
+						<div className={styles.desktop_tools}>
+							<LanguageToggle />
+							<ThemeToggle />
+						</div>
+					</nav>
+					<nav
+						className={styles.nav + " " + styles.mobile_nav}
+						aria-label="Main"
+					>
 						<div
 							className={styles.nav_expanded}
 							aria-hidden={isNavOpen ? undefined : true}

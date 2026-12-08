@@ -29,7 +29,7 @@ export function HomeNews({ news }: { news: EntryRecord[] }) {
 							<Field id="eyebrow">Lies hier die aktuelle</Field>
 						</div>
 						<h2>
-							<span className="border">
+							<span>
 								<Field id="title">NEWS</Field>
 							</span>
 						</h2>
