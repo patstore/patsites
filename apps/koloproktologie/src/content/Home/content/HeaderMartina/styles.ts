@@ -24,7 +24,8 @@ export const headerMartinaIntro = settings.mq({
 	minHeight: ["80vh"],
 	flexDirection: ["column", "column", "row"] as const,
 	alignItems: ["flex-start", "flex-start", "center"],
-	gap: ["18px", "24px", "36px"]
+	gap: ["18px", "24px", "36px"],
+	padding: [settings.padding.small, settings.padding.small, 0]
 });
 
 export const headerMartinaIntroText = settings.mq({
@@ -53,9 +54,6 @@ export const headerMartinaIntroText = settings.mq({
 		span: {
 			display: "block"
 		}
-	},
-	h2: {
-		fontSize: ["18px !important", "18px !important", "18px !important"]
 	},
 	hr: {
 		position: "relative" as const,
@@ -131,7 +129,7 @@ export const headerMartinaAnnouncement = settings.mq({
 	// second box sits slightly offset to the right
 	"&:nth-of-type(even)": {
 		alignSelf: ["stretch", "stretch", "flex-end"],
-		marginLeft: ["24px", "40px", "0"]
+		marginLeft: ["0", "0", "36px"]
 	},
 	h3: {
 		margin: "0 0 8px !important",

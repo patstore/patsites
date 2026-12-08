@@ -3,7 +3,6 @@ import React, { useState, useEffect } from "react";
 import { motion, Variants } from "motion/react";
 import { useMediaQuery } from "usehooks-ts";
 import settings from "@settings";
-import { topline } from "@styles";
 import { Button, FlexBox } from "@ui";
 
 export const mediBannerContainer = (isFixed: boolean) =>
