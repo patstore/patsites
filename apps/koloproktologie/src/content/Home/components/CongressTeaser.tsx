@@ -26,8 +26,8 @@ const formats = [
 	"Fortbildung für Pflegekräfte"
 ];
 
-const CongressTeaser = () => {
-	const [isOpen, setIsOpen] = useState(false);
+const CongressTeaser = ({ isExtended }: { isExtended?: boolean }) => {
+	const [isOpen, setIsOpen] = useState(isExtended ? true : false);
 
 	const handleClick = () => {
 		setIsOpen(!isOpen);
@@ -35,7 +35,7 @@ const CongressTeaser = () => {
 
 	return (
 		<ContentContainer largeBackground={settings.colors.primaryLight}>
-			<div css={{ width: "100%" }}>
+			<div css={{ width: "100%" }} id="preview">
 				<FlexBox direction="row" gap="30px">
 					<div css={{ flex: "1" }}>
 						<h2
@@ -61,11 +61,15 @@ const CongressTeaser = () => {
 								Therapie verändert?
 							</p>
 						</div>
-						<Button
-							text={isOpen ? "Weniger anzeigen" : "Weiter lesen"}
-							size="medium"
-							onClick={handleClick}
-						/>
+						{!isExtended && (
+							<Button
+								text={
+									isOpen ? "Weniger anzeigen" : "Weiter lesen"
+								}
+								size="medium"
+								onClick={handleClick}
+							/>
+						)}
 					</div>
 				</FlexBox>
 

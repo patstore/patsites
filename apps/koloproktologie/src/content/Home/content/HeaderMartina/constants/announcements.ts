@@ -11,7 +11,7 @@ export const headerMartinaAnnouncements: HeaderMartinaAnnouncementContent[] = [
 		title: "Vorschau Koloproktologen Kongress 2027",
 		text: "Erfahren Sie mehr über die Themenschwerpunkte.",
 		buttonText: "zur Programmvorschau",
-		internalLink: "/aktivitaeten/kongress"
+		internalLink: "/aktivitaeten/kongress#preview"
 	},
 	{
 		title: "Next Generation",

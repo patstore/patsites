@@ -66,7 +66,7 @@ const Kongress: React.FC = () => {
 			</ContentContainer>
 			<PreviewWrapper>
 				<Preview>
-					<CongressTeaser />
+					<CongressTeaser isExtended />
 				</Preview>
 				<Default>
 					{currentEvents?.upcoming && (
