@@ -41,7 +41,9 @@ const HeaderMartina = () => {
 							<h1>
 								<strong>Impulse.</strong>
 								<strong>Perspektiven.</strong>
-								<span>Ein gemeinsames Programm.</span>
+								<span css={{ fontSize: "36px !important" }}>
+									Ein gemeinsames Programm.
+								</span>
 							</h1>
 							<hr />
 							<h2

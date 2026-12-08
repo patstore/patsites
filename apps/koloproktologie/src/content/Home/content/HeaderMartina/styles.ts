@@ -44,8 +44,8 @@ export const headerMartinaIntroText = settings.mq({
 		letterSpacing: "0 !important",
 		fontFamily: "Montserrat",
 		fontWeight: 400,
-		fontSize: ["30px !important", "36px !important", "36px !important"],
-		lineHeight: 1.15,
+		fontSize: ["42px !important", "42px !important", "60px !important"],
+		lineHeight: ["48px", "48px", "66px"],
 		color: settings.colors.primary,
 		strong: {
 			display: "block",
@@ -110,6 +110,7 @@ export const headerMartinaProgram = settings.mq({
 	display: "flex",
 	paddingBottom: "60px",
 	flexDirection: "column" as const,
+	alignItems: ["stretch", "stretch", "flex-end"],
 	gap: ["16px", "16px", "20px"],
 	width: ["auto", "auto", "340px"],
 	zIndex: 1
@@ -127,10 +128,10 @@ export const headerMartinaAnnouncement = settings.mq({
 	padding: ["18px 18px 16px", "20px 22px 18px", "20px 22px 18px"],
 	width: ["auto", "auto", "300px"],
 	// second box sits slightly offset to the right
-	"&:nth-of-type(even)": {
-		alignSelf: ["stretch", "stretch", "flex-end"],
-		marginLeft: ["0", "0", "36px"]
-	},
+	// "&:nth-of-type(even)": {
+	// 	alignSelf: ["stretch", "stretch", "flex-end"],
+	// 	marginLeft: ["0", "0", "36px"]
+	// },
 	h3: {
 		margin: "0 0 8px !important",
 		maxWidth: "none",

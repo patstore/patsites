@@ -204,7 +204,7 @@ const CongressTeaser = ({ isExtended }: { isExtended?: boolean }) => {
 								</p>
 								<p>
 									Erleben Sie einen praxisnahen Kongress und
-									erweitern Sie Ihr Fachwissen: mit wertvollen
+									erweitern Sie Ihr Fachwissen mit wertvollen
 									Impulsen für das gesamte Behandlungsteam.
 								</p>
 							</div>

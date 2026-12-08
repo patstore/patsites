@@ -3,9 +3,7 @@ import React, { useState, useEffect } from "react";
 import { motion, Variants } from "motion/react";
 import { useMediaQuery } from "usehooks-ts";
 import settings from "@settings";
-import call_for_abstracts from "./images/call_for_abstracts.png";
-import wiss_preise from "./images/wiss_preise.png";
-import { difference } from "lodash-es";
+import { Button, FlexBox } from "@ui";
 
 export const mediBannerContainer = (isFixed: boolean) =>
 	settings.mq({
@@ -22,15 +20,6 @@ export const mediBannerContainer = (isFixed: boolean) =>
 		boxShadow: isFixed ? "0 2px 5px rgba(0,0,0,.4)" : "none",
 		gap: "12px"
 	});
-
-const bannerImageCss = (matches: boolean) => ({
-	display: "block",
-	height: matches ? "clamp(48px, 10vw, 120px)" : "auto",
-	width: matches ? "auto" : "100%",
-	maxWidth: "100%",
-	objectFit: "contain" as const,
-	...(matches && { flex: "1 1 0", minWidth: 0 })
-});
 
 const bannerVariants = {
 	visible: {
@@ -49,11 +38,11 @@ const bannerVariants = {
 
 const Banner: React.FC<{ isFixed: boolean }> = ({ isFixed }) => {
 	const [isVisible, setIsVisible] = useState(true);
+	const [formerScrollY, setFormerScrollY] = useState(0);
 	const matches = useMediaQuery("(min-width: 768px)", {
 		initializeWithValue: false,
 		defaultValue: true
 	});
-	const [formerScrollY, setFormerScrollY] = useState(0);
 
 	useEffect(() => {
 		const handleScroll = () => {
@@ -70,7 +59,7 @@ const Banner: React.FC<{ isFixed: boolean }> = ({ isFixed }) => {
 		return () => window.removeEventListener("scroll", handleScroll, false);
 	}, [isVisible, formerScrollY]);
 
-	if (new Date() > new Date("2026-10-25")) {
+	if (new Date() > new Date("2027-03-18")) {
 		return null;
 	}
 
@@ -82,25 +71,56 @@ const Banner: React.FC<{ isFixed: boolean }> = ({ isFixed }) => {
 					{ flexDirection: matches ? "row" : "column", zIndex: 1 }
 				]}
 			>
-				<img
-					src={call_for_abstracts}
-					alt="Call for Abstracts"
-					css={bannerImageCss(matches)}
-					style={{ cursor: "pointer" }}
-					onClick={() =>
-						window.open(
-							"https://www.koloproktologen-kongress.de/abstracteinreichung.php",
-							"_blank"
-						)
-					}
-				/>
-				{matches && (
-					<img
-						src={wiss_preise}
-						alt="Wiss Preise"
-						css={bannerImageCss(matches)}
-					/>
-				)}
+				<FlexBox
+					direction="row"
+					align="end"
+					justify="space-between"
+					hasFullWidth
+					styles={{
+						maxWidth: "1080px",
+						margin: "0 auto"
+					}}
+					changeToColumn
+				>
+					<FlexBox
+						direction="column"
+						align="start"
+						justify="start"
+						gap="12px"
+					>
+						<div
+							css={{
+								fontWeight: "bold",
+								fontSize: "24px",
+								color: settings.colors.secondary
+							}}
+						>
+							Koloproktologie
+						</div>
+						<div
+							css={{
+								fontWeight: "bold",
+								fontSize: "48px",
+								color: "white",
+								lineHeight: "1"
+							}}
+						>
+							Next Generation
+						</div>
+					</FlexBox>
+					<div>
+						<p css={{ color: settings.colors.white }}>
+							Nachwuchsinitiative von DGK und BCD
+						</p>
+						<Button
+							size="large"
+							text="Mehr Informationen über die Initiative"
+							background={settings.colors.white}
+							color={settings.colors.primary}
+							externalLink="https://www.coloproktologen.de/Flyer_Next_Generation_DGK2027.pdf"
+						/>
+					</div>
+				</FlexBox>
 			</div>
 		);
 	}
@@ -109,30 +129,61 @@ const Banner: React.FC<{ isFixed: boolean }> = ({ isFixed }) => {
 		<motion.div
 			css={[
 				mediBannerContainer(isFixed),
-				{ left: "50%", flexDirection: matches ? "row" : "column" }
+				{ left: "50%", flexDirection: matches ? "row" : "column" },
+				// Not shown on mobile: there the banner lives in the mobile menu
+				settings.mq({
+					display: ["none", "none", "none", "flex", "flex"]
+				})
 			]}
 			initial="visible"
 			variants={bannerVariants as Variants}
 			animate={isVisible ? "visible" : "hidden"}
 		>
-			<img
-				src={call_for_abstracts}
-				alt="Call for Abstracts"
-				css={[bannerImageCss(matches), { cursor: "pointer" }]}
-				onClick={() =>
-					window.open(
-						"https://www.koloproktologen-kongress.de/abstracteinreichung.php",
-						"_blank"
-					)
-				}
-			/>
-			{matches && (
-				<img
-					src={wiss_preise}
-					alt="Wiss Preise"
-					css={bannerImageCss(matches)}
-				/>
-			)}
+			<FlexBox
+				direction="row"
+				align="end"
+				justify="space-between"
+				hasFullWidth
+				styles={{
+					maxWidth: "1080px",
+					margin: "0 auto"
+				}}
+				changeToColumn
+			>
+				<FlexBox direction="column" align="start" justify="start">
+					<div
+						css={{
+							fontWeight: "bold",
+							fontSize: "24px",
+							color: settings.colors.secondary
+						}}
+					>
+						Koloproktologie
+					</div>
+					<div
+						css={{
+							fontWeight: "bold",
+							fontSize: "48px",
+							color: "white",
+							lineHeight: "1"
+						}}
+					>
+						Next Generation
+					</div>
+				</FlexBox>
+				<div>
+					<p css={{ color: settings.colors.white }}>
+						Nachwuchsinitiative von DGK und BCD
+					</p>
+					<Button
+						size="large"
+						text="Mehr Informationen über die Initiative"
+						background={settings.colors.white}
+						color={settings.colors.primary}
+						externalLink="https://www.coloproktologen.de/Flyer_Next_Generation_DGK2027.pdf"
+					/>
+				</div>
+			</FlexBox>
 		</motion.div>
 	);
 };

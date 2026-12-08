@@ -23,7 +23,6 @@ const Home: React.FC = () => {
 		<Layout>
 			<HeaderMartina />
 			<HeadBanner borderBottom />
-			<Banner isFixed={false} />
 			<PreviewWrapper>
 				<Preview>
 					<CongressTeaser />
