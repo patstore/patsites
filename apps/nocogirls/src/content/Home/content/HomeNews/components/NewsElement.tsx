@@ -16,28 +16,47 @@ function formatNewsDate(value: string | null | undefined, language: string) {
 	);
 }
 
-export function NewsElement({ news }: { news: EntryRecord }) {
+export function NewsElement({
+	news,
+	open,
+	onOpen
+}: {
+	news: EntryRecord;
+	open: boolean;
+	onOpen: (news: EntryRecord) => void;
+}) {
 	const resolveImage = useResolveImage();
 	const { language } = useLocalization();
 	const src = news.image ? resolveImage(news.image) : undefined;
 	const formattedDate = formatNewsDate(news.date, language);
 
 	return (
-		<div className={styles.news_element}>
+		<div
+			className={styles.news_element}
+			role="button"
+			tabIndex={0}
+			aria-haspopup="dialog"
+			aria-expanded={open}
+			onClick={() => onOpen(news)}
+			onKeyDown={(event) => {
+				if (event.key === "Enter" || event.key === " ") {
+					event.preventDefault();
+					onOpen(news);
+				}
+			}}
+		>
 			{src ? (
 				<div className={styles.news_element_image}>
 					<img src={src} alt={news.title ?? ""} />
 				</div>
 			) : null}
 			<div className={styles.news_element_content}>
+				<h3>{news.title}</h3>
 				{formattedDate ? (
 					<div className={styles.news_element_date}>
 						{formattedDate}
 					</div>
 				) : null}
-				<h3>{news.title}</h3>
-				<div className={styles.news_element_divider} />
-				<div dangerouslySetInnerHTML={{ __html: news.text ?? "" }} />
 			</div>
 		</div>
 	);

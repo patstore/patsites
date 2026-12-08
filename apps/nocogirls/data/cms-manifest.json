@@ -54,6 +54,24 @@
         }
       }
     },
+    "/gallery/{-$imageId}": {
+      "Gallery": {
+        "type": "section",
+        "label": "Gallery",
+        "content": {
+          "eyebrow": {
+            "type": "text",
+            "label": "Eyebrow",
+            "default": ""
+          },
+          "title": {
+            "type": "text",
+            "label": "Title",
+            "default": ""
+          }
+        }
+      }
+    },
     "/": {
       "home-athletes": {
         "type": "section",

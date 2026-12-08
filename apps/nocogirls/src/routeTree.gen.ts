@@ -16,11 +16,13 @@ import { Route as Char123LangChar125RouteRouteImport } from './routes/{-$lang}/r
 import { Route as ApiPreviewRouteImport } from './routes/api/preview'
 import { Route as AthletesIndexRouteImport } from './routes/athletes/index'
 import { Route as AthletesSlugRouteImport } from './routes/athletes/$slug'
+import { Route as GalleryChar123ImageIdChar125RouteImport } from './routes/gallery/{-$imageId}'
 import { Route as Char123LangChar125IndexRouteImport } from './routes/{-$lang}/index'
 import { Route as Char123LangChar125AboutRouteImport } from './routes/{-$lang}/about'
 import { Route as Char123LangChar125DatenschutzRouteImport } from './routes/{-$lang}/datenschutz'
 import { Route as Char123LangChar125AthletesIndexRouteImport } from './routes/{-$lang}/athletes/index'
 import { Route as Char123LangChar125AthletesSlugRouteImport } from './routes/{-$lang}/athletes/$slug'
+import { Route as Char123LangChar125GalleryChar123ImageIdChar125RouteImport } from './routes/{-$lang}/gallery/{-$imageId}'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -57,6 +59,12 @@ const AthletesSlugRoute = AthletesSlugRouteImport.update({
   path: '/athletes/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GalleryChar123ImageIdChar125Route =
+  GalleryChar123ImageIdChar125RouteImport.update({
+    id: '/gallery/{-$imageId}',
+    path: '/gallery/{-$imageId}',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const Char123LangChar125IndexRoute = Char123LangChar125IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -85,6 +93,12 @@ const Char123LangChar125AthletesSlugRoute =
     path: '/athletes/$slug',
     getParentRoute: () => Char123LangChar125RouteRoute,
   } as any)
+const Char123LangChar125GalleryChar123ImageIdChar125Route =
+  Char123LangChar125GalleryChar123ImageIdChar125RouteImport.update({
+    id: '/gallery/{-$imageId}',
+    path: '/gallery/{-$imageId}',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -93,11 +107,13 @@ export interface FileRoutesByFullPath {
   '/datenschutz': typeof DatenschutzRoute
   '/api/preview': typeof ApiPreviewRoute
   '/athletes/$slug': typeof AthletesSlugRoute
+  '/gallery/{-$imageId}': typeof GalleryChar123ImageIdChar125Route
   '/{-$lang}/about': typeof Char123LangChar125AboutRoute
   '/{-$lang}/datenschutz': typeof Char123LangChar125DatenschutzRoute
   '/athletes/': typeof AthletesIndexRoute
   '/{-$lang}/': typeof Char123LangChar125IndexRoute
   '/{-$lang}/athletes/$slug': typeof Char123LangChar125AthletesSlugRoute
+  '/{-$lang}/gallery/{-$imageId}': typeof Char123LangChar125GalleryChar123ImageIdChar125Route
   '/{-$lang}/athletes/': typeof Char123LangChar125AthletesIndexRoute
 }
 export interface FileRoutesByTo {
@@ -106,11 +122,13 @@ export interface FileRoutesByTo {
   '/datenschutz': typeof DatenschutzRoute
   '/api/preview': typeof ApiPreviewRoute
   '/athletes/$slug': typeof AthletesSlugRoute
+  '/gallery/{-$imageId}': typeof GalleryChar123ImageIdChar125Route
   '/{-$lang}/about': typeof Char123LangChar125AboutRoute
   '/{-$lang}/datenschutz': typeof Char123LangChar125DatenschutzRoute
   '/athletes': typeof AthletesIndexRoute
   '/{-$lang}': typeof Char123LangChar125IndexRoute
   '/{-$lang}/athletes/$slug': typeof Char123LangChar125AthletesSlugRoute
+  '/{-$lang}/gallery/{-$imageId}': typeof Char123LangChar125GalleryChar123ImageIdChar125Route
   '/{-$lang}/athletes': typeof Char123LangChar125AthletesIndexRoute
 }
 export interface FileRoutesById {
@@ -121,11 +139,13 @@ export interface FileRoutesById {
   '/datenschutz': typeof DatenschutzRoute
   '/api/preview': typeof ApiPreviewRoute
   '/athletes/$slug': typeof AthletesSlugRoute
+  '/gallery/{-$imageId}': typeof GalleryChar123ImageIdChar125Route
   '/{-$lang}/about': typeof Char123LangChar125AboutRoute
   '/{-$lang}/datenschutz': typeof Char123LangChar125DatenschutzRoute
   '/athletes/': typeof AthletesIndexRoute
   '/{-$lang}/': typeof Char123LangChar125IndexRoute
   '/{-$lang}/athletes/$slug': typeof Char123LangChar125AthletesSlugRoute
+  '/{-$lang}/gallery/{-$imageId}': typeof Char123LangChar125GalleryChar123ImageIdChar125Route
   '/{-$lang}/athletes/': typeof Char123LangChar125AthletesIndexRoute
 }
 export interface FileRouteTypes {
@@ -137,11 +157,13 @@ export interface FileRouteTypes {
     | '/datenschutz'
     | '/api/preview'
     | '/athletes/$slug'
+    | '/gallery/{-$imageId}'
     | '/{-$lang}/about'
     | '/{-$lang}/datenschutz'
     | '/athletes/'
     | '/{-$lang}/'
     | '/{-$lang}/athletes/$slug'
+    | '/{-$lang}/gallery/{-$imageId}'
     | '/{-$lang}/athletes/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -150,11 +172,13 @@ export interface FileRouteTypes {
     | '/datenschutz'
     | '/api/preview'
     | '/athletes/$slug'
+    | '/gallery/{-$imageId}'
     | '/{-$lang}/about'
     | '/{-$lang}/datenschutz'
     | '/athletes'
     | '/{-$lang}'
     | '/{-$lang}/athletes/$slug'
+    | '/{-$lang}/gallery/{-$imageId}'
     | '/{-$lang}/athletes'
   id:
     | '__root__'
@@ -164,11 +188,13 @@ export interface FileRouteTypes {
     | '/datenschutz'
     | '/api/preview'
     | '/athletes/$slug'
+    | '/gallery/{-$imageId}'
     | '/{-$lang}/about'
     | '/{-$lang}/datenschutz'
     | '/athletes/'
     | '/{-$lang}/'
     | '/{-$lang}/athletes/$slug'
+    | '/{-$lang}/gallery/{-$imageId}'
     | '/{-$lang}/athletes/'
   fileRoutesById: FileRoutesById
 }
@@ -179,6 +205,7 @@ export interface RootRouteChildren {
   DatenschutzRoute: typeof DatenschutzRoute
   ApiPreviewRoute: typeof ApiPreviewRoute
   AthletesSlugRoute: typeof AthletesSlugRoute
+  GalleryChar123ImageIdChar125Route: typeof GalleryChar123ImageIdChar125Route
   AthletesIndexRoute: typeof AthletesIndexRoute
 }
 
@@ -233,6 +260,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AthletesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/gallery/{-$imageId}': {
+      id: '/gallery/{-$imageId}'
+      path: '/gallery/{-$imageId}'
+      fullPath: '/gallery/{-$imageId}'
+      preLoaderRoute: typeof GalleryChar123ImageIdChar125RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/{-$lang}/': {
       id: '/{-$lang}/'
       path: '/'
@@ -268,6 +302,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LangChar125AthletesSlugRouteImport
       parentRoute: typeof Char123LangChar125RouteRoute
     }
+    '/{-$lang}/gallery/{-$imageId}': {
+      id: '/{-$lang}/gallery/{-$imageId}'
+      path: '/gallery/{-$imageId}'
+      fullPath: '/{-$lang}/gallery/{-$imageId}'
+      preLoaderRoute: typeof Char123LangChar125GalleryChar123ImageIdChar125RouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
   }
 }
 
@@ -276,6 +317,7 @@ interface Char123LangChar125RouteRouteChildren {
   Char123LangChar125DatenschutzRoute: typeof Char123LangChar125DatenschutzRoute
   Char123LangChar125IndexRoute: typeof Char123LangChar125IndexRoute
   Char123LangChar125AthletesSlugRoute: typeof Char123LangChar125AthletesSlugRoute
+  Char123LangChar125GalleryChar123ImageIdChar125Route: typeof Char123LangChar125GalleryChar123ImageIdChar125Route
   Char123LangChar125AthletesIndexRoute: typeof Char123LangChar125AthletesIndexRoute
 }
 
@@ -285,6 +327,8 @@ const Char123LangChar125RouteRouteChildren: Char123LangChar125RouteRouteChildren
     Char123LangChar125DatenschutzRoute: Char123LangChar125DatenschutzRoute,
     Char123LangChar125IndexRoute: Char123LangChar125IndexRoute,
     Char123LangChar125AthletesSlugRoute: Char123LangChar125AthletesSlugRoute,
+    Char123LangChar125GalleryChar123ImageIdChar125Route:
+      Char123LangChar125GalleryChar123ImageIdChar125Route,
     Char123LangChar125AthletesIndexRoute: Char123LangChar125AthletesIndexRoute,
   }
 
@@ -300,6 +344,7 @@ const rootRouteChildren: RootRouteChildren = {
   DatenschutzRoute: DatenschutzRoute,
   ApiPreviewRoute: ApiPreviewRoute,
   AthletesSlugRoute: AthletesSlugRoute,
+  GalleryChar123ImageIdChar125Route: GalleryChar123ImageIdChar125Route,
   AthletesIndexRoute: AthletesIndexRoute,
 }
 export const routeTree = rootRouteImport

@@ -1,4 +1,4 @@
-import { isSamePagePath, useLocalization } from "@repo/core";
+import { canonicalPagePath, useLocalization } from "@repo/core";
 import { useNavigate } from "@tanstack/react-router";
 import { siteLocalization, toLocalizedHref } from "@provider";
 import type { HeaderNavItem } from "../constants/nav";
@@ -14,7 +14,11 @@ export function HeaderNavLink({
 	const navigate = useNavigate();
 	const { pathname, language } = useLocalization();
 	const itemPath = toLocalizedHref(item.path, language);
-	const isActive = isSamePagePath(pathname, item.path, siteLocalization);
+	const currentPath = canonicalPagePath(pathname, siteLocalization);
+	const targetPath = canonicalPagePath(item.path, siteLocalization);
+	const isActive =
+		currentPath === targetPath ||
+		(targetPath !== "/" && currentPath.startsWith(`${targetPath}/`));
 
 	return (
 		<li

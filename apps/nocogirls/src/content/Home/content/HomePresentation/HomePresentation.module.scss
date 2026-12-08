@@ -1,2 +1,8 @@
 .home_presentation {
+	p {
+		font-size: calc(24px + 0.6vw);
+		line-height: 1.2;
+		color: var(--color-text);
+		text-indent: 60px;
+	}
 }

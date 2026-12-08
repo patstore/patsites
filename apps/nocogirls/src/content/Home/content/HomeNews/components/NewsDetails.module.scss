@@ -1,0 +1,149 @@
+.backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 40;
+	background: rgba(23, 20, 17, 0.4);
+	opacity: 1;
+	transition: opacity 0.3s ease-out;
+
+	&[aria-hidden="true"] {
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		transition-duration: 0.01ms;
+	}
+}
+
+.panel {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 41;
+	display: flex;
+	flex-direction: column;
+	width: 40%;
+	max-width: 480px;
+	height: 100vh;
+	height: 100dvh;
+	margin: 0;
+	overflow-x: hidden;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	background: var(--bg);
+	color: var(--text);
+	border-right: 1px solid var(--border);
+	transform: translateX(0);
+	transition: transform 0.3s ease-out;
+
+	&[aria-hidden="true"] {
+		pointer-events: none;
+		transform: translateX(-100%);
+	}
+
+	@media (max-width: 768px) {
+		width: 90%;
+		max-width: 90%;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		transition-duration: 0.01ms;
+	}
+}
+
+.toolbar {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	display: flex;
+	justify-content: flex-end;
+	padding: 18px 18px var(--space-md);
+	background: var(--bg);
+
+	button:focus-visible {
+		outline: 1px solid var(--border);
+		outline-offset: 3px;
+	}
+}
+
+.body {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-lg);
+	padding: 0 18px 32px;
+}
+
+.title {
+	margin: 0;
+	font-size: clamp(1.5rem, 2vw, 2rem);
+	font-weight: 500;
+	line-height: 1.15;
+	letter-spacing: -0.03em;
+}
+
+.image {
+	width: 100%;
+	aspect-ratio: 16 / 9;
+
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+}
+
+.date {
+	font-size: var(--font-size-xs);
+	font-weight: 500;
+	color: var(--grey);
+}
+
+.text {
+	margin: 0;
+	font-size: var(--font-size-md);
+	line-height: 1.7;
+
+	p {
+		margin: 0 0 var(--space-md);
+	}
+
+	p:last-child {
+		margin-bottom: 0;
+	}
+}
+
+.event {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-md);
+	padding-top: var(--space-lg);
+	border-top: 1px solid var(--border);
+}
+
+.event_label {
+	font-size: var(--font-size-xs);
+	font-weight: 600;
+	letter-spacing: 1.2px;
+	text-transform: uppercase;
+	color: var(--grey);
+}
+
+.event_title {
+	margin: 0;
+	font-size: var(--font-size-lg);
+	font-weight: 500;
+	line-height: 1.2;
+}
+
+.event_dates {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-sm);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: var(--font-size-xs);
+	font-weight: 500;
+	color: var(--grey);
+}

@@ -1,55 +1,55 @@
 .home_hero {
 	position: relative;
-	background-color: #f0f0f0;
-	padding: 20px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 	height: 100vh;
-	width: 100vw;
+	width: 100%;
 	overflow: hidden;
-	@media (max-width: 768px) {
-		height: 66vh;
-	}
-	.hero_content {
-		position: absolute;
-		bottom: 12%;
-		left: 2%;
-		padding: 6px;
-	}
+	background-color: #1a1a1a;
+	background-image: url("./images/5H2A8754.jpg");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
 
-	.hero_event {
-		height: 100%;
-		width: 100%;
-	}
-
-	.hero_image {
+	&::before {
+		content: "";
 		position: absolute;
 		inset: 0;
-		background-size: cover;
-		background-position: center;
-		background-repeat: no-repeat;
+		background: rgba(0, 0, 0, 0.32);
 		pointer-events: none;
 	}
 
-	.hero_image_overlay {
+	&::after {
+		content: "";
 		position: absolute;
 		inset: 0;
-		background-color: rgba(0, 0, 0, 0.12);
+		background: linear-gradient(
+			to bottom,
+			rgba(0, 0, 0, 0.45) 0%,
+			rgba(0, 0, 0, 0.18) 10%,
+			rgba(0, 0, 0, 0) 28%
+		);
+		pointer-events: none;
 	}
 
-	h2 {
-		font-size: calc(18px + 3vw);
+	@media (max-width: 768px) {
+		height: 66vh;
 	}
 
-	.hero_event_title_phrase {
-		display: inline-block;
-		white-space: nowrap;
-		overflow: hidden;
-		animation: marquee 10s linear infinite;
-		margin: 0 3px;
-		background-color: var(--bg-elevated);
-		padding: 4px 8px;
-		border: 2px solid var(--dark);
-	}
-	p {
+	h1 {
 		position: relative;
+		z-index: 1;
+		margin: 0;
+		color: #ffffff;
+		text-align: center;
+		font-size: calc(24px + 4.2vw);
+		font-weight: 500;
+		line-height: 0.9;
+		letter-spacing: -0.045em;
+
+		span {
+			display: block;
+		}
 	}
 }

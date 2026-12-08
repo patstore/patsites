@@ -2,6 +2,7 @@ export type CategoryRecord = {
 	objectId: string;
 	title?: string | null;
 	image?: string | null;
+	categories?: string[] | null;
 };
 
 export type EntryRecord = {
@@ -12,6 +13,9 @@ export type EntryRecord = {
 	state?: string | null;
 	date?: string | null;
 	lang?: string | null;
+	/** Related event id, when the entry is linked to one. */
+	event?: string | { objectId?: string | null } | null;
+	categories?: string[] | null;
 };
 
 export type EventRecord = {
@@ -21,6 +25,7 @@ export type EventRecord = {
 	image?: string | null;
 	state?: string | null;
 	dates?: unknown[] | null;
+	categories?: string[] | null;
 };
 
 export type ImageRecord = {

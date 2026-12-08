@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef } from "react";
 import { ArrowRight } from "lucide-react";
-import { Field, Section, useOptionalScroll } from "@repo/core";
+import { Field, Section, useLocalization, useOptionalScroll } from "@repo/core";
+import { useNavigate } from "@tanstack/react-router";
+import { toLocalizedHref } from "@provider";
 import type { ImageRecord } from "@types";
 import { imageSrc } from "@ui";
 import styles from "./HomeGallery.module.scss";
@@ -96,7 +98,10 @@ function laneTranslate(
 }
 
 export function HomeGallery({ gallery }: HomeGalleryProps) {
+	const navigate = useNavigate();
+	const { language } = useLocalization();
 	const scroll = useOptionalScroll();
+	const galleryHref = toLocalizedHref("/gallery", language);
 	const galleryArray = useMemo(
 		() => gallery.filter((image) => image.active),
 		[gallery]
@@ -168,7 +173,11 @@ export function HomeGallery({ gallery }: HomeGalleryProps) {
 							</span>
 						</h2>
 					</div>
-					<button className="button" type="button">
+					<button
+						className="button"
+						type="button"
+						onClick={() => void navigate({ href: galleryHref })}
+					>
 						<Field id="button">Zur Galerie</Field>
 						<ArrowRight size={12} />
 					</button>
