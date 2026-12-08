@@ -11,7 +11,7 @@ import {
 } from "@ui";
 import settings from "@settings";
 import { useGetEvent, getCurrentEvents, useCollection } from "@provider";
-import { EventClass, DownloadClass } from "@data";
+import { DownloadClass } from "@data";
 import { topline } from "../../styles/styles";
 import KongressArchive from "./components/KongressArchive";
 import CongressArticle from "./components/CongressArticle";

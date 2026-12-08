@@ -1,8 +1,6 @@
 import { Button, ContentContainer, Divider, FlexBox } from "@ui";
 import { useState } from "react";
 import {
-	congressFact,
-	congressFacts,
 	congressLead,
 	congressProgram,
 	programFormats,
@@ -15,14 +13,16 @@ import { topline } from "@styles";
 const formats = [
 	"Hauptsitzungen",
 	"Freie Vorträge",
-	"Praxisseminare",
-	"ePoster",
-	"Grundkurs (Hybrid)",
-	"Aufbaukurs",
-	"Beckenbodensonographie",
-	"Anorektale Endosonographie",
+	"Modulkurs (1-4)",
+	"Einsteiger-Kurs",
+	"Anale Dysplasie und HRA",
+	"Junge Koloproktologie",
+	"Grundkurs (Hybrid) Aufbaukurs",
+	"Beckenboden interdisziplinär",
+	"Anorektale Endosonographie und Beckenbodensonographie",
 	"Proktologische Dermatologie",
-	"Berufspolitik",
+	"Berufspolitisches Seminar",
+	"ePoster",
 	"Fortbildung für Pflegekräfte"
 ];
 
@@ -95,20 +95,15 @@ const CongressTeaser = () => {
 									}}
 								>
 									<p>
-										Ein besonderer Schwerpunkt liegt auf dem{" "}
-										<strong>Hämorrhoidalleiden</strong> und
-										den Empfehlungen der aktuellen
-										Leitlinie: Welche Beschwerden lassen
-										sich konservativ behandeln? Wann ist ein
-										operativer Eingriff sinnvoll? Und welche
-										Verfahren versprechen langfristig gute
-										Ergebnisse?
-									</p>
-									<p>
-										Erleben Sie einen praxisnahen Kongress
-										und erweitern Sie Ihr Fachwissen: mit
-										wertvollen Impulsen für das gesamte
-										Behandlungsteam.
+										Am Beispiel des{" "}
+										<strong>Hämorrhoidalleiden</strong>{" "}
+										zeigt das Kongressprogramm, was die
+										Empfehlungen der aktuellen Leitlinie für
+										die Praxis bedeuten. Welche Beschwerden
+										lassen sich konservativ behandeln? Wann
+										ist ein operativer Eingriff sinnvoll?
+										Und welche Verfahren versprechen
+										langfristig gute Ergebnisse?
 									</p>
 								</div>
 							</div>
@@ -128,11 +123,11 @@ const CongressTeaser = () => {
 										Hämorrhoidalleiden & aktuelle Leitlinie
 									</h4>
 									<p>
-										Welche Beschwerden lassen sich ohne
-										Operation gut behandeln, wann ist ein
-										Eingriff sinnvoll und welche Verfahren
-										versprechen langfristig die besten
-										Ergebnisse?
+										Das wissenschaftliche Programm stellt
+										die aktuelle Leitlinie vor, erläutert
+										die wissenschaftlichen Grundlagen ihrer
+										Empfehlungen und ordnet sie für den
+										Behandlungsalltag ein.
 									</p>
 								</div>
 								<div css={programTopic}>
@@ -173,31 +168,40 @@ const CongressTeaser = () => {
 								</ul>
 								<Divider showLine={false} />
 								<p>
-									Neben wissenschaftlichen Hauptsitzungen und
-									freien Vorträgen bietet der Kongress
-									praxisorientierte Seminare, vom
-									koloproktologischen Grundkurs im
-									Hybrid-Format (vor Ort und im Live-Stream)
-									über Aufbaukurs und interdisziplinäre
-									Angebote bis hin zu berufspolitischen
-									Themen. Spezielle Fortbildungsangebote für
-									Pflegekräfte und das gesamte Behandlungsteam
-									runden das Programm ab.
+									Neben den wissenschaftlichen Hauptsitzungen
+									und freien Vorträgen bietet der Kongress ein
+									vielfältiges Fortbildungsprogramm. Der
+									bisherige Postgraduiertenkurs wird als
+									flexibler Modulkurs mit den Modulen 1 bis 4
+									angeboten. Seine thematischen Schwerpunkte
+									wechseln im zweijährigen Rhythmus und
+									umfassen unter anderem das kolorektale
+									Karzinom, chronisch-entzündliche
+									Darmerkrankungen sowie funktionelle und
+									proktologische Erkrankungen. Zum Programm
+									gehören auch der Einsteiger-Kurs „Anale
+									Dysplasie und HRA“ und das Seminar „Junge
+									Koloproktologie“.
 								</p>
 								<p>
-									Weitere Seminare reichen vom
-									Koloproktologischen Grundkurs im
-									Hybrid-Format und dem Aufbaukurs über
-									interdisziplinäre und spezialisierte
-									Angebote zu Beckenboden, anorektaler
-									Endosonographie und Beckenbodensonographie
-									sowie proktologischer Dermatologie bis hin
-									zu berufspolitischen Themen.
+									Hinzu kommen der koloproktologische
+									Grundkurs im Hybridformat (vor Ort und im
+									Livestream) und der koloproktologische
+									Aufbaukurs. Weitere Seminare widmen sich dem
+									Beckenboden aus interdisziplinärer Sicht,
+									der anorektalen Endosonographie und
+									Beckenbodensonographie, der proktologischen
+									Dermatologie sowie berufspolitischen Fragen.
 									ePoster-Präsentationen und spezielle
 									Fortbildungsangebote für Pflegekräfte und
 									das gesamte interdisziplinäre
-									Behandlungsteam runden das Kongressprogramm
-									ab.
+									Behandlungsteam ergänzen das
+									Kongressprogramm.
+								</p>
+								<p>
+									Erleben Sie einen praxisnahen Kongress und
+									erweitern Sie Ihr Fachwissen: mit wertvollen
+									Impulsen für das gesamte Behandlungsteam.
 								</p>
 							</div>
 							<div>

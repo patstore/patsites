@@ -9,15 +9,13 @@ const Cooperation: React.FC = () => {
 				<div>
 					<ul>
 						<li>
-							dem Berufsverband Coloproktologie Deutschlands (BCD)
+							dem Berufsverband Coloproktologie Deutschland e.V.
+							(BCD)
 						</li>
 						<li>
 							der Chirurgischen Arbeitsgemeinschaft für
-							Coloproktologie (CACP)
-						</li>
-						<li>
-							der Deutschen Gesellschaft für Allgemein- und
-							Viszeralchirurgie (DGAV)
+							Coloproktologie (CACP) der Deutschen Gesellschaft
+							für Allgemein- und Viszeralchirurgie (DGAV)
 						</li>
 					</ul>
 				</div>
