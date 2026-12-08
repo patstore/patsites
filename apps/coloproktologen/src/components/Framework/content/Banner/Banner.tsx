@@ -5,6 +5,8 @@ import { useMediaQuery } from "usehooks-ts";
 import settings from "@settings";
 import call_for_abstracts from "./images/call_for_abstracts.png";
 import wiss_preise from "./images/wiss_preise.png";
+import { topline } from "@styles";
+import { Button, FlexBox } from "@ui";
 
 const bannerImageCss = (matches: boolean) => ({
 	display: "block",
@@ -54,6 +56,8 @@ const Banner: React.FC<{ isFixed: boolean }> = ({ isFixed }) => {
 		defaultValue: true
 	});
 
+	console.log(isVisible);
+
 	useEffect(() => {
 		const handleScroll = () => {
 			const newVisible = window.scrollY < formerScrollY;
@@ -69,7 +73,7 @@ const Banner: React.FC<{ isFixed: boolean }> = ({ isFixed }) => {
 		return () => window.removeEventListener("scroll", handleScroll, false);
 	}, [isVisible, formerScrollY]);
 
-	if (new Date() > new Date("2026-10-25")) {
+	if (new Date() > new Date("2027-03-18")) {
 		return null;
 	}
 
@@ -81,25 +85,9 @@ const Banner: React.FC<{ isFixed: boolean }> = ({ isFixed }) => {
 					{ flexDirection: matches ? "row" : "column", zIndex: 1 }
 				]}
 			>
-				<img
-					src={call_for_abstracts}
-					alt="Call for Abstracts"
-					style={{ cursor: "pointer" }}
-					css={bannerImageCss(matches)}
-					onClick={() =>
-						window.open(
-							"https://www.koloproktologen-kongress.de/abstracteinreichung.php",
-							"_blank"
-						)
-					}
-				/>
-				{matches && (
-					<img
-						src={wiss_preise}
-						alt="Wiss Preise"
-						css={bannerImageCss(matches)}
-					/>
-				)}
+				<div css={topline}>Nachwuchsinitiative von DGK und BCD</div>
+				<div>Koloproktologie</div>
+				<div>Next Generation</div>
 			</div>
 		);
 	}
@@ -114,24 +102,49 @@ const Banner: React.FC<{ isFixed: boolean }> = ({ isFixed }) => {
 			variants={bannerVariants as Variants}
 			animate={isVisible ? "visible" : "hidden"}
 		>
-			<img
-				src={call_for_abstracts}
-				alt="Call for Abstracts"
-				css={[bannerImageCss(matches), { cursor: "pointer" }]}
-				onClick={() =>
-					window.open(
-						"https://www.koloproktologen-kongress.de/abstracteinreichung.php",
-						"_blank"
-					)
-				}
-			/>
-			{matches && (
-				<img
-					src={wiss_preise}
-					alt="Wiss Preise"
-					css={bannerImageCss(matches)}
-				/>
-			)}
+			<FlexBox
+				direction="row"
+				align="end"
+				justify="space-between"
+				hasFullWidth
+				styles={{
+					maxWidth: "1080px",
+					margin: "0 auto"
+				}}
+			>
+				<FlexBox direction="column" align="start" justify="start">
+					<div
+						css={{
+							fontWeight: "bold",
+							fontSize: "24px",
+							color: settings.colors.tertiary
+						}}
+					>
+						Koloproktologie
+					</div>
+					<div
+						css={{
+							fontWeight: "bold",
+							fontSize: "48px",
+							color: "white",
+							lineHeight: "1"
+						}}
+					>
+						Next Generation
+					</div>
+				</FlexBox>
+				<div>
+					<p css={{ color: settings.colors.white }}>
+						Nachwuchsinitiative von DGK und BCD
+					</p>
+					<Button
+						text="Entdecke die Welt der Koloproktologie"
+						background={settings.colors.white}
+						color={settings.colors.primary}
+						externalLink="https://www.coloproktologen.de/Flyer_Next_Generation_DGK2027.pdf"
+					/>
+				</div>
+			</FlexBox>
 		</motion.div>
 	);
 };

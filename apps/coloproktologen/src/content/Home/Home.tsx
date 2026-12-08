@@ -14,9 +14,7 @@ import { buttonsContainer, contentBox } from "@styles";
 import NewsContent from "./components/NewsContent";
 import BcdContent from "./components/Bcd_Content";
 import Grundkurs from "./components/Grundkurs";
-import CongressReview from "./components/CongressReview";
 import CongressPreview from "./components/CongressPreview";
-import { env } from "@env";
 
 const Home: React.FC = () => {
 	return (
@@ -110,96 +108,46 @@ const Home: React.FC = () => {
 					</div>
 				</FlexBox>
 			</ContentContainer>
-			{env.previewMode ? (
-				<CongressPreview />
-			) : (
+			<CongressPreview />
+
+			<>
+				<Grundkurs />
 				<ContentContainer largeBackground={settings.colors.light}>
-					<CongressReview />
+					<TextContentElement
+						title="Die Proktologie entdecken"
+						topline="Medizinische Kompetenz"
+					>
+						<div>
+							<p>
+								Als interdisziplinäres Fachgebiet vereint die
+								Proktologie die Expertise aus verschiedenen
+								Disziplinen wie der <strong>Chirurgie</strong>,{" "}
+								<strong>Dermatologie</strong> und{" "}
+								<strong>Gastroenterologie</strong>. Diese enge
+								Zusammenarbeit schafft innovative Ansätze für
+								Diagnostik und Therapie, die den individuellen
+								Bedürfnissen der Patienten gerecht werden.
+							</p>
+							<p>
+								Wachsende Anforderungen im Zuge von Innovation
+								und Wandel prägen ihre Bedeutung als
+								zukunftorienteres Systemfach.
+							</p>
+							<Divider />
+							<div css={buttonsContainer}>
+								<Button
+									text="Für Ärzte"
+									background={settings.colors.primary}
+									color={settings.colors.white}
+									size="large"
+									internalLink="/aerzte"
+								/>
+							</div>
+						</div>
+					</TextContentElement>
 				</ContentContainer>
-			)}
-			{!env.previewMode ? (
-				<>
-					<SpecialistSearch />
-					<ContentContainer largeBackground={settings.colors.light}>
-						<TextContentElement
-							title="Die Proktologie entdecken"
-							topline="Medizinische Kompetenz"
-						>
-							<div>
-								<p>
-									Als interdisziplinäres Fachgebiet vereint
-									die Proktologie die Expertise aus
-									verschiedenen Disziplinen wie der{" "}
-									<strong>Chirurgie</strong>,{" "}
-									<strong>Dermatologie</strong> und{" "}
-									<strong>Gastroenterologie</strong>. Diese
-									enge Zusammenarbeit schafft innovative
-									Ansätze für Diagnostik und Therapie, die den
-									individuellen Bedürfnissen der Patienten
-									gerecht werden.
-								</p>
-								<p>
-									Wachsende Anforderungen im Zuge von
-									Innovation und Wandel prägen ihre Bedeutung
-									als zukunftorienteres Systemfach.
-								</p>
-								<Divider />
-								<div css={buttonsContainer}>
-									<Button
-										text="Für Ärzte"
-										background={settings.colors.primary}
-										color={settings.colors.white}
-										size="large"
-										internalLink="/aerzte"
-									/>
-								</div>
-							</div>
-						</TextContentElement>
-					</ContentContainer>
-					<Grundkurs />
-				</>
-			) : (
-				<>
-					<Grundkurs />
-					<ContentContainer largeBackground={settings.colors.light}>
-						<TextContentElement
-							title="Die Proktologie entdecken"
-							topline="Medizinische Kompetenz"
-						>
-							<div>
-								<p>
-									Als interdisziplinäres Fachgebiet vereint
-									die Proktologie die Expertise aus
-									verschiedenen Disziplinen wie der{" "}
-									<strong>Chirurgie</strong>,{" "}
-									<strong>Dermatologie</strong> und{" "}
-									<strong>Gastroenterologie</strong>. Diese
-									enge Zusammenarbeit schafft innovative
-									Ansätze für Diagnostik und Therapie, die den
-									individuellen Bedürfnissen der Patienten
-									gerecht werden.
-								</p>
-								<p>
-									Wachsende Anforderungen im Zuge von
-									Innovation und Wandel prägen ihre Bedeutung
-									als zukunftorienteres Systemfach.
-								</p>
-								<Divider />
-								<div css={buttonsContainer}>
-									<Button
-										text="Für Ärzte"
-										background={settings.colors.primary}
-										color={settings.colors.white}
-										size="large"
-										internalLink="/aerzte"
-									/>
-								</div>
-							</div>
-						</TextContentElement>
-					</ContentContainer>
-					<SpecialistSearch />
-				</>
-			)}
+				<SpecialistSearch />
+			</>
 
 			<NewsContent />
 		</Layout>

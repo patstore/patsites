@@ -3,7 +3,7 @@ import { canonicalPagePath, localizePath } from "@repo/core";
 
 export const siteLocalization: LocalizationConfig = {
 	languages: ["de", "en"],
-	defaultLanguage: "de"
+	defaultLanguage: "en"
 };
 
 function isKnownPage(canonicalPath: string): boolean {

@@ -6,7 +6,7 @@ const Framework: React.FC<{ showKongress: boolean }> = ({ showKongress }) => {
 		<>
 			<HeaderMobile />
 			<Header />
-			{/* <Banner isFixed={true} /> */}
+			<Banner isFixed={true} />
 			{showKongress && <Kongress />}
 		</>
 	);
