@@ -16,6 +16,7 @@ import MobileMenuSection from "./components/MobileMenuSection";
 import MobileSubMenuSection from "./components/MobileSubMenuSection";
 import BurgerMenu from "./components/BurgerMenu";
 import MobileHeader from "./components/MobileHeader";
+import Banner from "../Banner/Banner";
 const HeaderMobile: React.FC = () => {
 	const { user } = useSiteContext();
 	const [menuOpen, setMenuOpen] = useState(false);
@@ -227,6 +228,17 @@ const HeaderMobile: React.FC = () => {
 									)}
 								</AnimatePresence>
 							</div>
+						</div>
+						{/* Full-width at the bottom of the menu, ignoring the menu padding */}
+						<div
+							css={{
+								position: "absolute",
+								bottom: 0,
+								left: 0,
+								width: "100%"
+							}}
+						>
+							<Banner isFixed={false} />
 						</div>
 					</motion.div>
 				)}

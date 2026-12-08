@@ -83,7 +83,11 @@ const Banner: React.FC<{ isFixed: boolean }> = ({ isFixed }) => {
 		<motion.div
 			css={[
 				mediBannerContainer(isFixed),
-				{ left: "50%", flexDirection: matches ? "row" : "column" }
+				{ left: "50%", flexDirection: matches ? "row" : "column" },
+				// Not shown on mobile: there the banner lives in the mobile menu
+				settings.mq({
+					display: ["none", "none", "none", "flex", "flex"]
+				})
 			]}
 			initial="visible"
 			variants={bannerVariants as Variants}
@@ -127,7 +131,7 @@ const Banner: React.FC<{ isFixed: boolean }> = ({ isFixed }) => {
 					</p>
 					<Button
 						size="large"
-						text="Entdecke die Welt der Koloproktologie"
+						text="Mehr Informationen über die Initiative"
 						background={settings.colors.white}
 						color={settings.colors.primary}
 						externalLink="https://www.coloproktologen.de/Flyer_Next_Generation_DGK2027.pdf"
