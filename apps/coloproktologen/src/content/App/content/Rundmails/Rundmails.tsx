@@ -7,7 +7,6 @@ import Rundmail from "./components/Rundmail";
 import { PatstoreEntry } from "@types";
 import { ContentPreview } from "./content/ContentPreview";
 import { EmailClass } from "./content/RenderEmail/types";
-import { Divide } from "lucide-react";
 import settings from "@settings";
 
 type NewsItem = PatstoreEntry & {
@@ -61,7 +60,8 @@ const Rundmails: React.FC = () => {
 				"settings",
 				"content",
 				"attachments {...on Element {value}}",
-				"recipients {...on Element {value}}"
+				"recipients {...on Element {value}}",
+				"sendAt"
 			]
 		}),
 		{
@@ -148,7 +148,7 @@ const Rundmails: React.FC = () => {
 								<ContentPreview
 									key={email.objectId}
 									title={email.title}
-									date={email.createdAt}
+									date={email.sendAt || email.createdAt}
 									content={email.content}
 									attachments={objectIds}
 								/>

@@ -56,7 +56,8 @@ const MitgliederInfo: React.FC = () => {
 				"content {...on Element {value}}",
 				"date",
 				"attachments {...on Element {value}}",
-				"recipients {...on Element {value}}"
+				"recipients {...on Element {value}}",
+				"sendAt"
 			]
 		}),
 		{
@@ -96,7 +97,7 @@ const MitgliederInfo: React.FC = () => {
 						return {
 							title: email.title,
 							description: email.description,
-							date: edge.node.createdAt,
+							date: edge.node.sendAt,
 							isEmail: true,
 							content: transformToWeb(
 								(email.content as any[]) || []
