@@ -167,7 +167,7 @@ const Header: React.FC = () => {
 			>
 				{" "}
 			</div>
-			{isClient && <SubHeader mainMenu={mainMenu} user={user} />}
+			{isClient && <SubHeader mainMenu={mainMenu} />}
 		</motion.header>
 	);
 };

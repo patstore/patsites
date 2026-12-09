@@ -132,3 +132,14 @@ export const buttonsContainer = css({
 	justifyContent: "flex-start",
 	gap: settings.sizes.medium
 });
+
+export const tag = settings.mq({
+	listStyle: "none",
+	padding: settings.padding.tiny,
+	borderRadius: settings.borderRadius.small,
+	backgroundColor: settings.colors.primaryLight,
+	color: settings.colors.dark,
+	fontSize: settings.fontSize.tiny,
+	textTransform: "uppercase",
+	fontWeight: 600
+});

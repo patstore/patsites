@@ -11,7 +11,7 @@ const componentStyles = {
 		position: "relative"
 	},
 	fontSize: {
-		tiny: "10px",
+		tiny: "11px",
 		small: "12px",
 		semismall: "14px",
 		medium: "16px",

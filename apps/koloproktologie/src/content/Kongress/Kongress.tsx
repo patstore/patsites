@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+﻿import React, { useMemo } from "react";
 import { Layout } from "@components";
 import {
 	Button,
@@ -72,11 +72,7 @@ const Kongress: React.FC = () => {
 				</Default>
 
 				<Preview>
-					<HeadContent
-						title={congress.title}
-						subtitle={subtitle}
-						image="/kongress_header.jpg"
-					/>
+					<HeadContent title={congress.title} isInline />
 					<CongressEventInfo congress={congress} />
 					<CongressPhases
 						key={currentPhase}

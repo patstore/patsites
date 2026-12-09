@@ -8,7 +8,7 @@ import {
 	subHeaderLink
 } from "../styles";
 import { FlexBox } from "@ui";
-import { ColoproktologenUser } from "@types";
+import { useMemberFormAccess } from "@provider";
 
 function isAppRoute(location: string) {
 	return location === "/app" || location.startsWith("/app/");
@@ -37,11 +37,9 @@ function itemIsActive(
 	return location === link || location.startsWith(`${link}/`);
 }
 
-const SubHeader: React.FC<{ mainMenu: Menu; user?: ColoproktologenUser }> = ({
-	mainMenu,
-	user
-}) => {
+const SubHeader: React.FC<{ mainMenu: Menu }> = ({ mainMenu }) => {
 	const { pathname: location } = useLocation();
+	const { hasAccess: showMemberForm } = useMemberFormAccess();
 	const [hash, setHash] = useState<string | undefined>(undefined);
 
 	// Set up Intersection Observer to detect which section is in view
@@ -98,12 +96,6 @@ const SubHeader: React.FC<{ mainMenu: Menu; user?: ColoproktologenUser }> = ({
 	) {
 		return null;
 	}
-	let showMemberForm = false;
-	if (user) {
-		showMemberForm =
-			user.roles?.includes("CfX2FrZlwb") || user.is_superuser;
-	}
-
 	return (
 		<div css={subHeaderContainer}>
 			<div css={subHeaderContentContainer}>

@@ -1,8 +1,10 @@
 import React from "react";
-import settings from "@settings";
+import { Calendar, Clock, MapPin } from "lucide-react";
 import { Button, ContentContainer } from "@ui";
 import { eventInfoButton, eventInfoGrid, eventInfoItem } from "../styles";
 import { CongressInfo } from "../functions";
+import settings from "@settings";
+import { tag } from "@styles";
 
 type CongressEventInfoProps = {
 	congress: CongressInfo;
@@ -10,18 +12,30 @@ type CongressEventInfoProps = {
 
 /** Date, time, place and link of the upcoming congress. */
 const CongressEventInfo: React.FC<CongressEventInfoProps> = ({ congress }) => (
-	<ContentContainer largeBackground={settings.colors.light}>
+	<ContentContainer noPaddingTop>
 		<div css={eventInfoGrid}>
-			<div css={eventInfoItem}>
-				<span>Datum</span>
+			<div css={[eventInfoItem, tag]}>
+				<Calendar
+					size={20}
+					aria-hidden="true"
+					color={settings.colors.primary}
+				/>
 				<strong>{congress.date}</strong>
 			</div>
-			<div css={eventInfoItem}>
-				<span>Uhrzeit</span>
+			<div css={[eventInfoItem, tag]}>
+				<Clock
+					size={20}
+					aria-hidden="true"
+					color={settings.colors.primary}
+				/>
 				<strong>{congress.time}</strong>
 			</div>
-			<div css={eventInfoItem}>
-				<span>Ort</span>
+			<div css={[eventInfoItem, tag]}>
+				<MapPin
+					size={20}
+					aria-hidden="true"
+					color={settings.colors.primary}
+				/>
 				<strong>{congress.location}</strong>
 			</div>
 			<div css={eventInfoButton}>

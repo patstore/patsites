@@ -45,6 +45,7 @@ import { Route as ApiAccountClinicRouteImport } from './routes/api/account/clini
 import { Route as ApiAccountEmailRouteImport } from './routes/api/account/email'
 import { Route as ApiAccountNewsletterRouteImport } from './routes/api/account/newsletter'
 import { Route as ApiAccountPasswordRouteImport } from './routes/api/account/password'
+import { Route as ApiAccountRoleRouteImport } from './routes/api/account/role'
 import { Route as ApiFormsSubmitRouteImport } from './routes/api/forms/submit'
 import { Route as ApiMembersCreateRouteImport } from './routes/api/members/create'
 import { Route as ApiMembersLookupRouteImport } from './routes/api/members/lookup'
@@ -234,6 +235,11 @@ const ApiAccountPasswordRoute = ApiAccountPasswordRouteImport.update({
   path: '/api/account/password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAccountRoleRoute = ApiAccountRoleRouteImport.update({
+  id: '/api/account/role',
+  path: '/api/account/role',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiFormsSubmitRoute = ApiFormsSubmitRouteImport.update({
   id: '/api/forms/submit',
   path: '/api/forms/submit',
@@ -312,6 +318,7 @@ export interface FileRoutesByFullPath {
   '/api/account/email': typeof ApiAccountEmailRoute
   '/api/account/newsletter': typeof ApiAccountNewsletterRoute
   '/api/account/password': typeof ApiAccountPasswordRoute
+  '/api/account/role': typeof ApiAccountRoleRoute
   '/api/forms/submit': typeof ApiFormsSubmitRoute
   '/api/members/create': typeof ApiMembersCreateRoute
   '/api/members/lookup': typeof ApiMembersLookupRoute
@@ -357,6 +364,7 @@ export interface FileRoutesByTo {
   '/api/account/email': typeof ApiAccountEmailRoute
   '/api/account/newsletter': typeof ApiAccountNewsletterRoute
   '/api/account/password': typeof ApiAccountPasswordRoute
+  '/api/account/role': typeof ApiAccountRoleRoute
   '/api/forms/submit': typeof ApiFormsSubmitRoute
   '/api/members/create': typeof ApiMembersCreateRoute
   '/api/members/lookup': typeof ApiMembersLookupRoute
@@ -404,6 +412,7 @@ export interface FileRoutesById {
   '/api/account/email': typeof ApiAccountEmailRoute
   '/api/account/newsletter': typeof ApiAccountNewsletterRoute
   '/api/account/password': typeof ApiAccountPasswordRoute
+  '/api/account/role': typeof ApiAccountRoleRoute
   '/api/forms/submit': typeof ApiFormsSubmitRoute
   '/api/members/create': typeof ApiMembersCreateRoute
   '/api/members/lookup': typeof ApiMembersLookupRoute
@@ -452,6 +461,7 @@ export interface FileRouteTypes {
     | '/api/account/email'
     | '/api/account/newsletter'
     | '/api/account/password'
+    | '/api/account/role'
     | '/api/forms/submit'
     | '/api/members/create'
     | '/api/members/lookup'
@@ -497,6 +507,7 @@ export interface FileRouteTypes {
     | '/api/account/email'
     | '/api/account/newsletter'
     | '/api/account/password'
+    | '/api/account/role'
     | '/api/forms/submit'
     | '/api/members/create'
     | '/api/members/lookup'
@@ -543,6 +554,7 @@ export interface FileRouteTypes {
     | '/api/account/email'
     | '/api/account/newsletter'
     | '/api/account/password'
+    | '/api/account/role'
     | '/api/forms/submit'
     | '/api/members/create'
     | '/api/members/lookup'
@@ -582,6 +594,7 @@ export interface RootRouteChildren {
   ApiAccountEmailRoute: typeof ApiAccountEmailRoute
   ApiAccountNewsletterRoute: typeof ApiAccountNewsletterRoute
   ApiAccountPasswordRoute: typeof ApiAccountPasswordRoute
+  ApiAccountRoleRoute: typeof ApiAccountRoleRoute
   ApiFormsSubmitRoute: typeof ApiFormsSubmitRoute
   ApiMembersCreateRoute: typeof ApiMembersCreateRoute
   ApiMembersLookupRoute: typeof ApiMembersLookupRoute
@@ -846,6 +859,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAccountPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/account/role': {
+      id: '/api/account/role'
+      path: '/api/account/role'
+      fullPath: '/api/account/role'
+      preLoaderRoute: typeof ApiAccountRoleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/forms/submit': {
       id: '/api/forms/submit'
       path: '/api/forms/submit'
@@ -960,6 +980,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAccountEmailRoute: ApiAccountEmailRoute,
   ApiAccountNewsletterRoute: ApiAccountNewsletterRoute,
   ApiAccountPasswordRoute: ApiAccountPasswordRoute,
+  ApiAccountRoleRoute: ApiAccountRoleRoute,
   ApiFormsSubmitRoute: ApiFormsSubmitRoute,
   ApiMembersCreateRoute: ApiMembersCreateRoute,
   ApiMembersLookupRoute: ApiMembersLookupRoute,

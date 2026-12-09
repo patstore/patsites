@@ -191,7 +191,7 @@ export const programFormats = settings.mq({
 	li: {
 		listStyle: "none",
 		padding: "3px 6px",
-		borderRadius: "3px",
+		borderRadius: settings.borderRadius.small,
 		backgroundColor: settings.colors.primaryLight,
 		color: settings.colors.dark,
 		fontSize: "11px",

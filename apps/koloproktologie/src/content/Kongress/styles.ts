@@ -17,43 +17,31 @@ const congressRed = "#e30613";
 /* ---------------------------------------------------------------------- */
 
 export const eventInfoGrid = settings.mq({
-	display: "grid",
-	gridTemplateColumns: ["1fr", "1fr 1fr", "1fr 1fr", "repeat(4, 1fr)"],
-	gap: ["12px", "12px", "16px"],
-	width: "100%",
-	alignItems: "stretch"
+	display: "flex",
+	flexDirection: ["row", "row", "row"],
+	flexWrap: "wrap",
+	alignItems: "center",
+	justifyContent: "flex-start",
+	gap: ["12px"],
+	width: "100%"
 });
 
 export const eventInfoItem = settings.mq({
 	display: "flex",
-	flexDirection: "column",
-	justifyContent: "center",
-	gap: "2px",
+	flexDirection: "row",
+	alignItems: "center",
+	gap: settings.sizes.medium,
 	minWidth: 0,
-	padding: `${settings.sizes.medium} ${settings.sizes.veryLarge}`,
-	backgroundColor: settings.colors.white,
-	borderTop: `4px solid ${settings.colors.primary}`,
-	boxShadow: "0 4px 14px rgba(0, 0, 0, 0.06)",
-	span: {
-		fontSize: "12px",
-		fontWeight: 600,
-		letterSpacing: "1.6px",
-		textTransform: "uppercase",
+	svg: {
+		flexShrink: 0,
 		color: settings.colors.primary
-	},
-	strong: {
-		fontSize: ["18px", "18px", "20px"],
-		fontWeight: 600,
-		lineHeight: 1.25,
-		color: settings.colors.dark
 	}
 });
 
 export const eventInfoButton = settings.mq({
 	display: "flex",
 	alignItems: "center",
-	justifyContent: ["flex-start", "flex-start", "flex-end"],
-	padding: [0, 0, `0 0 0 ${settings.sizes.medium}`]
+	marginLeft: [0, 0, "auto"]
 });
 
 /* ---------------------------------------------------------------------- */

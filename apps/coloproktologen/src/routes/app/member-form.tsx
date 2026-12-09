@@ -1,21 +1,28 @@
-import { createFileRoute, Navigate } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useEffect } from "react";
 import { MemberForm } from "../../content/App/content/MemberForm";
-import { useSiteContext } from "@provider";
-
-const MEMBER_FORM_ROLE = "tEsx6N2IUm";
+import { useMemberFormAccess } from "@provider";
 
 export const Route = createFileRoute("/app/member-form")({
 	component: MemberFormPage
 });
 
 function MemberFormPage() {
-	const { loading, user } = useSiteContext();
-	const hasAccess = Boolean(
-		user && (user.roles?.includes(MEMBER_FORM_ROLE) || user.is_superuser)
-	);
+	const navigate = useNavigate();
+	const { pending, hasAccess, user } = useMemberFormAccess();
+	const denied = !pending && Boolean(user) && !hasAccess;
 
-	if (!loading && !hasAccess) {
-		return <Navigate to="/app/benutzerkonto" />;
+	// `<Navigate>` calls `router.navigate` from useLayoutEffect and treats its
+	// props object as a dependency. A denied check re-renders this route before
+	// it unmounts, so that effect navigates again until React aborts the page.
+	useEffect(() => {
+		if (denied) {
+			navigate({ to: "/app/benutzerkonto", replace: true });
+		}
+	}, [denied, navigate]);
+
+	if (pending || !hasAccess) {
+		return null;
 	}
 
 	return <MemberForm />;
