@@ -172,7 +172,9 @@ Für Menschen mit Enddarm-Erkrankungen wollen wir Hoffnungsträger und Impulsgeb
 									styles={{ flex: 1 }}
 									hasFullWidth
 								>
-									<p>{element.text || ""}</p>
+									<p css={{ textAlign: "center" }}>
+										{element.text || ""}
+									</p>
 									<Obituary
 										portrait={element.portrait || ""}
 									/>
