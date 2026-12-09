@@ -9,9 +9,9 @@ export type HeaderMartinaEventContent = {
 
 export const headerMartinaEvents: HeaderMartinaEventContent[] = [
 	{
-		title: "Download Vorprogramm",
+		title: "Kongressprogramm",
 		meta: "12. - 13. Mrz. | Augsburg",
-		link: "https://www.koloproktologen-kongress.de/download.php?fksart=0"
+		link: "https://www.koloproktologen-kongress.de/content.php?flDay=false"
 	},
 	{
 		title: "MFA- Seminar",

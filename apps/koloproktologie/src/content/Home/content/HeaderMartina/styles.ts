@@ -175,7 +175,7 @@ export const headerMartinaStage = settings.mq({
 	alignItems: "flex-end",
 	minHeight: ["auto"],
 	paddingTop: ["28px", "36px", "60px", "120px"],
-	paddingBottom: ["28px", "36px", "60px", "120px"],
+	paddingBottom: ["28px", "36px", "60px", "30px"],
 	paddingLeft: ["16px", "20px", "28px"],
 	paddingRight: ["16px", "20px", "28px"]
 });
@@ -186,7 +186,7 @@ export const headerMartinaStageImage = {
 	width: "100%",
 	height: "100%",
 	objectFit: "cover" as const,
-	objectPosition: "50% 90%",
+	objectPosition: "50% 95%",
 	zIndex: 0
 };
 

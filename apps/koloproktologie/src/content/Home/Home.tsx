@@ -16,18 +16,13 @@ import OpenAccess from "./components/OpenAccess";
 import HeadBanner from "./components/HeadBanner";
 import { HeaderMartina } from "./content";
 import CongressTeaser from "./components/CongressTeaser";
-import { Preview, PreviewWrapper } from "@repo/ui";
 
 const Home: React.FC = () => {
 	return (
 		<Layout>
 			<HeaderMartina />
-			<HeadBanner borderBottom />
-			<PreviewWrapper>
-				<Preview>
-					<CongressTeaser />
-				</Preview>
-			</PreviewWrapper>
+			<HeadBanner />
+			<CongressTeaser />
 			<ContentContainer>
 				<ContentElement
 					elements={[

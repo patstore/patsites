@@ -15,12 +15,8 @@ import { DownloadClass } from "@data";
 import { topline } from "../../styles/styles";
 import KongressArchive from "./components/KongressArchive";
 import CongressArticle from "./components/CongressArticle";
-import { isArray } from "lodash-es";
 import Cooperation from "./components/Cooperation";
 import { CongressTeaser } from "../Home";
-import { upcomingKongressContainer } from "./styles";
-import { Default, Preview, PreviewWrapper } from "@repo/ui";
-import { PatstoreEvent } from "@types";
 
 const Kongress: React.FC = () => {
 	const { events } = useGetEvent();
@@ -28,13 +24,13 @@ const Kongress: React.FC = () => {
 
 	const currentEvents = getCurrentEvents(events || []);
 
-	const getYear = (event: PatstoreEvent) => {
-		if (isArray(event.dates) && event.dates.length > 0) {
-			const date = event.dates[0].start;
-			return new Date(date).getFullYear();
-		}
-		return new Date().getFullYear();
-	};
+	// const getYear = (event: PatstoreEvent) => {
+	// 	if (isArray(event.dates) && event.dates.length > 0) {
+	// 		const date = event.dates[0].start;
+	// 		return new Date(date).getFullYear();
+	// 	}
+	// 	return new Date().getFullYear();
+	// };
 
 	return (
 		<Layout>
@@ -64,47 +60,8 @@ const Kongress: React.FC = () => {
 					</p>
 				</TextContentElement>
 			</ContentContainer>
-			<PreviewWrapper>
-				<Preview>
-					<CongressTeaser isExtended />
-				</Preview>
-				<Default>
-					{currentEvents?.upcoming && (
-						<ContentContainer
-							largeBackground={settings.colors.primary}
-						>
-							<div css={upcomingKongressContainer}>
-								<h2>{currentEvents?.upcoming?.title}</h2>
-								<div
-									dangerouslySetInnerHTML={{
-										__html:
-											currentEvents?.upcoming?.text || ""
-									}}
-								/>
-								{(currentEvents.upcoming.data?.link ||
-									currentEvents.upcoming.link) && (
-									<>
-										<Divider />
-										<Button
-											size="large"
-											background={
-												settings.colors.secondary
-											}
-											color={settings.colors.primary}
-											text={`zur Kongressseite ${getYear(currentEvents.upcoming)}`}
-											externalLink={
-												currentEvents.upcoming.data
-													?.link ||
-												currentEvents.upcoming.link
-											}
-										/>
-									</>
-								)}
-							</div>
-						</ContentContainer>
-					)}
-				</Default>
-			</PreviewWrapper>
+			<CongressTeaser isExtended />
+
 			<Cooperation />
 			{currentEvents?.current && (
 				<ContentContainer>
