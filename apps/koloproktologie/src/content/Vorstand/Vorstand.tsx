@@ -14,6 +14,7 @@ import settings from "@settings";
 import { useCollection } from "@provider";
 import type { PersonClass } from "@data";
 import { topline } from "@styles";
+import Obituary from "./components/Obituary";
 
 const Vorstand: React.FC = () => {
 	const { items: persons } = useCollection<PersonClass>("Person");
@@ -81,15 +82,15 @@ Für Menschen mit Enddarm-Erkrankungen wollen wir Hoffnungsträger und Impulsgeb
 			</ContentContainer>
 			<ContentContainer>
 				<ContentElement
-					elements={getData().vorstand.map((element) => {
+					elements={getData().vorstand.map((element, key) => {
 						return {
-							id: element.name,
+							id: element.name || element.email || key.toString(),
 							width: "1",
 							content: (
 								<Person
 									key={element.name}
 									img={element.portrait}
-									name={element.name}
+									name={element.name || ""}
 									info={element?.text}
 									email={element.email}
 								/>
@@ -107,15 +108,15 @@ Für Menschen mit Enddarm-Erkrankungen wollen wir Hoffnungsträger und Impulsgeb
 			</ContentContainer>
 			<ContentContainer>
 				<ContentElement
-					elements={getData().praesidium.map((element) => {
+					elements={getData().praesidium.map((element, key) => {
 						return {
-							id: element.name,
+							id: element.name || element.email || key.toString(),
 							width: "1",
 							content: (
 								<Person
 									key={element.name}
 									img={element.portrait}
-									name={element.name}
+									name={element.name || ""}
 									info={element?.text}
 									email={element.email}
 								/>
@@ -136,16 +137,47 @@ Für Menschen mit Enddarm-Erkrankungen wollen wir Hoffnungsträger und Impulsgeb
 						Um die Proktologie verdient gemacht hat sich
 					</h3>
 					<Divider />
-					{getData().ehrenmitglieder.map((element) => {
+					{getData().ehrenmitglieder.map((element, key) => {
 						return (
-							<Person
-								key={element.name}
-								img={element.portrait}
-								name={element.name}
-								info={element?.text}
-								email={element.email}
-								spacingAfterTitle
-							/>
+							<FlexBox
+								direction="row"
+								justify="center"
+								align="center"
+								gap="10px"
+								changeToColumn
+							>
+								<FlexBox
+									align="center"
+									justify="center"
+									styles={{ flex: 1 }}
+									hasFullWidth
+								>
+									<Person
+										key={
+											element.name ||
+											element.email ||
+											key.toString()
+										}
+										img={element.portrait}
+										name={element.name || ""}
+										info={""}
+										email={element.email}
+										spacingAfterTitle
+									/>
+								</FlexBox>
+								<FlexBox
+									direction="column"
+									align="center"
+									justify="center"
+									styles={{ flex: 1 }}
+									hasFullWidth
+								>
+									<p>{element.text || ""}</p>
+									<Obituary
+										portrait={element.portrait || ""}
+									/>
+								</FlexBox>
+							</FlexBox>
 						);
 					})}
 				</FlexBox>

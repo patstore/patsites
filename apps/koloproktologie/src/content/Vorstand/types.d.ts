@@ -1,8 +1,8 @@
 export type Person = {
-	name: string;
-	portrait?: string;
-	text?: string;
-	email?: string;
+	name: string | null;
+	portrait?: string | null;
+	text?: string | null;
+	email?: string | null;
 	order_vors: number;
 	order_praes: number;
 	data?: {

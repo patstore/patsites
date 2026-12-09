@@ -174,8 +174,8 @@ export const headerMartinaStage = settings.mq({
 	display: "flex",
 	alignItems: "flex-end",
 	minHeight: ["auto"],
-	paddingTop: ["28px", "36px", "60px", "120px"],
-	paddingBottom: ["28px", "36px", "60px", "30px"],
+	paddingTop: ["28px", "36px", "60px", "240px"],
+	paddingBottom: ["18px", "24px", "24px", "30px"],
 	paddingLeft: ["16px", "20px", "28px"],
 	paddingRight: ["16px", "20px", "28px"]
 });
@@ -186,7 +186,7 @@ export const headerMartinaStageImage = {
 	width: "100%",
 	height: "100%",
 	objectFit: "cover" as const,
-	objectPosition: "50% 95%",
+	objectPosition: "50% 100%",
 	zIndex: 0
 };
 
@@ -210,8 +210,8 @@ export const headerMartinaEvent = settings.mq({
 	textAlign: "center" as const,
 	backgroundColor: settings.colors.white,
 	boxShadow: "0 14px 32px rgba(0, 0, 0, 0.16)",
-	padding: ["28px 20px 24px", "32px 22px 26px", "36px 20px 28px"],
-	minHeight: ["auto", "auto", "180px"],
+	padding: ["6px 18px 6px", "12px 18px 12px", "18px 18px 18px"],
+	minHeight: ["auto", "auto", "120px"],
 	borderRadius: "12px",
 	h2: {
 		margin: "0 0 10px !important",
@@ -221,7 +221,7 @@ export const headerMartinaEvent = settings.mq({
 		fontFamily: "Montserrat",
 		fontWeight: 700,
 		fontSize: ["18px", "18px", "20px"],
-		lineHeight: 1.3,
+		lineHeight: 1.2,
 		color: settings.colors.darkgrey
 	},
 	p: {

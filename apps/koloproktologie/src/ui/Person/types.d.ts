@@ -1,7 +1,7 @@
 export type PersonProps = {
-	img?: string;
+	img?: string | null;
 	name: string;
-	info?: string;
-	email?: string;
+	info?: string | null;
+	email?: string | null;
 	spacingAfterTitle?: boolean;
 };
