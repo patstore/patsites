@@ -92,6 +92,7 @@ function RootComponent() {
 								transitions={routeTransitions}
 								clonePrevious={false}
 								fallback={pageFade}
+								contentStyle={{ zIndex: "auto" }}
 							>
 								<Suspense fallback={null}>
 									<Outlet />

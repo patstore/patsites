@@ -1,69 +1,32 @@
-import type { CategoryRecord, EventRecord, ImageRecord } from "@types";
+import type { EventRecord, ImageRecord } from "@types";
+import { seasonIdForEvent, type EventSeason } from "../shared/seasons";
 
-const SAISON_TITLE = "saison";
-
-function titleOf(category: CategoryRecord): string {
-	return category.title?.trim().toLowerCase() ?? "";
-}
-
-function isSeasonTitle(title: string): boolean {
-	return (
-		title.startsWith(`${SAISON_TITLE} `) ||
-		title.startsWith(`${SAISON_TITLE}/`)
-	);
-}
-
-function byTitleDesc(a: CategoryRecord, b: CategoryRecord): number {
-	return (b.title ?? "").localeCompare(a.title ?? "", undefined, {
-		numeric: true
-	});
-}
-
-function byTitleAsc(
-	a: { title?: string | null },
-	b: { title?: string | null }
-): number {
-	return (a.title ?? "").localeCompare(b.title ?? "", undefined, {
-		numeric: true
-	});
-}
-
-/** Seasons are the children of the "Saison" category, or categories titled "Saison …". */
-export function seasonOptions(categories: CategoryRecord[]): CategoryRecord[] {
-	const root = categories.find(
-		(category) => titleOf(category) === SAISON_TITLE
-	);
-	const nested = root
-		? categories.filter(
-				(category) =>
-					category.objectId !== root.objectId &&
-					Boolean(category.categories?.includes(root.objectId))
-			)
-		: [];
-	const seasons =
-		nested.length > 0
-			? nested
-			: categories.filter((category) => {
-					if (root && category.objectId === root.objectId) {
-						return false;
-					}
-					return isSeasonTitle(titleOf(category));
-				});
-
-	return [...seasons].sort(byTitleDesc);
-}
-
+/** Events of a season, ordered by their date in that season. */
 export function eventsForSeason(
-	events: EventRecord[],
+	seasons: EventSeason[],
 	seasonId: string
 ): EventRecord[] {
-	return events
-		.filter((event) => event.categories?.includes(seasonId))
-		.sort(byTitleAsc);
+	return seasons.find((season) => season.id === seasonId)?.events ?? [];
 }
 
+/** Season + event filter values that show the images of one event. */
+export function filtersForEvent(
+	seasons: EventSeason[],
+	eventId: string | undefined
+): { seasonId: string; eventId: string } {
+	if (!eventId) {
+		return { seasonId: "", eventId: "" };
+	}
+	const seasonId = seasonIdForEvent(seasons, eventId);
+	return seasonId ? { seasonId, eventId } : { seasonId: "", eventId: "" };
+}
+
+/**
+ * Images are tagged with events. A season shows the images of all its events.
+ */
 export function filterGalleryImages(
 	images: ImageRecord[],
+	seasons: EventSeason[],
 	seasonId: string,
 	eventId: string
 ): ImageRecord[] {
@@ -71,7 +34,12 @@ export function filterGalleryImages(
 		return images.filter((image) => image.categories?.includes(eventId));
 	}
 	if (seasonId) {
-		return images.filter((image) => image.categories?.includes(seasonId));
+		const eventIds = new Set(
+			eventsForSeason(seasons, seasonId).map((event) => event.objectId)
+		);
+		return images.filter((image) =>
+			image.categories?.some((id) => eventIds.has(id))
+		);
 	}
 	return images;
 }

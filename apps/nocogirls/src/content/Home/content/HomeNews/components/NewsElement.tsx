@@ -1,7 +1,7 @@
 import { useLocalization } from "@repo/core";
 import type { EntryRecord } from "@types";
 import { useResolveImage } from "@ui";
-import styles from "../HomeNews.module.scss";
+import styles from "./NewsElement.module.scss";
 
 function formatNewsDate(value: string | null | undefined, language: string) {
 	if (!value) {
@@ -51,12 +51,12 @@ export function NewsElement({
 				</div>
 			) : null}
 			<div className={styles.news_element_content}>
-				<h3>{news.title}</h3>
 				{formattedDate ? (
 					<div className={styles.news_element_date}>
 						{formattedDate}
 					</div>
 				) : null}
+				<h3>{news.title}</h3>
 			</div>
 		</div>
 	);

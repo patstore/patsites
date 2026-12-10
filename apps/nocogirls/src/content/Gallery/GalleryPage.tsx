@@ -5,37 +5,68 @@ import { useNavigate } from "@tanstack/react-router";
 import { useCollection } from "@repo/provider";
 import { Footer } from "@components";
 import { toLocalizedHref } from "@provider";
-import type { CategoryRecord, EventRecord, ImageRecord } from "@types";
+import type { EventRecord, ImageRecord } from "@types";
 import { Gallery, imageSrc, useGalleryStore } from "@ui";
-import { eventsForSeason, filterGalleryImages, seasonOptions } from "./filters";
+import { buildEventSeasons, seasonLabel } from "../shared/seasons";
+import {
+	eventsForSeason,
+	filterGalleryImages,
+	filtersForEvent
+} from "./filters";
 import styles from "./GalleryPage.module.scss";
 
-export function GalleryPage({ imageId }: { imageId?: string }) {
+export function GalleryPage({
+	imageId,
+	eventId: linkedEventId
+}: {
+	imageId?: string;
+	/** Event to pre-select in the filter, e.g. when linked from the competitions page. */
+	eventId?: string;
+}) {
 	const navigate = useNavigate();
 	const { language } = useLocalization();
 	const setActiveImage = useGalleryStore((state) => state.setActiveImage);
 	const { items: images } = useCollection<ImageRecord>("Image");
-	const { items: categories } = useCollection<CategoryRecord>("Category");
 	const { items: events } = useCollection<EventRecord>("Event");
-	const [seasonId, setSeasonId] = useState("");
-	const [eventId, setEventId] = useState("");
+	const seasons = buildEventSeasons(events);
+	const [initialFilters] = useState(() =>
+		filtersForEvent(seasons, linkedEventId)
+	);
+	const [seasonId, setSeasonId] = useState(initialFilters.seasonId);
+	const [eventId, setEventId] = useState(initialFilters.eventId);
 	const de = language === "de";
+
+	useEffect(() => {
+		if (!linkedEventId) {
+			return;
+		}
+		const next = filtersForEvent(seasons, linkedEventId);
+		setSeasonId(next.seasonId);
+		setEventId(next.eventId);
+		// Only re-apply when the linked event itself changes.
+	}, [linkedEventId]);
 
 	const sourced = images.filter(
 		(image) => image.active === true && Boolean(imageSrc(image))
 	);
-	const seasons = seasonOptions(categories);
-	const seasonEvents = seasonId ? eventsForSeason(events, seasonId) : [];
-	const visible = filterGalleryImages(sourced, seasonId, eventId);
+	const seasonEvents = eventsForSeason(seasons, seasonId);
+	const visible = filterGalleryImages(sourced, seasons, seasonId, eventId);
 	const filtersActive = Boolean(seasonId || eventId);
 	const imageKey = sourced.map((image) => image.objectId).join("|");
 	const sourcedRef = useRef(sourced);
 	sourcedRef.current = sourced;
 
 	const hrefFor = useCallback(
-		(id?: string) =>
-			toLocalizedHref(id ? `/gallery/${id}` : "/gallery", language),
-		[language]
+		(id?: string) => {
+			const path = toLocalizedHref(
+				id ? `/gallery/${id}` : "/gallery",
+				language
+			);
+			return eventId
+				? `${path}?event=${encodeURIComponent(eventId)}`
+				: path;
+		},
+		[eventId, language]
 	);
 
 	useEffect(() => {
@@ -85,7 +116,12 @@ export function GalleryPage({ imageId }: { imageId?: string }) {
 		if (!active) {
 			return;
 		}
-		const nextVisible = filterGalleryImages(sourced, nextSeason, nextEvent);
+		const nextVisible = filterGalleryImages(
+			sourced,
+			seasons,
+			nextSeason,
+			nextEvent
+		);
 		if (nextVisible.some((image) => image.objectId === active.objectId)) {
 			return;
 		}
@@ -102,18 +138,18 @@ export function GalleryPage({ imageId }: { imageId?: string }) {
 								{de ? "Alle Bilder" : "All pictures"}
 							</Field>
 						</div>
-						<h1 className="border">
+						<h1>
 							<Field id="title">
 								{de ? "Galerie" : "Gallery"}
 							</Field>
 						</h1>
 					</div>
-					<div className={styles.filters}>
+					<div className="filters">
 						<label className={styles.field}>
-							<span>{de ? "Saison" : "Season"}</span>
 							<span className={styles.select_wrap}>
 								<select
 									className={styles.select}
+									aria-label={de ? "Saison" : "Season"}
 									value={seasonId}
 									onChange={(event) => {
 										const nextSeason = event.target.value;
@@ -127,10 +163,13 @@ export function GalleryPage({ imageId }: { imageId?: string }) {
 									</option>
 									{seasons.map((season) => (
 										<option
-											key={season.objectId}
-											value={season.objectId}
+											key={season.id}
+											value={season.id}
 										>
-											{season.title}
+											{seasonLabel(
+												season.startYear,
+												language
+											)}
 										</option>
 									))}
 								</select>
@@ -138,10 +177,10 @@ export function GalleryPage({ imageId }: { imageId?: string }) {
 							</span>
 						</label>
 						<label className={styles.field}>
-							<span>Event</span>
 							<span className={styles.select_wrap}>
 								<select
 									className={styles.select}
+									aria-label="Event"
 									value={eventId}
 									disabled={!seasonId}
 									onChange={(event) => {

@@ -34,6 +34,12 @@ export interface LocationClass {
   createdAt?: string;
   updatedAt?: string;
   categories?: string[] | null;
+  title?: string | null;
+  description?: string | null;
+  state?: string | null;
+  coordinates?: { latitude: number; longitude: number } | null;
+  address?: string | null;
+  name?: string | null;
 }
 
 export interface WebpageClass {
@@ -108,7 +114,9 @@ export interface PersonClass {
   text?: string | null;
   image?: string | null;
   state?: string | null;
+  email?: string | null;
   gallery?: string[] | null;
+  active?: boolean | null;
   date?: any | null;
   slug?: string | null;
   data?: {

@@ -1,75 +1,226 @@
 .athletes {
 	display: flex;
-	flex-direction: row;
-	align-items: flex-start;
-	justify-content: flex-start;
-	@media (max-width: 768px) {
-		flex-direction: column;
-		align-items: stretch;
-		justify-content: stretch;
-	}
-	.display_section {
-		display: flex;
-		flex-direction: row;
-		align-items: flex-start;
-		justify-content: space-between;
-	}
+	flex-direction: column;
+
 	.athletes_header {
-		flex: 0.66;
-		top: 60px;
-		position: sticky;
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
-		justify-content: flex-start;
-		background-color: var(--bg);
-		gap: var(--space-md);
-		@media (max-width: 768px) {
-			flex-direction: row;
-			position: relative;
-			top: 0;
-			z-index: 1;
-			align-items: flex-end;
-			flex-wrap: wrap;
-		}
+		gap: var(--space-sm);
+		margin-bottom: var(--space-lg);
 	}
-	.athletes_list {
-		flex: 1;
+
+	.status {
+		display: flex;
+		flex-wrap: nowrap;
+		gap: var(--space-md);
+	}
+
+	.field {
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
-		justify-content: flex-start;
+		gap: var(--space-xs);
+		min-width: min(100%, 240px);
+		font-size: var(--font-size-xs);
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
 	}
-	.athlete_item {
+
+	.input_wrap {
+		position: relative;
 		display: flex;
-		flex-direction: row;
-		align-items: center;
-		justify-content: space-between;
-		gap: var(--space-md);
 		width: 100%;
-		// margin: var(--space-md) 0;
-		padding: var(--space-md);
-		// background-color: var(--light);
-		cursor: pointer;
-		border-top: 1px solid var(--dark);
-		// border-bottom: 1px solid var(--dark);
-		&:last-child {
-			border-bottom: 1px solid var(--dark);
+		align-items: center;
+
+		svg {
+			position: absolute;
+			right: var(--space-md);
+			pointer-events: none;
 		}
-		&:hover {
-			background-color: var(--light);
+	}
+
+	.input {
+		width: 100%;
+		appearance: none;
+		padding: var(--space-md) calc(var(--space-xl) + var(--space-sm))
+			var(--space-md) var(--space-md);
+		border: 1px solid var(--border);
+		border-radius: 0;
+		background-color: var(--white);
+		color: var(--text);
+		font: inherit;
+		font-size: var(--font-size-sm);
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+
+		&::placeholder {
+			color: var(--grey);
+			opacity: 1;
 		}
 
-		.title {
-			display: flex;
-			flex-direction: row;
-			align-items: center;
-			justify-content: flex-start;
-			gap: var(--space-sm);
+		&:focus-visible {
+			outline: 1px solid var(--border);
+			outline-offset: 3px;
 		}
 	}
-	.athlete_item_image {
-		width: 60px;
-		height: auto;
+
+	.select {
+		cursor: pointer;
+
+		&:disabled {
+			cursor: not-allowed;
+			opacity: 0.5;
+		}
+	}
+
+	.empty {
+		margin: 0;
+		color: var(--grey);
+	}
+
+	// Cards sit in a fixed number of columns; every column is shifted down by a
+	// different amount so the rows do not line up.
+	.athletes_list {
+		--cols: 2;
+		--gap: var(--space-lg);
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		gap: var(--gap);
+		margin: 0;
+		padding: 0 0 var(--space-2xl);
+		list-style: none;
+
+		@media (min-width: 769px) {
+			--cols: 3;
+			--gap: var(--space-xl);
+		}
+
+		@media (min-width: 1100px) {
+			--cols: 4;
+		}
+	}
+
+	.athlete_card {
+		flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+		min-width: 0;
+
+		@media (max-width: 768px) {
+			&:nth-child(2n) {
+				margin-top: 28px;
+			}
+		}
+
+		@media (min-width: 769px) and (max-width: 1099px) {
+			&:nth-child(3n + 2) {
+				margin-top: 36px;
+			}
+			&:nth-child(3n) {
+				margin-top: 12px;
+			}
+		}
+
+		@media (min-width: 1100px) {
+			&:nth-child(4n + 2) {
+				margin-top: 36px;
+			}
+			&:nth-child(4n + 3) {
+				margin-top: 12px;
+			}
+			&:nth-child(4n) {
+				margin-top: 48px;
+			}
+		}
+	}
+
+	.athlete_card_link {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-md);
+		color: var(--text);
+		text-decoration: none;
+
+		&:hover h3 {
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+		}
+
+		&:hover .athlete_card_image img {
+			transform: scale(1.04);
+		}
+
+		&:focus-visible {
+			outline: 1px solid var(--border);
+			outline-offset: 4px;
+		}
+	}
+
+	.athlete_card_image {
+		position: relative;
+		width: 100%;
+		aspect-ratio: 3 / 4;
+		overflow: hidden;
+		background-color: var(--dark);
+
+		img {
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			object-position: top center;
+			transition: transform 0.4s ease-in-out;
+
+			@media (prefers-reduced-motion: reduce) {
+				transition-duration: 0.01ms;
+			}
+		}
+	}
+
+	.tag {
+		position: absolute;
+		bottom: var(--space-md);
+		left: var(--space-md);
+		padding: var(--space-xs) var(--space-md);
+		border: 1px solid var(--border);
+		background-color: var(--white);
+		color: var(--grey);
+		font-size: var(--font-size-xs);
+		font-weight: 600;
+		letter-spacing: 1.2px;
+		text-transform: uppercase;
+		line-height: 1.4;
+	}
+
+	.athlete_card_content {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-sm);
+
+		h3 {
+			margin: 0;
+			font-size: var(--font-size-xl);
+			font-weight: 500;
+			line-height: 1.15;
+		}
+	}
+
+	.athlete_card_country {
+		display: flex;
+		align-items: center;
+		gap: var(--space-sm);
+		color: var(--grey);
+		font-size: var(--font-size-xs);
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+
+		img {
+			display: block;
+			height: 18px;
+			width: auto;
+		}
 	}
 }

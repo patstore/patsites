@@ -126,76 +126,60 @@ export function Header() {
 		return () => desktop.removeEventListener("change", closeOnDesktop);
 	}, []);
 
-	return (
-		<header
-			className={
-				styles.site_header +
-				(onHero ? " " + styles.on_hero : "") +
-				(isScrolled ? " " + styles.is_scrolled : "")
-			}
-		>
-			<div className={styles.scroll_bar} aria-hidden />
-			<div className={styles.inner}>
-				<a
-					className={styles.logo}
-					href={homePath}
-					onClick={(event) => {
-						event.preventDefault();
-						void navigate({ href: homePath });
-					}}
-				>
-					<div className={styles.logo_image}>
-						<img src="/logo.png" alt="No Co Girls" />
-					</div>
-					<div
-						ref={logoTextRef}
-						className={styles.logo_expanded}
-						aria-hidden={isScrolled || undefined}
-					>
-						<div className={styles.divider} />
-						<span className={styles.logo_text}>
-							<span>no</span> <span>co</span> <span>girls</span>
-						</span>
-					</div>
-				</a>
+	const isPageWithFilter =
+		canonicalPath.includes("/gallery") ||
+		canonicalPath.includes("/athletes") ||
+		canonicalPath.includes("/calendar");
 
-				<div className={styles.nav_cluster}>
-					<nav className={styles.desktop_nav} aria-label="Main">
-						<ul className={styles.nav_list}>
-							{navItems.map((item) => (
-								<HeaderNavLink
-									key={item.path}
-									item={item}
-									setIsNavOpen={setIsNavOpen}
-								/>
-							))}
-						</ul>
-						<div className={styles.desktop_tools}>
-							<LanguageToggle />
-							<ThemeToggle />
-						</div>
-					</nav>
-					<nav
-						className={styles.nav + " " + styles.mobile_nav}
-						aria-label="Main"
+	return (
+		<>
+			<div
+				className={
+					styles.scroll_bar +
+					(isScrolled ? " " + styles.is_scrolled : "")
+				}
+				aria-hidden
+				data-filter={isPageWithFilter ? "true" : undefined}
+			/>
+			<header
+				className={
+					styles.site_header +
+					(onHero ? " " + styles.on_hero : "") +
+					(isScrolled ? " " + styles.is_scrolled : "")
+				}
+			>
+				<div
+					className={styles.inner}
+					data-filter={
+						isPageWithFilter && isScrolled ? "true" : undefined
+					}
+				>
+					<a
+						className={styles.logo}
+						href={homePath}
+						onClick={(event) => {
+							event.preventDefault();
+							void navigate({ href: homePath });
+						}}
 					>
+						<div className={styles.logo_image}>
+							<img src="/logo.png" alt="No Co Girls" />
+						</div>
 						<div
-							className={styles.nav_expanded}
-							aria-hidden={isNavOpen ? undefined : true}
-							ref={(node) => {
-								if (node) {
-									node.inert = !isNavOpen;
-								}
-							}}
+							ref={logoTextRef}
+							className={styles.logo_expanded}
+							aria-hidden={isScrolled || undefined}
 						>
-							<div className={styles.toggle_container}>
-								<div className={styles.nav_lang}>
-									<ThemeToggle />
-								</div>
-								<div className={styles.nav_lang}>
-									<LanguageToggle />
-								</div>
-							</div>
+							<div className={styles.divider} />
+							<span className={styles.logo_text}>
+								<span>no</span> <span>co</span>{" "}
+								<span>girls</span>
+							</span>
+						</div>
+					</a>
+
+					<div className={styles.nav_cluster}>
+						<nav className={styles.desktop_nav} aria-label="Main">
 							<ul className={styles.nav_list}>
 								{navItems.map((item) => (
 									<HeaderNavLink
@@ -205,71 +189,109 @@ export function Header() {
 									/>
 								))}
 							</ul>
-							<div className="flex column align-center justify-between gap-lg">
-								<div>
-									<div className="button dark">
-										<span>Follow us on Instagram</span>
-										<Instagram size={12} />
-									</div>
-									<div className="divider" />
-								</div>
-								<div className="flex row align-center gap-md justify-center">
-									<div className="footer_links">
-										<a
-											href={toLocalizedHref(
-												"/datenschutz",
-												language
-											)}
-										>
-											{language === "en"
-												? "Privacy"
-												: "Datenschutz"}
-										</a>
-									</div>
-									<div className="footer_links">
-										<a href="https://www.no-co-girls.com/impressum">
-											Impressum
-										</a>
-									</div>
-								</div>
+							<div className={styles.desktop_tools}>
+								<LanguageToggle />
+								<ThemeToggle />
 							</div>
-						</div>
-						<div
-							className={
-								styles.nav_collapsed +
-								(isNavOpen ? " " + styles.is_open : "")
-							}
-							onClick={() => setIsNavOpen(!isNavOpen)}
-							role="button"
-							tabIndex={0}
-							aria-expanded={isNavOpen}
-							aria-label={isNavOpen ? "Close menu" : "Open menu"}
-							onKeyDown={(event) => {
-								if (
-									event.key === "Enter" ||
-									event.key === " "
-								) {
-									event.preventDefault();
-									setIsNavOpen(!isNavOpen);
-								}
-							}}
+						</nav>
+						<nav
+							className={styles.nav + " " + styles.mobile_nav}
+							aria-label="Main"
 						>
-							<div className={styles.burger_container}>
-								<div className={styles.burger_line} />
-								<div
-									className={`${styles.burger_line} ${styles.short}`}
-									data-short="true"
-								/>
+							<div
+								className={styles.nav_expanded}
+								aria-hidden={isNavOpen ? undefined : true}
+								ref={(node) => {
+									if (node) {
+										node.inert = !isNavOpen;
+									}
+								}}
+							>
+								<div className={styles.toggle_container}>
+									<div className={styles.nav_lang}>
+										<ThemeToggle />
+									</div>
+									<div className={styles.nav_lang}>
+										<LanguageToggle />
+									</div>
+								</div>
+								<ul className={styles.nav_list}>
+									{navItems.map((item) => (
+										<HeaderNavLink
+											key={item.path}
+											item={item}
+											setIsNavOpen={setIsNavOpen}
+										/>
+									))}
+								</ul>
+								<div className="flex column align-center justify-between gap-lg">
+									<div>
+										<div className="button dark">
+											<span>Follow us on Instagram</span>
+											<Instagram size={12} />
+										</div>
+										<div className="divider" />
+									</div>
+									<div className="flex row align-center gap-md justify-center">
+										<div className="footer_links">
+											<a
+												href={toLocalizedHref(
+													"/datenschutz",
+													language
+												)}
+											>
+												{language === "en"
+													? "Privacy"
+													: "Datenschutz"}
+											</a>
+										</div>
+										<div className="footer_links">
+											<a href="https://www.no-co-girls.com/impressum">
+												Impressum
+											</a>
+										</div>
+									</div>
+								</div>
 							</div>
-							<div className={styles.menu_label}>
-								<p>
-									<span>Menu</span>
-								</p>
+							<div
+								className={
+									styles.nav_collapsed +
+									(isNavOpen ? " " + styles.is_open : "")
+								}
+								onClick={() => setIsNavOpen(!isNavOpen)}
+								role="button"
+								tabIndex={0}
+								aria-expanded={isNavOpen}
+								aria-label={
+									isNavOpen ? "Close menu" : "Open menu"
+								}
+								onKeyDown={(event) => {
+									if (
+										event.key === "Enter" ||
+										event.key === " "
+									) {
+										event.preventDefault();
+										setIsNavOpen(!isNavOpen);
+									}
+								}}
+							>
+								<div className={styles.burger_container}>
+									<div className={styles.burger_line} />
+									<div
+										className={`${styles.burger_line} ${styles.short}`}
+										data-short="true"
+									/>
+								</div>
+								<div className={styles.menu_label}>
+									<p>
+										<span>Menu</span>
+									</p>
+								</div>
 							</div>
-						</div>
-					</nav>
+						</nav>
+					</div>
 				</div>
-			</div>
-		</header>
+			</header>
+		</>
 	);
 }

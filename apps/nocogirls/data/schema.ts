@@ -19,6 +19,12 @@ export const locationSchema = z.looseObject({
   createdAt: z.string().optional(),
   updatedAt: z.string().optional(),
   categories: z.array(z.string()).nullable().optional(),
+  title: z.string().nullable().optional(),
+  description: z.string().nullable().optional(),
+  state: z.string().nullable().optional(),
+  coordinates: z.object({ latitude: z.number(), longitude: z.number() }).nullable().optional(),
+  address: z.string().nullable().optional(),
+  name: z.string().nullable().optional(),
 });
 
 export const webpageSchema = z.looseObject({
@@ -93,7 +99,9 @@ export const personSchema = z.looseObject({
   text: z.string().nullable().optional(),
   image: z.string().nullable().optional(),
   state: z.string().nullable().optional(),
+  email: z.string().nullable().optional(),
   gallery: z.array(z.string()).nullable().optional(),
+  active: z.boolean().nullable().optional(),
   date: z.any().nullable().optional(),
   slug: z.string().nullable().optional(),
   data: z.object({

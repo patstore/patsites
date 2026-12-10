@@ -11,6 +11,10 @@ type NewsDetailsProps = {
 	news: EntryRecord;
 	open: boolean;
 	onClose: () => void;
+	/** Edge the panel slides in from. */
+	side?: "left" | "right";
+	/** Show the linked event block below the text. */
+	showEvent?: boolean;
 };
 
 function formatNewsDate(value: string | null | undefined, language: string) {
@@ -24,7 +28,9 @@ function formatNewsDate(value: string | null | undefined, language: string) {
 	const hasTime = /T\d{2}:\d{2}/.test(value) && !/T00:00/.test(value);
 	return new Intl.DateTimeFormat(
 		language,
-		hasTime ? { dateStyle: "long", timeStyle: "short" } : { dateStyle: "long" }
+		hasTime
+			? { dateStyle: "long", timeStyle: "short" }
+			: { dateStyle: "long" }
 	).format(date);
 }
 
@@ -43,32 +49,6 @@ function linkedEventId(news: EntryRecord): string | null {
 	return null;
 }
 
-function eventPlace(place: unknown): string | null {
-	if (!place || typeof place !== "object") {
-		return null;
-	}
-	const record = place as Record<string, unknown>;
-	const map = record.map;
-	if (map && typeof map === "object") {
-		const mapRecord = map as Record<string, unknown>;
-		return readString(mapRecord.name) ?? readString(mapRecord.formatted_address);
-	}
-	return readString(record.address);
-}
-
-function eventDateLine(date: unknown, language: string): string | null {
-	if (!date || typeof date !== "object") {
-		return null;
-	}
-	const record = date as Record<string, unknown>;
-	const parts = [
-		readString(record.label),
-		formatNewsDate(readString(record.start), language),
-		eventPlace(record.place)
-	].filter((part): part is string => Boolean(part));
-	return parts.length > 0 ? parts.join(" · ") : null;
-}
-
 function focusableElements(panel: HTMLElement): HTMLElement[] {
 	return [
 		...panel.querySelectorAll<HTMLElement>(
@@ -77,7 +57,13 @@ function focusableElements(panel: HTMLElement): HTMLElement[] {
 	].filter((element) => element.tabIndex >= 0);
 }
 
-export function NewsDetails({ news, open, onClose }: NewsDetailsProps) {
+export function NewsDetails({
+	news,
+	open,
+	onClose,
+	side = "left",
+	showEvent = true
+}: NewsDetailsProps) {
 	const { language } = useLocalization();
 	const resolveImage = useResolveImage();
 	const { find: findEvent } = useCollection<EventRecord>("Event");
@@ -98,14 +84,7 @@ export function NewsDetails({ news, open, onClose }: NewsDetailsProps) {
 			.find((event) => event !== undefined);
 	const src = news.image ? resolveImage(news.image) : undefined;
 	const formattedDate = formatNewsDate(news.date, language);
-	const eventSrc =
-		linkedEvent?.image && linkedEvent.image !== news.image
-			? resolveImage(linkedEvent.image)
-			: undefined;
-	const eventDates = (linkedEvent?.dates ?? []).flatMap((date) => {
-		const line = eventDateLine(date, language);
-		return line ? [line] : [];
-	});
+
 	const closeLabel = language === "de" ? "Schließen" : "Close";
 
 	useEffect(() => {
@@ -215,7 +194,9 @@ export function NewsDetails({ news, open, onClose }: NewsDetailsProps) {
 			/>
 			<aside
 				ref={panelRef}
-				className={styles.panel}
+				className={
+					styles.panel + (side === "right" ? " " + styles.right : "")
+				}
 				role="dialog"
 				aria-modal={shown || undefined}
 				aria-hidden={shown ? undefined : true}
@@ -235,6 +216,9 @@ export function NewsDetails({ news, open, onClose }: NewsDetailsProps) {
 					</button>
 				</div>
 				<div className={styles.body}>
+					{formattedDate ? (
+						<div className={styles.date}>{formattedDate}</div>
+					) : null}
 					<h2 id={titleId} className={styles.title}>
 						{news.title}
 					</h2>
@@ -242,9 +226,6 @@ export function NewsDetails({ news, open, onClose }: NewsDetailsProps) {
 						<div className={styles.image}>
 							<img src={src} alt={news.title ?? ""} />
 						</div>
-					) : null}
-					{formattedDate ? (
-						<div className={styles.date}>{formattedDate}</div>
 					) : null}
 					{news.text ? (
 						news.text.includes("<") ? (
@@ -256,28 +237,13 @@ export function NewsDetails({ news, open, onClose }: NewsDetailsProps) {
 							<p className={styles.text}>{news.text}</p>
 						)
 					) : null}
-					{linkedEvent ? (
+					{showEvent && linkedEvent ? (
 						<section className={styles.event}>
 							<div className={styles.event_label}>Event</div>
-							{eventSrc ? (
-								<div className={styles.image}>
-									<img
-										src={eventSrc}
-										alt={linkedEvent.title ?? ""}
-									/>
-								</div>
-							) : null}
 							{linkedEvent.title ? (
 								<h3 className={styles.event_title}>
 									{linkedEvent.title}
 								</h3>
-							) : null}
-							{eventDates.length > 0 ? (
-								<ul className={styles.event_dates}>
-									{eventDates.map((line, index) => (
-										<li key={`${line}-${index}`}>{line}</li>
-									))}
-								</ul>
 							) : null}
 						</section>
 					) : null}

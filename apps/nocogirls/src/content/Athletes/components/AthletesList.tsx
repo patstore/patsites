@@ -1,4 +1,3 @@
-import { ArrowRight } from "lucide-react";
 import { useLocalization } from "@repo/core";
 import { useNavigate } from "@tanstack/react-router";
 import { toLocalizedHref } from "@provider";
@@ -6,7 +5,9 @@ import { useResolveImage } from "@ui";
 import type { CategoryRecord, PersonRecord } from "@types";
 import styles from "../Athletes.module.scss";
 
-function CategoryImage({ imageId, title }: { imageId: string; title: string }) {
+export type AthleteStatus = "all" | "active" | "inactive";
+
+function Flag({ imageId, title }: { imageId: string; title: string }) {
 	const resolveImage = useResolveImage();
 	const src = resolveImage(imageId);
 	if (!src) {
@@ -15,70 +16,119 @@ function CategoryImage({ imageId, title }: { imageId: string; title: string }) {
 	return <img src={src} alt={title} height={18} />;
 }
 
+function matchesStatus(athlete: PersonRecord, status: AthleteStatus) {
+	if (status === "all") {
+		return true;
+	}
+	return status === "active"
+		? athlete.active === true
+		: athlete.active !== true;
+}
+
 export function AthletesList({
 	athletes,
 	categories,
-	search
+	search,
+	status,
+	nationId
 }: {
 	athletes: PersonRecord[];
 	categories: CategoryRecord[];
 	search: string;
+	status: AthleteStatus;
+	/** Category id of the selected nation; empty shows every nation. */
+	nationId: string;
 }) {
 	const navigate = useNavigate();
 	const { language } = useLocalization();
+	const resolveImage = useResolveImage();
 	const sorted = [...athletes].sort((a, b) =>
 		(a.title ?? "").localeCompare(b.title ?? "")
 	);
-	const filtered = sorted.filter((athlete) =>
-		(athlete.title ?? "").toLowerCase().includes(search.toLowerCase())
+	const filtered = sorted.filter(
+		(athlete) =>
+			matchesStatus(athlete, status) &&
+			(!nationId || Boolean(athlete.categories?.includes(nationId))) &&
+			(athlete.title ?? "").toLowerCase().includes(search.toLowerCase())
 	);
 
 	const categoryFor = (ids: string[] | null | undefined) =>
 		categories.find((category) => ids?.includes(category.objectId));
 
+	if (filtered.length === 0) {
+		return (
+			<p className={styles.empty}>
+				{language === "de"
+					? "Keine Athletinnen gefunden"
+					: "No athletes found"}
+			</p>
+		);
+	}
+
 	return (
-		<div className={styles.athletes_list}>
-			{filtered.length === 0 ? (
-				<div className={styles.athlete_item}>
-					<p>No athletes found</p>
-				</div>
-			) : (
-				filtered.map((athlete) => {
-					const category = categoryFor(athlete.categories);
-					const href = toLocalizedHref(
-						`/athletes/${athlete.slug ?? athlete.objectId}`,
-						language
-					);
-					return (
-						<div
-							key={athlete.objectId}
-							className={styles.athlete_item}
-							onClick={() => void navigate({ href })}
+		<ul className={styles.athletes_list}>
+			{filtered.map((athlete) => {
+				const category = categoryFor(athlete.categories);
+				const src = athlete.image
+					? resolveImage(athlete.image)
+					: undefined;
+				const name = (athlete.title ?? "").trim();
+				const href = toLocalizedHref(
+					`/athletes/${athlete.slug ?? athlete.objectId}`,
+					language
+				);
+				return (
+					<li key={athlete.objectId} className={styles.athlete_card}>
+						<a
+							className={styles.athlete_card_link}
+							href={href}
+							onClick={(event) => {
+								if (
+									event.metaKey ||
+									event.ctrlKey ||
+									event.shiftKey ||
+									event.button !== 0
+								) {
+									return;
+								}
+								event.preventDefault();
+								void navigate({ href });
+							}}
 						>
-							<div className={styles.title}>
-								<div className={styles.athlete_item_image}>
-									{category?.image ? (
-										<CategoryImage
-											imageId={category.image}
-											title={athlete.title ?? ""}
-										/>
-									) : null}
-								</div>
-								<div className={styles.title}>
-									{(athlete.title ?? "")
-										.split(" ")
-										.map((word) => (
-											<h3 key={word}>{word}</h3>
-										))}
-								</div>
+							<div className={styles.athlete_card_image}>
+								{src ? (
+									<img src={src} alt="" loading="lazy" />
+								) : null}
+								{athlete.active !== true ? (
+									<span className={styles.tag}>
+										{language === "de"
+											? "inaktiv"
+											: "inactive"}
+									</span>
+								) : null}
 							</div>
-							<button className="round_button" type="button">
-								<ArrowRight size={12} />
-							</button>
-						</div>
-					);
-				})
-			)}
-		</div>
+							<div className={styles.athlete_card_content}>
+								<h3>{name}</h3>
+								{category ? (
+									<div
+										className={styles.athlete_card_country}
+									>
+										{category.image ? (
+											<Flag
+												imageId={category.image}
+												title=""
+											/>
+										) : null}
+										{category.title ? (
+											<span>{category.title}</span>
+										) : null}
+									</div>
+								) : null}
+							</div>
+						</a>
+					</li>
+				);
+			})}
+		</ul>
 	);
 }

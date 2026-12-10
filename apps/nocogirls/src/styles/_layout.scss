@@ -1,4 +1,4 @@
-@use 'variables';
+@use "variables";
 
 *,
 *::before,
@@ -17,7 +17,7 @@ html {
 body {
 	margin: 0;
 	min-height: 100vh;
-	background-color: var(--bg);
+	background-color: var(--light);
 }
 
 a {
@@ -64,7 +64,9 @@ code {
 }
 
 .page-content {
-	will-change: opacity, transform;
+	// No `will-change` here: it would turn the page into a stacking context, so
+	// the sticky filters (z-index 6) could not be layered above the header's
+	// scroll bar (z-index 5), which lives outside of the page content.
 	overflow-x: clip;
 	@supports not (overflow: clip) {
 		overflow-x: hidden;
@@ -247,6 +249,42 @@ code {
 	}
 	&.wrap {
 		flex-wrap: wrap;
+	}
+}
+
+// On-site filters (gallery, athletes, competitions): one sticky row, items
+// start at the left and the row scrolls horizontally when they do not fit.
+.filters {
+	position: sticky;
+	top: var(--header-height);
+	z-index: 6;
+	display: flex;
+	flex-flow: row nowrap;
+	align-items: flex-end;
+	justify-content: flex-start;
+	gap: var(--space-md);
+	// The side padding keeps focus outlines from being clipped by the overflow.
+	margin: 0 calc(var(--space-sm) * -1) var(--space-lg);
+	padding: var(--space-md) var(--space-sm);
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scrollbar-width: none;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+
+	> * {
+		flex: 0 0 auto;
+	}
+
+	.button {
+		white-space: nowrap;
+
+		&:focus-visible {
+			outline: 1px solid var(--border);
+			outline-offset: 3px;
+		}
 	}
 }
 

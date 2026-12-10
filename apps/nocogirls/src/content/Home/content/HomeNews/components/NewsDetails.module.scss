@@ -42,6 +42,17 @@
 		transform: translateX(-100%);
 	}
 
+	&.right {
+		left: auto;
+		right: 0;
+		border-right: 0;
+		border-left: 1px solid var(--border);
+
+		&[aria-hidden="true"] {
+			transform: translateX(100%);
+		}
+	}
+
 	@media (max-width: 768px) {
 		width: 90%;
 		max-width: 90%;
@@ -117,8 +128,9 @@
 	display: flex;
 	flex-direction: column;
 	gap: var(--space-md);
-	padding-top: var(--space-lg);
-	border-top: 1px solid var(--border);
+	padding: var(--space-md);
+	background-color: var(--light);
+	width: 100%;
 }
 
 .event_label {

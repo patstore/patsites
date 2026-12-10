@@ -106,7 +106,7 @@ export function HomeAthletes({ athletes }: HomeAthletesProps) {
 								<Field id="eyebrow">Unsere</Field>
 							</div>
 							<h2>
-								<span className="border">
+								<span>
 									<Field id="title">Athleten</Field>
 								</span>
 							</h2>

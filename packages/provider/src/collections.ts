@@ -117,15 +117,27 @@ function readLiveCollection(className: string): unknown[] {
 	return entry.result ?? [];
 }
 
+export type CollectionOptions = {
+	/**
+	 * CMS states to read from the snapshot. Defaults to `["published"]`;
+	 * `null` reads every state. Use it for records that are only looked up by id.
+	 */
+	states?: readonly string[] | null;
+};
+
 /** Published snapshot, or live rows — including `translations` — in draft mode. */
 export function usePatstoreCollection<T extends CollectionRecord>(
-	className: string
+	className: string,
+	options: CollectionOptions = {}
 ): T[] {
 	const localization = useOptionalLocalization();
+	const states = options.states === undefined ? ["published"] : options.states;
 	const records = (
 		isDraftMode() && isPublicClass(className)
 			? readLiveCollection(className)
-			: loadStaticRecords(className, { states: ["published"] })
+			: loadStaticRecords(className, {
+					states: states === null ? null : [...states]
+				})
 	) as T[];
 	if (!localization || localization.languages.length <= 1) {
 		return records.map(
@@ -143,8 +155,11 @@ export function usePatstoreCollection<T extends CollectionRecord>(
 }
 
 /** Collection rows plus a lookup by `objectId`. */
-export function useCollection<T extends CollectionRecord>(className: string) {
-	const items = usePatstoreCollection<T>(className);
+export function useCollection<T extends CollectionRecord>(
+	className: string,
+	options?: CollectionOptions
+) {
+	const items = usePatstoreCollection<T>(className, options);
 	const find = (id: string | null | undefined): T | undefined =>
 		id ? items.find((item) => item.objectId === id) : undefined;
 	return { items, find };

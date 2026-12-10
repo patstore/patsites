@@ -9,13 +9,13 @@ const NAV_BY_LANGUAGE: Record<string, HeaderNavItem[]> = {
 	de: [
 		{ path: "/gallery", label: "Galerie" },
 		{ path: "/athletes", label: "Athleten" },
-		{ path: "/calendar", label: "Kalender" },
+		{ path: "/calendar", label: "Wettkämpfe" },
 		{ path: "/about", label: "Über uns" }
 	],
 	en: [
 		{ path: "/gallery", label: "Gallery" },
 		{ path: "/athletes", label: "Athletes" },
-		{ path: "/calendar", label: "Calendar" },
+		{ path: "/calendar", label: "Competitions" },
 		{ path: "/about", label: "About" }
 	]
 };

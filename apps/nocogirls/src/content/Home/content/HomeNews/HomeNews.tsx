@@ -148,9 +148,7 @@ export function HomeNews({ news }: { news: EntryRecord[] }) {
 					ref={newsContainerRef}
 					className={
 						styles.news_elements_container +
-						(maxCounterValue > 0
-							? " " + styles.can_drag
-							: "")
+						(maxCounterValue > 0 ? " " + styles.can_drag : "")
 					}
 					onPointerDown={(event) => {
 						if (event.button !== 0 || maxOffsetRef.current <= 1) {

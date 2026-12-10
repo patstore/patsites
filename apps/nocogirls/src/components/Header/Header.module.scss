@@ -1,3 +1,31 @@
+// Background bar of the header. It is deliberately NOT a child of
+// `.site_header`: the header is `position: fixed` + `z-index`, which makes it
+// one stacking context, so nothing inside it can be layered between the page
+// content and the sticky filters (z-index: 6). As a sibling it sits at
+// z-index 5: above the page content, below the filters, below the header.
+.scroll_bar {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 5;
+	width: 100%;
+	height: var(--header-height);
+	background: var(--bg);
+	border-bottom: 0.6px solid var(--border);
+	transform: translateY(-100%);
+	pointer-events: none;
+	transition: transform 0.45s cubic-bezier(0.45, 0, 0.55, 1);
+	@media (prefers-reduced-motion: reduce) {
+		transition-duration: 0.01ms;
+	}
+	&[data-filter="true"] {
+		height: calc(var(--header-height) + 68px);
+	}
+	&.is_scrolled {
+		transform: translateY(0);
+	}
+}
+
 .site_header {
 	position: fixed;
 	top: 0;
@@ -8,25 +36,6 @@
 	background: transparent;
 	color: var(--dark);
 	transition: color 0.2s ease;
-	.scroll_bar {
-		position: absolute;
-		top: 0;
-		left: 0;
-		width: 100%;
-		height: 100%;
-		background: var(--bg);
-		border-bottom: 0.6px solid var(--border);
-		transform: translateY(-100%);
-		z-index: 0;
-		pointer-events: none;
-		transition: transform 0.45s cubic-bezier(0.45, 0, 0.55, 1);
-		@media (prefers-reduced-motion: reduce) {
-			transition-duration: 0.01ms;
-		}
-	}
-	&.is_scrolled .scroll_bar {
-		transform: translateY(0);
-	}
 	.inner {
 		position: relative;
 		z-index: 1;
@@ -38,6 +47,9 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--space-md);
+		&[data-filter="true"] {
+			border-bottom: 1px solid var(--border);
+		}
 	}
 	.logo {
 		display: flex;

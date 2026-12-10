@@ -36,6 +36,13 @@ export type PageTransitionProps = {
 	scrollToTop?: boolean;
 	className?: string;
 	style?: CSSProperties;
+	/**
+	 * Style of the element that wraps the current page. It is
+	 * `position: relative; z-index: 2` by default, which makes the page one
+	 * stacking context. Pass `{ zIndex: "auto" }` when elements inside the page
+	 * (e.g. sticky filters) must be layered against elements outside of it.
+	 */
+	contentStyle?: CSSProperties;
 };
 
 type PendingTransition = {
@@ -68,7 +75,8 @@ export function PageTransition({
 	ease = "power2.inOut",
 	scrollToTop = true,
 	className,
-	style
+	style,
+	contentStyle
 }: PageTransitionProps) {
 	registerGsap();
 	const scroll = useOptionalScroll();
@@ -374,7 +382,12 @@ export function PageTransition({
 		>
 			<div
 				ref={currentRef}
-				style={{ position: "relative", zIndex: 2, width: "100%" }}
+				style={{
+					position: "relative",
+					zIndex: 2,
+					width: "100%",
+					...contentStyle
+				}}
 			>
 				{view}
 			</div>

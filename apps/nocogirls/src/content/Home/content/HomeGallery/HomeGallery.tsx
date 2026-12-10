@@ -11,27 +11,31 @@ export type HomeGalleryProps = {
 	gallery: ImageRecord[];
 };
 
-type LaneItem = {
-	key: string;
+type LaneSource = {
+	id: string;
 	src: string;
 	alt: string;
+};
+
+type LaneItem = LaneSource & {
+	key: string;
 };
 
 const LANE_COPIES = 4;
 const TRAVEL_RATIO = 0.06;
 
-function toSources(images: ImageRecord[]): Array<{ src: string; alt: string }> {
+function toSources(images: ImageRecord[]): LaneSource[] {
 	return images.flatMap((image) => {
 		const src = imageSrc(image);
 		if (!src) {
 			return [];
 		}
-		return [{ src, alt: image.title ?? "" }];
+		return [{ id: image.objectId, src, alt: image.title ?? "" }];
 	});
 }
 
 function repeatItems(
-	sources: Array<{ src: string; alt: string }>,
+	sources: LaneSource[],
 	copies: number,
 	prefix: string
 ): LaneItem[] {
@@ -43,7 +47,8 @@ function repeatItems(
 				continue;
 			}
 			items.push({
-				key: `${prefix}-${copy}-${index}-${source.src}`,
+				key: `${prefix}-${copy}-${index}-${source.id}`,
+				id: source.id,
 				src: source.src,
 				alt: source.alt
 			});
@@ -102,6 +107,11 @@ export function HomeGallery({ gallery }: HomeGalleryProps) {
 	const { language } = useLocalization();
 	const scroll = useOptionalScroll();
 	const galleryHref = toLocalizedHref("/gallery", language);
+	const openImage = (id: string) => {
+		void navigate({
+			href: toLocalizedHref(`/gallery/${id}`, language)
+		});
+	};
 	const galleryArray = useMemo(
 		() => gallery.filter((image) => image.active),
 		[gallery]
@@ -168,7 +178,7 @@ export function HomeGallery({ gallery }: HomeGalleryProps) {
 							<Field id="eyebrow">Besuche unsere</Field>
 						</div>
 						<h2>
-							<span className="border">
+							<span>
 								<Field id="title">Galerie</Field>
 							</span>
 						</h2>
@@ -185,24 +195,36 @@ export function HomeGallery({ gallery }: HomeGalleryProps) {
 				<div className={styles.lanes}>
 					<div className={styles.lane} ref={lane1Ref}>
 						{lane1.map((item) => (
-							<img
+							<button
 								key={item.key}
-								className={styles.lane_image}
-								src={item.src}
-								alt={item.alt}
-								draggable={false}
-							/>
+								type="button"
+								className={styles.lane_button}
+								onClick={() => openImage(item.id)}
+							>
+								<img
+									className={styles.lane_image}
+									src={item.src}
+									alt={item.alt}
+									draggable={false}
+								/>
+							</button>
 						))}
 					</div>
 					<div className={styles.lane} ref={lane2Ref}>
 						{lane2.map((item) => (
-							<img
+							<button
 								key={item.key}
-								className={styles.lane_image}
-								src={item.src}
-								alt={item.alt}
-								draggable={false}
-							/>
+								type="button"
+								className={styles.lane_button}
+								onClick={() => openImage(item.id)}
+							>
+								<img
+									className={styles.lane_image}
+									src={item.src}
+									alt={item.alt}
+									draggable={false}
+								/>
+							</button>
 						))}
 					</div>
 				</div>

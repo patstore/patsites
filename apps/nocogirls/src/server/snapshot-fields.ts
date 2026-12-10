@@ -31,6 +31,7 @@ export const supplementFields: Record<string, SupplementalField[]> = {
 		{ id: "active", type: "checkbox" },
 		gallery
 	],
+	Location: [text("title"), text("name"), text("address")],
 	Person: [
 		text("title"),
 		text("description"),

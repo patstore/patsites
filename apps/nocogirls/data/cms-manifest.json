@@ -45,13 +45,15 @@
             "type": "text",
             "label": "Eyebrow",
             "default": "Get information about our"
-          },
-          "label": {
-            "type": "text",
-            "label": "Label",
-            "default": "Search for athletes"
           }
         }
+      }
+    },
+    "/calendar": {
+      "Calendar": {
+        "type": "section",
+        "label": "Calendar",
+        "content": {}
       }
     },
     "/gallery/{-$imageId}": {
