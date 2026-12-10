@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { SwitchButton } from "@ui";
 import CongressBox from "../../components/CongressBox";
-import { reviewPanel, reviewSwitch } from "../../styles";
+import { reviewPanel, reviewSwitch } from "./style";
 
 type ReviewView = { value: "video" | "gallery" | "article"; label: string };
 

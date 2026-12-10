@@ -12,7 +12,7 @@ export const menuContainer = css({
 		position: "relative",
 		display: "inline",
 		marginBottom: 0,
-		color: "inherit",
+		color: settings.colors.dark,
 		fontFamily: "Oswald, sans-serif",
 		letterSpacing: "0.4px",
 		fontWeight: 500,
@@ -51,7 +51,7 @@ export const headerContainer = settings.mq({
 	alignItems: "center",
 	padding: ["0 0.5em", "0 1em", "0 2em", "0 2em"],
 	// backgroundColor: settings.colors.white,
-	color: settings.colors.white,
+	// color: settings.colors.white,
 	transition: "background-color .4s ease"
 });
 
@@ -168,4 +168,19 @@ export const mobileMenu = settings.mq({
 	backgroundColor: settings.colors.white,
 	border: `1px solid ${settings.colors.grey}`,
 	zIndex: 13
+});
+
+export const logoContainer = css({
+	width: "108px",
+	height: "108px",
+	borderRadius: "50%",
+	display: "flex",
+	justifyContent: "center",
+	alignItems: "center",
+	backgroundColor: settings.colors.white,
+	boxShadow: "0 2px 5px rgba(0,0,0,.2)",
+	position: "fixed",
+	top: 0,
+	left: 0,
+	zIndex: 3
 });

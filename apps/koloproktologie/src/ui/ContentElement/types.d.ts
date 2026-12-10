@@ -21,6 +21,7 @@ export type ContentContainerProps = {
 	dividerTop?: boolean;
 	dividerBottom?: boolean;
 	noPaddingTop?: boolean;
+	noPaddingBottom?: boolean;
 };
 
 export type TextContentElementProps = {

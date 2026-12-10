@@ -32,21 +32,23 @@ const CongressPhases: React.FC<CongressPhasesProps> = ({
 	};
 
 	return (
-		<ContentContainer largeBackground={settings.colors.primaryLight}>
-			<div css={{ width: "100%" }}>
-				<CongressSteps
-					currentPhase={currentPhase}
-					selected={selected}
-					onSelect={handleSelect}
-				/>
+		<>
+			<ContentContainer noPaddingTop>
+				<div css={{ width: "100%", paddingTop: "30px" }}>
+					<CongressSteps
+						currentPhase={currentPhase}
+						selected={selected}
+						onSelect={handleSelect}
+					/>
+				</div>
 				<CongressSlider
 					congress={congress}
 					currentPhase={currentPhase}
 					selected={selected}
 					direction={direction}
 				/>
-			</div>
-		</ContentContainer>
+			</ContentContainer>
+		</>
 	);
 };
 

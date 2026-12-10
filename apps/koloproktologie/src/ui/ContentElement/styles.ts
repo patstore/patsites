@@ -3,11 +3,13 @@ import settings from "@settings";
 export const contentContainer = ({
 	background,
 	borderRadius,
-	noPaddingTop
+	noPaddingTop,
+	noPaddingBottom
 }: {
 	background: string;
 	borderRadius?: boolean;
 	noPaddingTop?: boolean;
+	noPaddingBottom?: boolean;
 }) =>
 	settings.mq({
 		width: "100%",
@@ -15,7 +17,7 @@ export const contentContainer = ({
 		backgroundColor: background,
 		overflow: "visible",
 		paddingTop: noPaddingTop ? "0px" : borderRadius ? "48px" : "72px",
-		paddingBottom: borderRadius ? "48px" : "72px",
+		paddingBottom: noPaddingBottom ? "0px" : borderRadius ? "48px" : "72px",
 		paddingLeft: [
 			settings.sizes.medium,
 			settings.sizes.large,

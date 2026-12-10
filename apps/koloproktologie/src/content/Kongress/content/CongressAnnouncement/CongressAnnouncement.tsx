@@ -7,7 +7,7 @@ import {
 	announcementText,
 	announcementWatermark,
 	announcementYear
-} from "../../styles";
+} from "./style";
 import { CongressInfo } from "../../functions";
 import { congressFallback } from "../../constants/congress";
 import logo from "./images/logo.webp";
@@ -31,9 +31,6 @@ const CongressAnnouncement: React.FC<CongressAnnouncementProps> = ({
 				<p className="announcement-kicker">53. Deutscher</p>
 				<h2 className="announcement-banner">
 					<span>Koloproktologen-Kongress</span>
-					<span className="announcement-city">
-						{city || congressFallback.city}
-					</span>
 				</h2>
 				<p className="announcement-date">{congress.date}</p>
 				<p className="announcement-venue">

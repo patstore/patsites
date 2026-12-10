@@ -72,7 +72,8 @@ const Kongress: React.FC = () => {
 				</Default>
 
 				<Preview>
-					<HeadContent title={congress.title} isInline />
+					{/* <HeadContent title={congress.title} isInline /> */}
+
 					<CongressEventInfo congress={congress} />
 					<CongressPhases
 						key={currentPhase}

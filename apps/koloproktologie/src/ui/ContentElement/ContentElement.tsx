@@ -17,14 +17,16 @@ const ContentContainer: React.FC<ContentContainerProps> = ({
 	padding = false,
 	dividerTop = false,
 	dividerBottom = false,
-	noPaddingTop = false
+	noPaddingTop = false,
+	noPaddingBottom = false
 }) => {
 	return (
 		<section
 			css={contentContainer({
 				background: largeBackground || settings.colors.white,
 				borderRadius,
-				noPaddingTop
+				noPaddingTop,
+				noPaddingBottom
 			})}
 		>
 			<div

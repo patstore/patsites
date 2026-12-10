@@ -13,6 +13,50 @@ export const headerVariants = {
 	}
 };
 
+export const PREVIEW_HEADER_START_HEIGHT = 110;
+export const PREVIEW_HEADER_SITE_HEIGHT = 60;
+export const PREVIEW_LOGO_HEIGHT = 66;
+export const PREVIEW_BADGE_SIZE = 96;
+export const PREVIEW_SHADOW = "0 2px 5px rgba(0,0,0,.2)";
+
+const previewTransition = { duration: 0.4, ease: "easeIn", delay: 0.1 };
+
+export const headerPreviewVariants = {
+	start: {
+		height: PREVIEW_HEADER_START_HEIGHT,
+		y: 0,
+		boxShadow: "0 2px 5px rgba(0,0,0,0)",
+		transition: { height: previewTransition }
+	},
+	site: {
+		height: PREVIEW_HEADER_SITE_HEIGHT,
+		y: 0,
+		boxShadow: PREVIEW_SHADOW,
+		transition: { height: previewTransition }
+	}
+};
+
+// Logo wrapper in preview mode: keeps the logo size, only moves it so that it
+// is centered in the badge in "site" (and centered in the header in "start").
+export const previewLogoVariants = {
+	start: {
+		scale: 1,
+		paddingTop: (PREVIEW_HEADER_START_HEIGHT - PREVIEW_LOGO_HEIGHT) / 2,
+		transition: { duration: 0.4 }
+	},
+	site: {
+		scale: 1,
+		paddingTop: (PREVIEW_BADGE_SIZE - PREVIEW_LOGO_HEIGHT) / 3,
+		transition: { duration: 0.4, ease: "easeIn", delay: 0.1 }
+	}
+};
+
+// Circular badge behind the logo in preview mode.
+export const previewBadgeVariants = {
+	start: { opacity: 0, transition: { duration: 0.2 } },
+	site: { opacity: 1, transition: { duration: 0.4, delay: 0.2 } }
+};
+
 export const topHeaderVariants = {
 	start: {
 		height: 30,

@@ -1,7 +1,12 @@
 import React from "react";
 import { Calendar, Clock, MapPin } from "lucide-react";
-import { Button, ContentContainer } from "@ui";
-import { eventInfoButton, eventInfoGrid, eventInfoItem } from "../styles";
+import { Button, ContentContainer, Divider } from "@ui";
+import {
+	eventInfoButton,
+	eventInfoGrid,
+	eventInfoItem,
+	headlineContainer
+} from "../styles";
 import { CongressInfo } from "../functions";
 import settings from "@settings";
 import { tag } from "@styles";
@@ -12,11 +17,14 @@ type CongressEventInfoProps = {
 
 /** Date, time, place and link of the upcoming congress. */
 const CongressEventInfo: React.FC<CongressEventInfoProps> = ({ congress }) => (
-	<ContentContainer noPaddingTop>
+	<ContentContainer noPaddingBottom>
+		<div css={headlineContainer}>
+			<h1>{congress.title}</h1>
+		</div>
 		<div css={eventInfoGrid}>
 			<div css={[eventInfoItem, tag]}>
 				<Calendar
-					size={20}
+					size={18}
 					aria-hidden="true"
 					color={settings.colors.primary}
 				/>
@@ -24,7 +32,7 @@ const CongressEventInfo: React.FC<CongressEventInfoProps> = ({ congress }) => (
 			</div>
 			<div css={[eventInfoItem, tag]}>
 				<Clock
-					size={20}
+					size={18}
 					aria-hidden="true"
 					color={settings.colors.primary}
 				/>
@@ -32,7 +40,7 @@ const CongressEventInfo: React.FC<CongressEventInfoProps> = ({ congress }) => (
 			</div>
 			<div css={[eventInfoItem, tag]}>
 				<MapPin
-					size={20}
+					size={18}
 					aria-hidden="true"
 					color={settings.colors.primary}
 				/>
@@ -46,6 +54,7 @@ const CongressEventInfo: React.FC<CongressEventInfoProps> = ({ congress }) => (
 				/>
 			</div>
 		</div>
+		<Divider showLine />
 	</ContentContainer>
 );
 

@@ -19,7 +19,7 @@ const componentStyles = {
 		large: "24px"
 	},
 	padding: {
-		tiny: "3px 9px",
+		tiny: "4.5px 9px",
 		small: "6px 12px",
 		medium: "24px",
 		large: "14px 28px"

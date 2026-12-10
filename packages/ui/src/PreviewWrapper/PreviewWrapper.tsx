@@ -29,7 +29,6 @@ export const Default = ({ children }: { children: React.ReactNode }) => {
 
 export default function PreviewWrapper({ children }: PreviewWrapperProps) {
 	const { preview, setPreview } = usePreviewStore();
-	console.log(preview);
 	return (
 		<>
 			{children}

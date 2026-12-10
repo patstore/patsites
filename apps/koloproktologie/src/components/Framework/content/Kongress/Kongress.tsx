@@ -42,7 +42,10 @@ const Kongress = () => {
 
 	useEffect(() => {
 		const currentPath = window.location.pathname;
-		if (currentPath.includes("/videos/")) {
+		if (
+			currentPath.includes("/videos/") ||
+			currentPath.includes("/kongress")
+		) {
 			setShowContent(false);
 		}
 		if (currentPath === "/") {

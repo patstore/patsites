@@ -8,7 +8,7 @@ import {
 	abstractLead,
 	abstractTopic,
 	abstractTopics
-} from "../../styles";
+} from "./style";
 import {
 	ABSTRACT_DEADLINE_LABEL,
 	ABSTRACT_SUBMISSION_URL
