@@ -33,8 +33,11 @@ const SearchFields: React.FC<SearchFieldsProps> = ({
 						latitude: number;
 						longitude: number;
 					};
-					const locationLatitude = coordinates.latitude;
-					const locationLongitude = coordinates.longitude;
+					const locationLatitude = coordinates?.latitude;
+					const locationLongitude = coordinates?.longitude;
+					if (!locationLatitude || !locationLongitude) {
+						return;
+					}
 					const distanceBetween = calculateDistance(
 						latitude,
 						longitude,

@@ -18,8 +18,6 @@ import settings from "@settings";
 import { env } from "@env";
 const mapsKey = env.googleMapsApiKey;
 
-console.log(mapsKey);
-
 const SpecialistSearch: React.FC = () => {
 	const [locations, setLocations] = useState<SearchSpecialistResult>([]);
 	const [highlightedLocation, setHighlightedLocation] = useState<
