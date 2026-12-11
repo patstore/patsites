@@ -1,4 +1,3 @@
-import { env } from "@env";
 import { navigate } from "@router";
 import { ContentContainer, GoogleMaps } from "@ui";
 import React, { useMemo, useState } from "react";
@@ -17,7 +16,8 @@ import filter_array from "./constants/filter_array";
 import SpecialistsHeader from "./components/SpecialistsHeader";
 import settings from "@settings";
 
-console.log(env.googleMapsApiKey);
+const mapsKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
+console.log(mapsKey);
 
 const SpecialistSearch: React.FC = () => {
 	const [locations, setLocations] = useState<SearchSpecialistResult>([]);
@@ -76,7 +76,7 @@ const SpecialistSearch: React.FC = () => {
 					/>
 					<FilterButtons filter={filter} setFilter={setFilter} />
 					<GoogleMaps
-						apiKey={env.googleMapsApiKey}
+						apiKey={mapsKey}
 						center={center}
 						zoom={11}
 						markers={filtereLocations.map((location) => ({
