@@ -17,6 +17,8 @@ import filter_array from "./constants/filter_array";
 import SpecialistsHeader from "./components/SpecialistsHeader";
 import settings from "@settings";
 
+console.log(env.googleMapsApiKey);
+
 const SpecialistSearch: React.FC = () => {
 	const [locations, setLocations] = useState<SearchSpecialistResult>([]);
 	const [highlightedLocation, setHighlightedLocation] = useState<

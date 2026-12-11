@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-09T14:45:41.626Z",
+    "generatedAt": "2026-12-11T12:51:14.723Z",
     "projectId": "EgRR0prozh",
     "moduleCount": 10,
     "states": null,
@@ -3931,6 +3931,21 @@
     }
   ],
   "locations": [
+    {
+      "id": "TG9jYXRpb246eEtSQzhKQVZURQ==",
+      "objectId": "xKRC8JAVTE",
+      "categories": null,
+      "title": "Asklepios Klinikum Bad Abbach",
+      "description": null,
+      "coordinates": null,
+      "data": {
+        "strasse": "Kaiser-Karl V.-Allee 3",
+        "plz": "93077",
+        "ort": "Bad Abbach",
+        "tel": "09405 18 2407 ",
+        "homepage": "www.asklepios.com/bad-abbach"
+      }
+    },
     {
       "id": "TG9jYXRpb246WmloZDhvaUE0dQ==",
       "objectId": "Zihd8oiA4u",
@@ -17191,7 +17206,7 @@
         "fax": "782 3315",
         "email": null,
         "homepage": "www.csj.de",
-        "kompetenzzentrum": "K"
+        "kompetenzzentrum": ""
       }
     },
     {
