@@ -15,8 +15,9 @@ import filter_array from "./constants/filter_array";
 
 import SpecialistsHeader from "./components/SpecialistsHeader";
 import settings from "@settings";
+import { env } from "@env";
+const mapsKey = env.googleMapsApiKey;
 
-const mapsKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
 console.log(mapsKey);
 
 const SpecialistSearch: React.FC = () => {
