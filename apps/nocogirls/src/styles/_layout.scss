@@ -31,14 +31,14 @@ button {
 section {
 	max-width: var(--content-max);
 	margin: 0 auto;
-	padding: 120px 24px;
+	padding: 90px 24px;
 	&.header-section {
 		max-width: 100%;
 		padding: 0;
 		margin: 0;
 	}
 	@media (max-width: 720px) {
-		padding: 90px 12px;
+		padding: 60px 12px;
 	}
 }
 
@@ -254,17 +254,59 @@ code {
 
 // On-site filters (gallery, athletes, competitions): one sticky row, items
 // start at the left and the row scrolls horizontally when they do not fit.
-.filters {
+// `.filters_bar` is the sticky frame (see the FilterBar component), `.filters`
+// the scrolling row inside. The frame blurs the edge on each side that still
+// has content to scroll to.
+.filters_bar {
 	position: sticky;
 	top: var(--header-height);
 	z-index: 6;
+	margin: 0 calc(var(--space-sm) * -1) var(--space-lg);
+
+	&::before,
+	&::after {
+		content: "";
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		z-index: 1;
+		width: 48px;
+		pointer-events: none;
+		opacity: 0;
+		transition: opacity 0.2s ease;
+		backdrop-filter: blur(5px);
+		-webkit-backdrop-filter: blur(5px);
+
+		@media (prefers-reduced-motion: reduce) {
+			transition-duration: 0.01ms;
+		}
+	}
+
+	&::before {
+		left: 0;
+		mask-image: linear-gradient(to right, #000 25%, transparent);
+		-webkit-mask-image: linear-gradient(to right, #000 25%, transparent);
+	}
+
+	&::after {
+		right: 0;
+		mask-image: linear-gradient(to left, #000 25%, transparent);
+		-webkit-mask-image: linear-gradient(to left, #000 25%, transparent);
+	}
+
+	&[data-fade-left]::before,
+	&[data-fade-right]::after {
+		opacity: 1;
+	}
+}
+
+.filters {
 	display: flex;
 	flex-flow: row nowrap;
 	align-items: flex-end;
 	justify-content: flex-start;
 	gap: var(--space-md);
-	// The side padding keeps focus outlines from being clipped by the overflow.
-	margin: 0 calc(var(--space-sm) * -1) var(--space-lg);
+	// The padding keeps focus outlines from being clipped by the overflow.
 	padding: var(--space-md) var(--space-sm);
 	overflow-x: auto;
 	overscroll-behavior-x: contain;
@@ -284,6 +326,12 @@ code {
 		&:focus-visible {
 			outline: 1px solid var(--border);
 			outline-offset: 3px;
+		}
+
+		// Switch buttons: only the selected one is green.
+		&:not(.active) {
+			background-color: var(--white);
+			color: var(--text);
 		}
 	}
 }

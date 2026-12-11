@@ -4,7 +4,6 @@
 	align-items: stretch;
 	justify-content: space-between;
 	border-top: 1px solid var(--border);
-	background-color: var(--bg);
 	.logo {
 		display: inline-flex;
 		align-items: center;
@@ -77,6 +76,9 @@
 		gap: var(--space-md);
 		border-top: 1px solid var(--border);
 		padding: 12px;
+		p {
+			font-size: var(--font-size-sm);
+		}
 		.footer_bottom_list {
 			display: flex;
 			flex-direction: row;

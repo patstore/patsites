@@ -64,6 +64,10 @@ export function Header() {
 		language,
 		siteLocalization.defaultLanguage
 	);
+	const de = language === "de";
+	const instagramLabel = de
+		? "Folge uns auf Instagram"
+		: "Follow us on Instagram";
 	const homePath = toLocalizedHref("/", language);
 	const [isNavOpen, setIsNavOpen] = useState(false);
 	const [isScrolled, setIsScrolled] = useState(false);
@@ -163,7 +167,7 @@ export function Header() {
 						}}
 					>
 						<div className={styles.logo_image}>
-							<img src="/logo.png" alt="No Co Girls" />
+							<img src="/logo.png" alt="NoCoGirls" />
 						</div>
 						<div
 							ref={logoTextRef}
@@ -172,14 +176,17 @@ export function Header() {
 						>
 							<div className={styles.divider} />
 							<span className={styles.logo_text}>
-								<span>no</span> <span>co</span>{" "}
-								<span>girls</span>
+								noco
+								<span style={{ fontWeight: 300 }}>girls</span>
 							</span>
 						</div>
 					</a>
 
 					<div className={styles.nav_cluster}>
-						<nav className={styles.desktop_nav} aria-label="Main">
+						<nav
+							className={styles.desktop_nav}
+							aria-label={de ? "Hauptnavigation" : "Main"}
+						>
 							<ul className={styles.nav_list}>
 								{navItems.map((item) => (
 									<HeaderNavLink
@@ -196,7 +203,7 @@ export function Header() {
 						</nav>
 						<nav
 							className={styles.nav + " " + styles.mobile_nav}
-							aria-label="Main"
+							aria-label={de ? "Hauptnavigation" : "Main"}
 						>
 							<div
 								className={styles.nav_expanded}
@@ -227,7 +234,7 @@ export function Header() {
 								<div className="flex column align-center justify-between gap-lg">
 									<div>
 										<div className="button dark">
-											<span>Follow us on Instagram</span>
+											<span>{instagramLabel}</span>
 											<Instagram size={12} />
 										</div>
 										<div className="divider" />
@@ -246,8 +253,15 @@ export function Header() {
 											</a>
 										</div>
 										<div className="footer_links">
-											<a href="https://www.no-co-girls.com/impressum">
-												Impressum
+											<a
+												href={toLocalizedHref(
+													"/impressum",
+													language
+												)}
+											>
+												{language === "en"
+													? "Legal notice"
+													: "Impressum"}
 											</a>
 										</div>
 									</div>
@@ -263,7 +277,13 @@ export function Header() {
 								tabIndex={0}
 								aria-expanded={isNavOpen}
 								aria-label={
-									isNavOpen ? "Close menu" : "Open menu"
+									isNavOpen
+										? de
+											? "Menü schließen"
+											: "Close menu"
+										: de
+											? "Menü öffnen"
+											: "Open menu"
 								}
 								onKeyDown={(event) => {
 									if (
@@ -284,7 +304,7 @@ export function Header() {
 								</div>
 								<div className={styles.menu_label}>
 									<p>
-										<span>Menu</span>
+										<span>{de ? "Menü" : "Menu"}</span>
 									</p>
 								</div>
 							</div>

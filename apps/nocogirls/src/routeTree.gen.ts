@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as CalendarRouteImport } from './routes/calendar'
 import { Route as DatenschutzRouteImport } from './routes/datenschutz'
+import { Route as ImpressumRouteImport } from './routes/impressum'
 import { Route as Char123LangChar125RouteRouteImport } from './routes/{-$lang}/route'
 import { Route as ApiPreviewRouteImport } from './routes/api/preview'
 import { Route as AthletesIndexRouteImport } from './routes/athletes/index'
@@ -22,6 +23,7 @@ import { Route as Char123LangChar125IndexRouteImport } from './routes/{-$lang}/i
 import { Route as Char123LangChar125AboutRouteImport } from './routes/{-$lang}/about'
 import { Route as Char123LangChar125CalendarRouteImport } from './routes/{-$lang}/calendar'
 import { Route as Char123LangChar125DatenschutzRouteImport } from './routes/{-$lang}/datenschutz'
+import { Route as Char123LangChar125ImpressumRouteImport } from './routes/{-$lang}/impressum'
 import { Route as Char123LangChar125AthletesIndexRouteImport } from './routes/{-$lang}/athletes/index'
 import { Route as Char123LangChar125AthletesSlugRouteImport } from './routes/{-$lang}/athletes/$slug'
 import { Route as Char123LangChar125GalleryChar123ImageIdChar125RouteImport } from './routes/{-$lang}/gallery/{-$imageId}'
@@ -44,6 +46,11 @@ const CalendarRoute = CalendarRouteImport.update({
 const DatenschutzRoute = DatenschutzRouteImport.update({
   id: '/datenschutz',
   path: '/datenschutz',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImpressumRoute = ImpressumRouteImport.update({
+  id: '/impressum',
+  path: '/impressum',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Char123LangChar125RouteRoute = Char123LangChar125RouteRouteImport.update({
@@ -94,6 +101,12 @@ const Char123LangChar125DatenschutzRoute =
     path: '/datenschutz',
     getParentRoute: () => Char123LangChar125RouteRoute,
   } as any)
+const Char123LangChar125ImpressumRoute =
+  Char123LangChar125ImpressumRouteImport.update({
+    id: '/impressum',
+    path: '/impressum',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
 const Char123LangChar125AthletesIndexRoute =
   Char123LangChar125AthletesIndexRouteImport.update({
     id: '/athletes/',
@@ -119,12 +132,14 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/calendar': typeof CalendarRoute
   '/datenschutz': typeof DatenschutzRoute
+  '/impressum': typeof ImpressumRoute
   '/api/preview': typeof ApiPreviewRoute
   '/athletes/$slug': typeof AthletesSlugRoute
   '/gallery/{-$imageId}': typeof GalleryChar123ImageIdChar125Route
   '/{-$lang}/about': typeof Char123LangChar125AboutRoute
   '/{-$lang}/calendar': typeof Char123LangChar125CalendarRoute
   '/{-$lang}/datenschutz': typeof Char123LangChar125DatenschutzRoute
+  '/{-$lang}/impressum': typeof Char123LangChar125ImpressumRoute
   '/athletes/': typeof AthletesIndexRoute
   '/{-$lang}/': typeof Char123LangChar125IndexRoute
   '/{-$lang}/athletes/$slug': typeof Char123LangChar125AthletesSlugRoute
@@ -136,12 +151,14 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/calendar': typeof CalendarRoute
   '/datenschutz': typeof DatenschutzRoute
+  '/impressum': typeof ImpressumRoute
   '/api/preview': typeof ApiPreviewRoute
   '/athletes/$slug': typeof AthletesSlugRoute
   '/gallery/{-$imageId}': typeof GalleryChar123ImageIdChar125Route
   '/{-$lang}/about': typeof Char123LangChar125AboutRoute
   '/{-$lang}/calendar': typeof Char123LangChar125CalendarRoute
   '/{-$lang}/datenschutz': typeof Char123LangChar125DatenschutzRoute
+  '/{-$lang}/impressum': typeof Char123LangChar125ImpressumRoute
   '/athletes': typeof AthletesIndexRoute
   '/{-$lang}': typeof Char123LangChar125IndexRoute
   '/{-$lang}/athletes/$slug': typeof Char123LangChar125AthletesSlugRoute
@@ -155,12 +172,14 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/calendar': typeof CalendarRoute
   '/datenschutz': typeof DatenschutzRoute
+  '/impressum': typeof ImpressumRoute
   '/api/preview': typeof ApiPreviewRoute
   '/athletes/$slug': typeof AthletesSlugRoute
   '/gallery/{-$imageId}': typeof GalleryChar123ImageIdChar125Route
   '/{-$lang}/about': typeof Char123LangChar125AboutRoute
   '/{-$lang}/calendar': typeof Char123LangChar125CalendarRoute
   '/{-$lang}/datenschutz': typeof Char123LangChar125DatenschutzRoute
+  '/{-$lang}/impressum': typeof Char123LangChar125ImpressumRoute
   '/athletes/': typeof AthletesIndexRoute
   '/{-$lang}/': typeof Char123LangChar125IndexRoute
   '/{-$lang}/athletes/$slug': typeof Char123LangChar125AthletesSlugRoute
@@ -175,12 +194,14 @@ export interface FileRouteTypes {
     | '/about'
     | '/calendar'
     | '/datenschutz'
+    | '/impressum'
     | '/api/preview'
     | '/athletes/$slug'
     | '/gallery/{-$imageId}'
     | '/{-$lang}/about'
     | '/{-$lang}/calendar'
     | '/{-$lang}/datenschutz'
+    | '/{-$lang}/impressum'
     | '/athletes/'
     | '/{-$lang}/'
     | '/{-$lang}/athletes/$slug'
@@ -192,12 +213,14 @@ export interface FileRouteTypes {
     | '/about'
     | '/calendar'
     | '/datenschutz'
+    | '/impressum'
     | '/api/preview'
     | '/athletes/$slug'
     | '/gallery/{-$imageId}'
     | '/{-$lang}/about'
     | '/{-$lang}/calendar'
     | '/{-$lang}/datenschutz'
+    | '/{-$lang}/impressum'
     | '/athletes'
     | '/{-$lang}'
     | '/{-$lang}/athletes/$slug'
@@ -210,12 +233,14 @@ export interface FileRouteTypes {
     | '/about'
     | '/calendar'
     | '/datenschutz'
+    | '/impressum'
     | '/api/preview'
     | '/athletes/$slug'
     | '/gallery/{-$imageId}'
     | '/{-$lang}/about'
     | '/{-$lang}/calendar'
     | '/{-$lang}/datenschutz'
+    | '/{-$lang}/impressum'
     | '/athletes/'
     | '/{-$lang}/'
     | '/{-$lang}/athletes/$slug'
@@ -229,6 +254,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   CalendarRoute: typeof CalendarRoute
   DatenschutzRoute: typeof DatenschutzRoute
+  ImpressumRoute: typeof ImpressumRoute
   ApiPreviewRoute: typeof ApiPreviewRoute
   AthletesSlugRoute: typeof AthletesSlugRoute
   GalleryChar123ImageIdChar125Route: typeof GalleryChar123ImageIdChar125Route
@@ -263,6 +289,13 @@ declare module '@tanstack/react-router' {
       path: '/datenschutz'
       fullPath: '/datenschutz'
       preLoaderRoute: typeof DatenschutzRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/impressum': {
+      id: '/impressum'
+      path: '/impressum'
+      fullPath: '/impressum'
+      preLoaderRoute: typeof ImpressumRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/{-$lang}': {
@@ -328,6 +361,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LangChar125DatenschutzRouteImport
       parentRoute: typeof Char123LangChar125RouteRoute
     }
+    '/{-$lang}/impressum': {
+      id: '/{-$lang}/impressum'
+      path: '/impressum'
+      fullPath: '/{-$lang}/impressum'
+      preLoaderRoute: typeof Char123LangChar125ImpressumRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
     '/{-$lang}/athletes/': {
       id: '/{-$lang}/athletes/'
       path: '/athletes'
@@ -356,6 +396,7 @@ interface Char123LangChar125RouteRouteChildren {
   Char123LangChar125AboutRoute: typeof Char123LangChar125AboutRoute
   Char123LangChar125CalendarRoute: typeof Char123LangChar125CalendarRoute
   Char123LangChar125DatenschutzRoute: typeof Char123LangChar125DatenschutzRoute
+  Char123LangChar125ImpressumRoute: typeof Char123LangChar125ImpressumRoute
   Char123LangChar125IndexRoute: typeof Char123LangChar125IndexRoute
   Char123LangChar125AthletesSlugRoute: typeof Char123LangChar125AthletesSlugRoute
   Char123LangChar125GalleryChar123ImageIdChar125Route: typeof Char123LangChar125GalleryChar123ImageIdChar125Route
@@ -367,6 +408,7 @@ const Char123LangChar125RouteRouteChildren: Char123LangChar125RouteRouteChildren
     Char123LangChar125AboutRoute: Char123LangChar125AboutRoute,
     Char123LangChar125CalendarRoute: Char123LangChar125CalendarRoute,
     Char123LangChar125DatenschutzRoute: Char123LangChar125DatenschutzRoute,
+    Char123LangChar125ImpressumRoute: Char123LangChar125ImpressumRoute,
     Char123LangChar125IndexRoute: Char123LangChar125IndexRoute,
     Char123LangChar125AthletesSlugRoute: Char123LangChar125AthletesSlugRoute,
     Char123LangChar125GalleryChar123ImageIdChar125Route:
@@ -385,6 +427,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   CalendarRoute: CalendarRoute,
   DatenschutzRoute: DatenschutzRoute,
+  ImpressumRoute: ImpressumRoute,
   ApiPreviewRoute: ApiPreviewRoute,
   AthletesSlugRoute: AthletesSlugRoute,
   GalleryChar123ImageIdChar125Route: GalleryChar123ImageIdChar125Route,

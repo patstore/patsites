@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-10T16:18:09.234Z",
+    "generatedAt": "2026-12-11T10:28:10.300Z",
     "projectId": "H7eK6Fv3cn",
     "source": "cms",
     "languages": [
@@ -59,8 +59,12 @@
         "value": "Search for athletes"
       },
       {
+        "path": "Athlete.eyebrow",
+        "value": "Athlete Profile"
+      },
+      {
         "path": "About.eyebrow",
-        "value": "The people behind this sitte"
+        "value": "The people behind this site"
       },
       {
         "path": "About.title",
@@ -68,11 +72,31 @@
       },
       {
         "path": "About.content",
-        "value": "We are Flawia and Theresa, two female photographers who have been working at Nordic Combined competitions for many years. Following the IOC`&apos`s devastating decision against accepting female NC athletes for the 2026 Olympics, we are now more determined than ever to get them there! Our goal is to give them a platform and to promote them with a professional online presence to attract sponsors and broaden their opportunities. We created this website where we are mainly sharing pictures and short news from the competitions. We aim to convey how undenialably strong, hard working and determined the women competing in NC are. If you are interested in supporting our project please don`&apos`t hesitate to contact us.nocogirls@nocogirls.comor just visit our instagram page @nocogirls."
+        "value": "<p><span style=\"color: rgb(23, 20, 17);\">We are Flawia and Theresa, two female photographers who have been working at Nordic Combined competitions for many years.</span></p>"
       },
       {
-        "path": "Athlete.eyebrow",
-        "value": "Athlete Profile"
+        "path": "en-GB.About.eyebrow",
+        "value": ""
+      },
+      {
+        "path": "en-GB.About.title",
+        "value": "About Us"
+      },
+      {
+        "path": "en-GB.About.content",
+        "value": "<p><span style=\"color: rgb(23, 20, 17);\">We are Flawia and Theresa, two female photographers who have been working at Nordic Combined competitions for many years.</span></p>"
+      },
+      {
+        "path": "de-DE.About.eyebrow",
+        "value": ""
+      },
+      {
+        "path": "de-DE.About.title",
+        "value": "Über uns"
+      },
+      {
+        "path": "de-DE.About.content",
+        "value": "<p>Wir sind Flawia und Theresa</p>"
       }
     ],
     "/athletes/$slug": [],

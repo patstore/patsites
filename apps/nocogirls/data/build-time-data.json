@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-10T13:59:55.091Z",
+    "generatedAt": "2026-12-11T10:28:11.232Z",
     "projectId": "H7eK6Fv3cn",
     "moduleCount": 8,
     "states": null,
@@ -2242,8 +2242,8 @@
       "id": "RW50cnk6d1RzSGhFOUpoVw==",
       "objectId": "wTsHhE9JhW",
       "categories": null,
-      "title": "test",
-      "text": "<p>Nordische Kombination fehlt bei Olympia.</p>",
+      "title": "Nodische Kombination gestrichen",
+      "text": "<p>Keine Nordische Kombination </p>",
       "image": "Z3q5sUA4FQ",
       "state": "published",
       "gallery": null,
@@ -2257,6 +2257,14 @@
         "en-GB": {
           "text": "<p>NO to Nordic Combined women. NO to Nordic Combined. The IOC erases Nordic Combined from the Olympics. We are lost for words. We are heartbroken.</p><p>We need some time to process these brutal news. </p>",
           "title": "test de"
+        },
+        "en": {
+          "title": "International Olympic Comitee removes Nordic Combined from the Olympic program for 2030",
+          "text": "<p>NO to Nordic Combined women. NO to Nordic Combined. The IOC erases Nordic Combined from the Olympics. We are lost for words. We are heartbroken.</p><p>We need some time to process these brutal news. We will be back.</p>"
+        },
+        "de": {
+          "title": "Nodische Kombination gestrichen",
+          "text": "<p>Keine Nordische Kombination </p>"
         }
       }
     },
@@ -2320,10 +2328,17 @@
       "id": "Q2F0ZWdvcnk6YmtFOUJLazBSVg==",
       "objectId": "bkE9BKk0RV",
       "categories": null,
-      "title": "Russland",
+      "title": "Russia",
       "image": "B7eGecGbdd",
       "gallery": null,
-      "translations": null
+      "translations": {
+        "de": {
+          "title": "Russland"
+        },
+        "en": {
+          "title": "Russia"
+        }
+      }
     },
     {
       "id": "Q2F0ZWdvcnk6cFZzRVhsMWxaag==",

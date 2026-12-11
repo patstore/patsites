@@ -114,11 +114,27 @@ a {
 	font-weight: 600;
 	letter-spacing: 1.2px;
 	text-transform: uppercase;
-	color: var(--white);
+	color: var(--primary);
 	display: block;
 	width: fit-content;
-	padding: var(--space-xs) var(--space-md);
-	background-color: var(--primary);
+	background-color: var(--light);
+	position: relative;
+	// margin-left: 12px;
+	// padding: var(--space-xs) var(--space-md);
+	margin-bottom: 24px;
+	// &::before {
+	// 	content: "";
+	// 	display: block;
+	// 	width: 9px;
+	// 	height: 9px;
+	// 	background-color: var(--primary);
+	// 	position: absolute;
+	// 	top: 50%;
+	// 	left: -12px;
+	// 	transform: translateY(-50%);
+	// 	z-index: 1;
+	// 	border-radius: 50%;
+	// }
 	&.transform {
 		transform: translateY(1px);
 	}

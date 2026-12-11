@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 import { Section, useLocalization } from "@repo/core";
 import { useCollection } from "@repo/provider";
-import { Footer } from "@components";
+import { FilterBar, Footer } from "@components";
 import type { EntryRecord, EventRecord, LocationRecord } from "@types";
 import { NewsDetails } from "../Home/content/HomeNews/components/NewsDetails";
 import { defaultSeasonId, seasonLabel } from "../shared/seasons";
@@ -52,8 +52,7 @@ export function Calendar() {
 
 					{seasons.length > 0 ? (
 						<>
-							<div
-								className="filters"
+							<FilterBar
 								role="group"
 								aria-label={
 									de ? "Saison wählen" : "Select season"
@@ -82,7 +81,7 @@ export function Calendar() {
 										)}
 									</button>
 								))}
-							</div>
+							</FilterBar>
 
 							{activeSeason ? (
 								<div

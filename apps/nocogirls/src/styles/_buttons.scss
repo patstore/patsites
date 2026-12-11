@@ -1,4 +1,4 @@
-@use 'variables';
+@use "variables";
 
 .round_button {
 	display: flex;
@@ -7,7 +7,7 @@
 	width: 40px;
 	height: 40px;
 	border-radius: 50%;
-	border: 1px solid var(--border);
+	border: none;
 	cursor: pointer;
 	transition: background-color 0.3s ease-in-out;
 	background-color: var(--white);
@@ -24,14 +24,14 @@
 	align-items: center;
 	justify-content: center;
 	padding: var(--space-md) var(--space-lg);
-	background-color: var(--white);
-	color: var(--text);
+	background-color: var(--primary);
+	color: var(--white);
 	cursor: pointer;
 	text-transform: uppercase;
 	font-weight: 600;
 	font-size: var(--font-size-sm);
 	transition: background-color 0.2 s ease-in-out;
-	border: 1px solid var(--border);
+	border: none;
 	gap: var(--space-xs);
 	text-decoration: none;
 	> * {
@@ -48,4 +48,19 @@
 		background-color: var(--dark);
 		color: var(--white);
 	}
+}
+
+// `--white` is the dark surface in dark mode and `--dark` is white, so the
+// green fill would render with dark text. Use the dark surface instead, and
+// keep the selected button green with white text.
+:root[data-theme="dark"] .button {
+	color: var(--dark);
+	&.dark {
+		color: var(--white);
+	}
+
+	// &:not(.active) {
+	// 	background-color: var(--white);
+	// 	color: var(--text);
+	// }
 }

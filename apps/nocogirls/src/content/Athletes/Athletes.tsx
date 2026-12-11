@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ChevronDown, Search } from "lucide-react";
 import { Field, Section, useLocalization } from "@repo/core";
-import { Footer } from "@components";
+import { FilterBar, Footer } from "@components";
 import { useCollection } from "@repo/provider";
 import type { CategoryRecord, PersonRecord } from "@types";
 import { AthletesList, type AthleteStatus } from "./components/AthletesList";
@@ -42,9 +42,9 @@ export function Athletes() {
 								Get information about our
 							</Field>
 						</div>
-						<h1 id="title">Athletes</h1>
+						<h1 id="title">{de ? "Athleten" : "Athletes"}</h1>
 					</div>
-					<div className="filters">
+					<FilterBar>
 						<div
 							className={styles.status}
 							role="group"
@@ -112,7 +112,7 @@ export function Athletes() {
 								<Search size={14} aria-hidden />
 							</span>
 						</label>
-					</div>
+					</FilterBar>
 					<AthletesList
 						athletes={athletes}
 						categories={categories}

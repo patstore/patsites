@@ -262,6 +262,82 @@ export function useHorizontalLane(options: UseHorizontalLaneOptions) {
 			}
 		};
 
+		// Touch / pen swipe on the images themselves.
+		const swipe = {
+			id: -1,
+			startX: 0,
+			startY: 0,
+			startLaneX: 0,
+			lastX: 0,
+			lastTime: 0,
+			velocity: 0,
+			active: false,
+			moved: false
+		};
+
+		const onSwipeDown = (event: PointerEvent) => {
+			if (event.pointerType === "mouse" || swipe.id !== -1) {
+				return;
+			}
+			swipe.id = event.pointerId;
+			swipe.startX = event.clientX;
+			swipe.startY = event.clientY;
+			swipe.startLaneX = state.x;
+			swipe.lastX = event.clientX;
+			swipe.lastTime = event.timeStamp;
+			swipe.velocity = 0;
+			swipe.active = false;
+			swipe.moved = false;
+		};
+
+		const onSwipeMove = (event: PointerEvent) => {
+			if (event.pointerId !== swipe.id) {
+				return;
+			}
+			const dx = event.clientX - swipe.startX;
+			if (!swipe.active) {
+				const dy = event.clientY - swipe.startY;
+				if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) {
+					return;
+				}
+				swipe.active = true;
+				swipe.moved = true;
+				viewport.setPointerCapture(event.pointerId);
+			}
+			const elapsed = event.timeStamp - swipe.lastTime;
+			if (elapsed > 0) {
+				swipe.velocity = (event.clientX - swipe.lastX) / elapsed;
+			}
+			swipe.lastX = event.clientX;
+			swipe.lastTime = event.timeStamp;
+			render(swipe.startLaneX + dx, 0.08);
+		};
+
+		const onSwipeEnd = (event: PointerEvent) => {
+			if (event.pointerId !== swipe.id) {
+				return;
+			}
+			const wasActive = swipe.active;
+			swipe.id = -1;
+			swipe.active = false;
+			if (viewport.hasPointerCapture(event.pointerId)) {
+				viewport.releasePointerCapture(event.pointerId);
+			}
+			if (wasActive && event.type === "pointerup") {
+				// Short momentum after a flick.
+				render(state.x + swipe.velocity * 300, 0.7);
+			}
+		};
+
+		// A swipe must not open the image it ended on.
+		const onSwipeClick = (event: MouseEvent) => {
+			if (swipe.moved) {
+				swipe.moved = false;
+				event.preventDefault();
+				event.stopPropagation();
+			}
+		};
+
 		const onResize = () => {
 			layout();
 			render(state.x, 0);
@@ -272,6 +348,11 @@ export function useHorizontalLane(options: UseHorizontalLaneOptions) {
 		track.addEventListener("pointermove", onPointerMove);
 		track.addEventListener("pointerup", onPointerUp);
 		track.addEventListener("pointercancel", onPointerUp);
+		viewport.addEventListener("pointerdown", onSwipeDown);
+		viewport.addEventListener("pointermove", onSwipeMove);
+		viewport.addEventListener("pointerup", onSwipeEnd);
+		viewport.addEventListener("pointercancel", onSwipeEnd);
+		viewport.addEventListener("click", onSwipeClick, true);
 		window.addEventListener("resize", onResize);
 		const observer = new ResizeObserver(onResize);
 		observer.observe(viewport);
@@ -283,6 +364,11 @@ export function useHorizontalLane(options: UseHorizontalLaneOptions) {
 			track.removeEventListener("pointermove", onPointerMove);
 			track.removeEventListener("pointerup", onPointerUp);
 			track.removeEventListener("pointercancel", onPointerUp);
+			viewport.removeEventListener("pointerdown", onSwipeDown);
+			viewport.removeEventListener("pointermove", onSwipeMove);
+			viewport.removeEventListener("pointerup", onSwipeEnd);
+			viewport.removeEventListener("pointercancel", onSwipeEnd);
+			viewport.removeEventListener("click", onSwipeClick, true);
 			window.removeEventListener("resize", onResize);
 			observer.disconnect();
 			gsap.killTweensOf(lane);

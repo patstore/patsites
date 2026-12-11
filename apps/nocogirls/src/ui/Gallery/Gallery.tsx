@@ -159,7 +159,9 @@ export function Gallery(props: GalleryProps) {
 								<GalleryImage
 									key={image.objectId}
 									image={image}
-									hidden={index < pageStart || index >= pageEnd}
+									hidden={
+										index < pageStart || index >= pageEnd
+									}
 									onSelect={choose}
 								/>
 							) : null

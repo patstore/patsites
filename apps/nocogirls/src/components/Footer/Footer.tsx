@@ -17,6 +17,8 @@ export function Footer({ size = "large" }: FooterProps) {
 		siteLocalization.defaultLanguage
 	);
 
+	const legalLabel = language === "en" ? "Legal notice" : "Impressum";
+
 	if (size === "small") {
 		return (
 			<div className={styles.footer_bottom}>
@@ -24,11 +26,15 @@ export function Footer({ size = "large" }: FooterProps) {
 					<p>{new Date().getFullYear()}</p>
 				</div>
 				<div className={styles.footer_bottom_list}>
-					<a>Impressum</a>
+					<a href={toLocalizedHref("/impressum", language)}>
+						{legalLabel}
+					</a>
 					<a href={toLocalizedHref("/datenschutz", language)}>
 						{language === "en" ? "Privacy" : "Datenschutz"}
 					</a>
-					<a>Contact</a>
+					<a href="mailto:nocogirls@nocogirls.com">
+						{language === "en" ? "Contact" : "Kontakt"}
+					</a>
 				</div>
 			</div>
 		);
@@ -60,14 +66,18 @@ export function Footer({ size = "large" }: FooterProps) {
 					))}
 					<div className="divider" />
 					<div className="button dark">
-						<span>Follow us on Instagram</span>
+						<span>
+							{language === "en"
+								? "Follow us on Instagram"
+								: "Folge uns auf Instagram"}
+						</span>
 						<Instagram size={12} />
 					</div>
 				</div>
 			</div>
 			<div className={styles.footer_bottom}>
 				<div>
-					<p>{new Date().getFullYear()}</p>
+					<p>© {new Date().getFullYear()}</p>
 				</div>
 				<div className="flex row align-center gap-md justify-center">
 					<div className="footer_links">
@@ -76,8 +86,8 @@ export function Footer({ size = "large" }: FooterProps) {
 						</a>
 					</div>
 					<div className="footer_links">
-						<a href="https://www.no-co-girls.com/impressum">
-							Impressum
+						<a href={toLocalizedHref("/impressum", language)}>
+							{legalLabel}
 						</a>
 					</div>
 				</div>

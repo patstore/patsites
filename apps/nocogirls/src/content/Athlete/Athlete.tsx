@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Field, Section } from "@repo/core";
+import { Field, Section, useLocalization } from "@repo/core";
 import {
 	Gallery,
 	getImageSrc,
@@ -12,6 +12,7 @@ import type { CategoryRecord, ImageRecord, PersonRecord } from "@types";
 import styles from "./Athlete.module.scss";
 
 export function Athlete({ slug }: { slug: string }) {
+	const { language } = useLocalization();
 	const resolveImage = useResolveImage();
 	const setActiveImage = useGalleryStore((state) => state.setActiveImage);
 	const activeImage = useGalleryStore((state) => state.activeImage);
@@ -62,7 +63,13 @@ export function Athlete({ slug }: { slug: string }) {
 	}, [athleteImage, setActiveImage]);
 
 	if (!athlete) {
-		return <p>Athlete not found</p>;
+		return (
+			<p>
+				{language === "de"
+					? "Athletin nicht gefunden"
+					: "Athlete not found"}
+			</p>
+		);
 	}
 
 	return (

@@ -27,7 +27,7 @@ export function LanguageToggle() {
 		<div
 			className={styles["language-toggle"]}
 			role="group"
-			aria-label="Language"
+			aria-label={language === "de" ? "Sprache" : "Language"}
 		>
 			{languages.map((lang, index) => (
 				<Fragment key={lang}>
@@ -39,7 +39,11 @@ export function LanguageToggle() {
 						}
 						onClick={() => switchLanguage(lang)}
 						aria-pressed={lang === language}
-						aria-label={`Switch to ${languageLabel(lang)}`}
+						aria-label={
+							language === "de"
+								? `Wechseln zu ${languageLabel(lang)}`
+								: `Switch to ${languageLabel(lang)}`
+						}
 					>
 						{languageLabel(lang)}
 					</button>

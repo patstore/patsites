@@ -15,6 +15,9 @@
 	width: 100%;
 	min-height: 0;
 	overflow: hidden;
+	// Horizontal swipes are handled by useHorizontalLane; vertical ones still
+	// scroll the page.
+	touch-action: pan-y;
 }
 
 .lane {

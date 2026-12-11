@@ -11,6 +11,7 @@ function isKnownPage(canonicalPath: string): boolean {
 		canonicalPath === "/" ||
 		canonicalPath === "/about" ||
 		canonicalPath === "/datenschutz" ||
+		canonicalPath === "/impressum" ||
 		canonicalPath === "/athletes" ||
 		canonicalPath.startsWith("/athletes/") ||
 		canonicalPath === "/calendar" ||

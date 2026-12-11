@@ -11,7 +11,7 @@
 	width: 100%;
 	height: var(--header-height);
 	background: var(--bg);
-	border-bottom: 0.6px solid var(--border);
+	// border-bottom: 0.6px solid var(--border);
 	transform: translateY(-100%);
 	pointer-events: none;
 	transition: transform 0.45s cubic-bezier(0.45, 0, 0.55, 1);
@@ -58,8 +58,7 @@
 		text-decoration: none;
 		font-weight: 700;
 		letter-spacing: -0.02em;
-		background: var(--white);
-		border: 1px solid var(--dark);
+		background: var(--bg);
 		width: max-content;
 	}
 	.logo_image {
@@ -70,7 +69,7 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		background: var(--white);
+		background: var(--bg);
 		img {
 			height: 24px;
 			width: 24px;
@@ -179,7 +178,7 @@
 		white-space: nowrap;
 		transition: transform 0.3s ease-out;
 		z-index: 1;
-		padding: 18px;
+		padding: 12px 18px 18px 18px;
 		background-color: var(--bg);
 		color: var(--text);
 		&[aria-hidden="true"] {
@@ -200,11 +199,10 @@
 		margin: 0;
 		padding: 9px 12px;
 		gap: var(--space-sm);
-		background: var(--bg-elevated);
+		background: var(--bg);
 		white-space: nowrap;
 		cursor: pointer;
 		user-select: none;
-		border: 1px solid var(--border);
 
 		.menu_label {
 			width: 60px;
@@ -238,7 +236,7 @@
 		display: flex;
 		align-items: stretch;
 		background: var(--bg-elevated);
-		border: 1px solid var(--border);
+		// border: 1px solid var(--border);
 		z-index: 3;
 		&:empty {
 			display: none;
@@ -301,7 +299,7 @@
 		position: relative;
 		width: 24px;
 		height: 24px;
-		background: var(--bg);
+		background: transparent;
 		cursor: pointer;
 		transition: background 0.15s ease;
 
@@ -353,14 +351,14 @@
 			}
 		}
 		.mobile_nav .nav_collapsed:not(.is_open) {
-			background: transparent;
+			background: var(--bg);
 			border-color: transparent;
 			color: #ffffff;
 			.burger_container {
 				background: transparent;
 			}
 			.burger_line {
-				background: #ffffff;
+				background: var(--text);
 			}
 		}
 		.mobile_nav .nav_collapsed.is_open {
@@ -434,9 +432,9 @@
 .theme_toggle_button {
 	min-width: 2.25rem;
 	padding: 9px 12px;
-	border: 0;
+	border: none;
 	background: transparent;
-	color: var(--text-muted);
+	color: var(--text);
 	font: inherit;
 	font-size: 0.75rem;
 	font-weight: 600;
@@ -455,11 +453,10 @@
 	&.is-active {
 		text-decoration: underline;
 	}
-	&:first-child {
-		border-right: 1px solid var(--border);
+	button {
+		border: none;
 	}
-	&[data-active="true"] {
-		background: var(--dark);
-		color: var(--white);
-	}
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
 }

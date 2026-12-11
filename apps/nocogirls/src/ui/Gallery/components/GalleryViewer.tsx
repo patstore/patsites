@@ -153,7 +153,11 @@ export function GalleryViewer({ images, onSelect }: GalleryViewerProps) {
 			</div>
 			<div className={styles.stage}>
 				{src ? (
-					<img src={src} alt={current.title ?? ""} draggable={false} />
+					<img
+						src={src}
+						alt={current.title ?? ""}
+						draggable={false}
+					/>
 				) : null}
 			</div>
 			<div className={styles.footer}>

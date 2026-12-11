@@ -239,7 +239,9 @@ export function NewsDetails({
 					) : null}
 					{showEvent && linkedEvent ? (
 						<section className={styles.event}>
-							<div className={styles.event_label}>Event</div>
+							<div className={styles.event_label}>
+								{language === "de" ? "Wettkampf" : "Event"}
+							</div>
 							{linkedEvent.title ? (
 								<h3 className={styles.event_title}>
 									{linkedEvent.title}

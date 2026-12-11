@@ -3,7 +3,7 @@ import { ChevronDown } from "lucide-react";
 import { Field, Section, useLocalization } from "@repo/core";
 import { useNavigate } from "@tanstack/react-router";
 import { useCollection } from "@repo/provider";
-import { Footer } from "@components";
+import { FilterBar, Footer } from "@components";
 import { toLocalizedHref } from "@provider";
 import type { EventRecord, ImageRecord } from "@types";
 import { Gallery, imageSrc, useGalleryStore } from "@ui";
@@ -144,7 +144,7 @@ export function GalleryPage({
 							</Field>
 						</h1>
 					</div>
-					<div className="filters">
+					<FilterBar>
 						<label className={styles.field}>
 							<span className={styles.select_wrap}>
 								<select
@@ -215,7 +215,7 @@ export function GalleryPage({
 						>
 							{de ? "Filter entfernen" : "Clear filters"}
 						</button>
-					</div>
+					</FilterBar>
 					<Gallery
 						images={visible}
 						type="grid"
