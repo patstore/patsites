@@ -71,7 +71,7 @@ const Grundkurs: React.FC = () => {
 				>
 					<div css={{ paddingTop: settings.sizes.medium }}>
 						<p css={{ marginBlockEnd: "4px !important" }}>
-							13. März 2027 - 11:30 - 12:45 Uhr <br />
+							13. März 2027 - 11:15 - 12:45 Uhr <br />
 							Kongress am Park Augsburg
 						</p>
 						<p

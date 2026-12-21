@@ -19,7 +19,7 @@ const BasicCourse: React.FC = () => {
 						</h3>
 						<h3>
 							<a
-								href="https://www.viszeralmedizin.com/programm/wissenschaftliches-programm/kursangebot/"
+								href="https://www.koloproktologen-kongress.de/content.php?fksart=9&flDay=false&topic=Seminare+BCD"
 								title="Viszeralmedizin 2026"
 								target="_blank"
 								rel="noopener noreferrer"

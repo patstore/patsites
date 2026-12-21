@@ -1,5 +1,13 @@
 export const directorate = [
 	{
+		year: "2026",
+		chairman: "Bussen",
+		deputy: "Krammer",
+		first_secretarary: "Breitkopf",
+		second_secretary: "Fürst",
+		treasury: "Sterzing"
+	},
+	{
 		year: "2025",
 		chairman: "Bussen",
 		deputy: "Krammer",
