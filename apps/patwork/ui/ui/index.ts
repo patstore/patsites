@@ -8,3 +8,4 @@ export * from "./SlideIn";
 export * from "./BrowserMockup";
 export * from "./PhoneMockup";
 export * from "./ContentBox";
+export * from "./Counter";

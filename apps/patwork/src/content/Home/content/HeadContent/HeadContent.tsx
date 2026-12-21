@@ -1,20 +1,26 @@
-import { WorkContent } from "../WorksContent";
-import ScrollIndicator from "./components/ScrollIndicator";
-import Title from "./components/Title";
-import TitleCard from "./components/TitleCard";
+import { Link } from "@tanstack/react-router";
+import { AnimateText } from "@repo/core";
+import { AnimateContent } from "@/animations";
+import { useLocaleStore } from "@/i18n/locale";
+import { homeCopy } from "../../copy";
 
 const HeadContent = () => {
+	const locale = useLocaleStore((state) => state.locale);
+	const copy = homeCopy[locale];
+
 	return (
-		<div className="head-container large">
-			{/* <div className="head-content-container large"> */}
-			<WorkContent />
-			<div className="inner">
-				<div className=" section-container-element w-100 row align-end justify-space-between">
-					<Title />
-					<TitleCard />
-				</div>
+		<header className="page-header left" aria-label="patwork">
+			<div className="headline">
+				<h1 className="large uppercase">
+					<AnimateText>{copy.titleLine1}</AnimateText>
+					<AnimateText delay={0.12}>{copy.titleLine2}</AnimateText>
+				</h1>
+				<p>
+					<AnimateContent delay={0.28}>{copy.intro}</AnimateContent>
+				</p>
+				<Link to="/projekte">{copy.allWorks}</Link>
 			</div>
-		</div>
+		</header>
 	);
 };
 

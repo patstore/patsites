@@ -12,6 +12,19 @@ export type TransitionMotion = {
 	delay?: number;
 	/** Overrides the timeline duration for this tween. */
 	duration?: number;
+	ease?: string;
+};
+
+/** Veil drawn over the cloned previous page while that page exits. */
+export type ExitOverlay = {
+	/** CSS color. Opacity is animated separately. */
+	color?: string;
+	/** Peak opacity. */
+	opacity?: number;
+	/** Fade-in duration in seconds. Defaults to the page transition duration. */
+	duration?: number;
+	/** Defaults to the page transition ease. */
+	ease?: string;
 };
 
 export type SharedElementTransition = {
@@ -40,6 +53,11 @@ export type RouteTransition = {
 	ease?: string;
 	/** Motion of the cloned previous page. Defaults to fading and sliding left. */
 	exit?: TransitionMotion;
+	/**
+	 * Darkens the cloned previous page while it exits.
+	 * Requires a clone (`clonePrevious`).
+	 */
+	exitOverlay?: ExitOverlay;
 	/** Motion of the incoming page. A clone, when enabled, leaves toward the left on its own. */
 	page?: {
 		from?: TransitionMotion;

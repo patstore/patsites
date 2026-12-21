@@ -154,12 +154,12 @@ export function PageTransition({
 							zIndex: "1"
 						}
 			);
-			copyScrollOffsets(content, ghost);
 			if (transition.pinPrevious) {
 				document.body.appendChild(ghost);
 			} else {
 				parent.insertBefore(ghost, content);
 			}
+			copyScrollOffsets(content, ghost);
 		}
 
 		pending.current = {
@@ -208,6 +208,9 @@ export function PageTransition({
 		const hidden: HTMLElement[] = [];
 		let raf = 0;
 
+		const exitOverlay = job.transition.exitOverlay;
+		let veil: HTMLElement | null = null;
+
 		const context = gsap.context(() => {
 			const timeline = gsap.timeline({
 				defaults: { duration: pageDuration, ease: pageEase },
@@ -215,6 +218,8 @@ export function PageTransition({
 					hidden.forEach((node) => {
 						gsap.set(node, { clearProps: "opacity,visibility" });
 					});
+					veil?.remove();
+					veil = null;
 					job.ghost?.remove();
 					gsap.set(next, {
 						clearProps: "transform,opacity,visibility"
@@ -223,6 +228,29 @@ export function PageTransition({
 			});
 
 			if (job.ghost) {
+				if (exitOverlay) {
+					veil = document.createElement("div");
+					veil.setAttribute("aria-hidden", "true");
+					veil.dataset.pageExitOverlay = "";
+					Object.assign(veil.style, {
+						position: "absolute",
+						inset: "0",
+						backgroundColor: exitOverlay.color ?? "#000",
+						opacity: "0",
+						pointerEvents: "none",
+						zIndex: "3"
+					});
+					job.ghost.appendChild(veil);
+					timeline.to(
+						veil,
+						{
+							opacity: exitOverlay.opacity ?? 0.22,
+							duration: exitOverlay.duration ?? pageDuration,
+							ease: exitOverlay.ease ?? pageEase
+						},
+						0
+					);
+				}
 				timeline.to(
 					job.ghost,
 					job.transition.exit ?? { autoAlpha: 0, x: -300 },
@@ -233,11 +261,21 @@ export function PageTransition({
 				timeline.fromTo(
 					next,
 					motionOr(job.transition.page?.from, defaultPageFrom),
-					motionOr(job.transition.page?.to, {
-						autoAlpha: 1,
-						x: 0,
-						y: 0
-					}),
+					{
+						...motionOr(job.transition.page?.to, {
+							autoAlpha: 1,
+							x: 0,
+							y: 0
+						}),
+						// Release the incoming page when it arrives. A slower
+						// exit keeps the timeline alive, and a leftover
+						// transform would trap fixed elements on the new page.
+						onComplete: () => {
+							gsap.set(next, {
+								clearProps: "transform,opacity,visibility"
+							});
+						}
+					},
 					0
 				);
 			}
@@ -361,6 +399,7 @@ export function PageTransition({
 		return () => {
 			window.cancelAnimationFrame(raf);
 			context.revert();
+			veil?.remove();
 			job.ghost?.remove();
 			overlays.forEach((node) => node.remove());
 		};

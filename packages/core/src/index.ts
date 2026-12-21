@@ -49,6 +49,7 @@ export {
 	PageTransition,
 	TransitionElement,
 	matchRouteTransition,
+	type ExitOverlay,
 	type PageTransitionProps,
 	type RouteTransition,
 	type SharedElementTransition,

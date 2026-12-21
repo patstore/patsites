@@ -1,0 +1,130 @@
+@use "../../styles/scss/screen" as *;
+.projects-page {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: space-between;
+	box-sizing: border-box;
+	width: max-content;
+	min-width: 100%;
+	height: 100%;
+	min-height: 100dvh;
+	padding-bottom: var(--padding-bottom);
+	padding-top: var(--padding-top);
+	gap: 40px;
+	white-space: normal;
+}
+
+.projects-title {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.projects-intro {
+	position: sticky;
+	left: 0;
+	z-index: 3;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: flex-start;
+	gap: 48px;
+	box-sizing: border-box;
+	width: 100vw;
+	max-width: 100vw;
+	flex: 0 0 auto;
+	padding: 0 var(--padding-right) 0 var(--padding-left);
+}
+
+.projects-intro-copy {
+	margin: 0;
+	max-width: none;
+	color: var(--color-dark);
+	font-family: "Coco Sharp", var(--font-sans);
+	font-size: var(--font-size-large);
+	font-weight: 700;
+	line-height: 1.4;
+	letter-spacing: -0.03em;
+
+	a {
+		color: inherit;
+		font: inherit;
+		letter-spacing: inherit;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.14em;
+
+		&:hover {
+			opacity: 0.62;
+		}
+
+		&:focus-visible {
+			outline: 1px solid var(--color-dark);
+			outline-offset: 3px;
+		}
+	}
+}
+
+.projects-intro-scroll {
+	flex: none;
+	margin: 0;
+	max-width: none;
+	color: var(--color-dark);
+	font-family: "Coco Sharp", var(--font-sans);
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 1;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+}
+
+@media (min-width: 841px) {
+	.page-transition:has(.projects-page),
+	.page-transition-sheet:has(.projects-page),
+	main:has(.projects-page) {
+		width: max-content;
+		min-width: 100%;
+		height: 100%;
+		min-height: 100%;
+	}
+}
+
+@media (max-width: $media-screen) {
+	.projects-page {
+		display: block;
+		width: 100%;
+		min-width: 0;
+		height: auto;
+		padding: 92px var(--padding-left) 96px;
+	}
+
+	.projects-title {
+		position: static;
+		display: block;
+		width: auto;
+		height: auto;
+		margin: 0 0 28px;
+		overflow: visible;
+		clip: auto;
+		max-width: none;
+		color: var(--color-dark);
+		font-weight: 700;
+		font-size: clamp(56px, 18.6vw, 108px);
+		line-height: 0.84;
+		letter-spacing: -0.055em;
+		text-transform: uppercase;
+		white-space: normal;
+	}
+
+	.projects-intro {
+		display: none;
+	}
+}

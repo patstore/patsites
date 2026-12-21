@@ -15,6 +15,7 @@ export type ScrollToOptions = {
 	easing?: (time: number) => number;
 	force?: boolean;
 	programmatic?: boolean;
+	offset?: number;
 };
 
 export const EMPTY_SCROLL: ScrollSnapshot = {

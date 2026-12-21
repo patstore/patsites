@@ -1,0 +1,84 @@
+.chapter {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	box-sizing: border-box;
+	width: 100%;
+	padding: 72px 0 24px;
+	scroll-margin-top: 120px;
+}
+
+.chapterTitle {
+	margin: 0 0 24px;
+	font-size: var(--font-size-semismall);
+	letter-spacing: 0.08em;
+}
+
+.serviceList {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 0 0 48px;
+	padding: 0;
+	list-style: none;
+
+	li {
+		color: var(--color-dark);
+		font-family: "Coco Sharp", var(--font-sans);
+		font-size: var(--font-size-large);
+		font-weight: 500;
+		line-height: 1.4;
+		list-style: none;
+	}
+}
+
+.approachGrid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 36px;
+	width: 100%;
+	margin-top: 12px;
+}
+
+.approachCard {
+	max-width: 38em;
+
+	h3 {
+		margin: 0 0 10px;
+		font-size: var(--font-size-medium);
+		font-weight: 600;
+		letter-spacing: 0;
+		text-transform: none;
+	}
+
+	p {
+		margin: 0;
+	}
+}
+
+.lead_container {
+	margin-top: 60px;
+	margin-bottom: 60px;
+	padding-top: 60px;
+	padding-bottom: 60px;
+	position: relative;
+}
+
+.lead_background {
+	position: absolute;
+	top: 0;
+	left: calc(var(--padding-left) * -1);
+	width: calc(100% + var(--padding-right) + var(--padding-left));
+	height: 100%;
+	background-color: var(--color-light);
+	z-index: -1;
+}
+
+.lead {
+	max-width: 34em;
+	color: var(--color-dark);
+	font-size: calc(16px + 0.28vw);
+	font-weight: 600;
+	line-height: 1.8;
+	z-index: 1;
+}

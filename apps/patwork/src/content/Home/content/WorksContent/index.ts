@@ -1,1 +1,1 @@
-export { default as WorkContent } from './WorkContent'
+export { default as WorkContent } from "./WorkContent";

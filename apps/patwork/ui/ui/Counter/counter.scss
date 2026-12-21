@@ -1,0 +1,40 @@
+.ui-counter {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 6px;
+	margin: 0;
+	max-width: none;
+	font-family: "Coco Sharp", var(--font-sans);
+	font-weight: 500;
+	font-size: 13px;
+	line-height: 1;
+	letter-spacing: 0;
+	font-variant-numeric: tabular-nums;
+	color: var(--color-text);
+	white-space: nowrap;
+}
+
+.ui-counter-value {
+	display: block;
+}
+
+.ui-counter-track {
+	display: block;
+	width: 72px;
+	height: 1px;
+	background: color-mix(in srgb, currentColor 28%, transparent);
+}
+
+.ui-counter-fill {
+	display: block;
+	height: 100%;
+	background: currentColor;
+	transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.ui-counter-fill {
+		transition: width 0.35s ease;
+	}
+}

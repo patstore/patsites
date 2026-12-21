@@ -1,3 +1,4 @@
+@use "../../../src/styles/scss/screen" as *;
 .content_box {
     display: flex;
     flex-direction: column;
@@ -5,7 +6,7 @@
     justify-content: space-between;
     overflow: hidden;
     margin-top: var(--size-large);
-    @media (max-width: 840px) {
+    @media (max-width: $media-screen) {
         flex: 1 1 50%;
         border: none !important;
     }

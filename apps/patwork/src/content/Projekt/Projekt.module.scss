@@ -1,0 +1,224 @@
+@use "../../styles/scss/screen" as *;
+.projekt {
+	display: flex;
+	flex-direction: column;
+	min-height: 100dvh;
+}
+
+.projektFooter {
+	margin-top: auto;
+}
+
+.stage {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	column-gap: clamp(28px, 3.5vw, 64px);
+	align-items: start;
+	box-sizing: border-box;
+	width: 100%;
+	padding: 0 var(--padding-right) 48px var(--padding-left);
+
+	:global(.projekt-content) > :first-child {
+		padding-top: 96px;
+	}
+}
+
+.media {
+	grid-column: 1;
+	min-width: 0;
+	width: 100%;
+}
+
+.meta {
+	grid-column: 2;
+	align-self: start;
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	width: 100%;
+	height: 100dvh;
+	min-width: 0;
+	padding-top: 72px;
+	padding-bottom: 40px;
+}
+
+.metaBody {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	justify-content: center;
+	min-width: 0;
+	min-height: 0;
+}
+
+.metaIntro {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 14px;
+	min-width: 0;
+}
+
+.kicker {
+	margin: 0;
+	max-width: none;
+	color: var(--color-dark);
+	font-family: "Coco Sharp", var(--font-sans);
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.2;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+}
+
+.title {
+	margin: 0;
+	max-width: none;
+	color: var(--color-dark);
+	font-family: "Coco Sharp", var(--font-sans);
+	font-weight: 700;
+	font-size: clamp(40px, 5vw, 84px);
+	line-height: 0.96;
+	letter-spacing: -0.045em;
+	text-wrap: balance;
+	overflow-wrap: break-word;
+}
+
+.seeLive {
+	align-self: flex-start;
+	margin-top: 28px;
+	color: var(--color-dark);
+	font-family: "Coco Sharp", var(--font-sans);
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.2;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+
+	&:hover {
+		opacity: 0.62;
+	}
+
+	&:focus-visible {
+		outline: 1px solid var(--color-dark);
+		outline-offset: 3px;
+	}
+}
+
+.metaFoot {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 32px;
+	padding-right: clamp(8px, 4vw, 72px);
+}
+
+.services,
+.year {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 8px;
+	min-width: 0;
+}
+
+.services {
+	flex: 1;
+}
+
+.year {
+	flex: none;
+}
+
+.serviceList {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	li {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		color: var(--color-dark);
+		font-family: "Coco Sharp", var(--font-sans);
+		font-size: 13px;
+		font-weight: 500;
+		line-height: 1.45;
+		letter-spacing: 0;
+	}
+}
+
+.yearValue {
+	margin: 0;
+	max-width: none;
+	color: var(--color-dark);
+	font-family: "Coco Sharp", var(--font-sans);
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.3;
+	letter-spacing: 0;
+	white-space: nowrap;
+}
+
+@media (max-width: $media-screen) {
+	.stage {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		padding: 72px 0 24px;
+
+		:global(.projekt-content) > :first-child {
+			padding-top: 0;
+		}
+	}
+
+	// Let the hero, title block, copy, and gallery share one column.
+	.media,
+	.meta,
+	.metaBody {
+		display: contents;
+	}
+
+	:global(.projekt-hero) {
+		order: 1;
+	}
+
+	.metaIntro {
+		order: 2;
+		padding: 28px var(--padding-left) 0;
+	}
+
+	.metaFoot {
+		order: 3;
+		padding: 32px var(--padding-right) 0 var(--padding-left);
+	}
+
+	:global(.projekt-description) {
+		order: 4;
+		padding-right: var(--padding-right);
+		padding-left: var(--padding-left);
+	}
+
+	.seeLive {
+		order: 5;
+		margin-top: 28px;
+		margin-right: var(--padding-right);
+		margin-left: var(--padding-left);
+	}
+
+	:global(.projekt-gallery) {
+		order: 6;
+		padding-right: var(--padding-right);
+		padding-left: var(--padding-left);
+	}
+
+	.title {
+		font-size: clamp(38px, 10.4vw, 58px);
+	}
+}

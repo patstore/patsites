@@ -1,61 +1,55 @@
 import { Link } from "@tanstack/react-router";
 import { useFindData } from "@data";
-import { getNextProject } from "../../utils";
+import { getNextProject, getProjectsByDate } from "../../utils";
+import { projektCopy } from "../../copy";
+import { useLocaleStore } from "@/i18n/locale";
 import type { ImageClass } from "@data";
 import type { FC } from "react";
 import type { NextProjectProps } from "../../types";
-import { AnimateContent } from "@/animations";
 import "./next_project.scss";
-import { ArrowRight } from "lucide-react";
 
 type ImageWithPath = ImageClass & { filePath?: string };
 
 const NextProject: FC<NextProjectProps> = ({ project }) => {
-    const { findByClassName, findByObjectId } = useFindData();
-    const nextProject = getNextProject(findByClassName("articles"), project);
+	const { findByClassName, findByObjectId } = useFindData();
+	const locale = useLocaleStore((state) => state.locale);
+	const copy = projektCopy[locale];
+	const articles = findByClassName("articles");
+	const projects = getProjectsByDate(articles);
+	const nextProject = getNextProject(articles, project);
 
-    if (!nextProject) return null;
+	if (!nextProject?.slug) return null;
 
-    const image = nextProject.image
-        ? findByObjectId<ImageWithPath>(nextProject.image)
-        : null;
-    const slug = nextProject.slug ?? "";
+	const image = nextProject.image
+		? findByObjectId<ImageWithPath>(nextProject.image)
+		: null;
+	const index = projects.findIndex(
+		(item) => item.objectId === nextProject.objectId
+	);
+	const number = index >= 0 ? String(index + 1).padStart(2, "0") : "";
+	const title = nextProject.title || "";
 
-    return (
-        <div className="section-container padding-top-medium padding-bottom-large next-project bg-lightgrey">
-            <div className="section-container-element w-100 justify-end  align-end">
-                <div className="w-33">
-                    <AnimateContent
-                        viewport={0}
-                        className="w-33"
-                    >
-                        <p className="bold">Nächstes Projekt</p>
-                    </AnimateContent>
-                    <AnimateContent
-                        viewport={0}
-                        delay={0.2}
-                    >
-                        <Link
-                            to="/projekte/$slug"
-                            params={{ slug }}
-                            className="next-project-preview"
-                        >
-                            {image?.filePath ? (
-                                <img
-                                    style={{ height: "100%" }}
-                                    src={`/data/files/${image.filePath}`}
-                                    alt={nextProject.title || ""}
-                                />
-                            ) : null}
-                            <button className="inline">
-                                {nextProject.title} <ArrowRight size={12} />
-                            </button>
-                        </Link>
-                    </AnimateContent>
-                </div>
-            </div>
-        </div>
-    );
+	return (
+		<Link
+			to="/projekte/$slug"
+			params={{ slug: nextProject.slug }}
+			className="next-project"
+			aria-label={`${copy.nextProject}: ${title}`}
+		>
+			{number ? <span className="next-project-index">{number}</span> : null}
+			<span className="next-project-label">{copy.nextProject}</span>
+			{image?.filePath ? (
+				<img
+					className="next-project-thumb"
+					src={`/data/files/${image.filePath}`}
+					alt=""
+				/>
+			) : (
+				<span className="next-project-thumb" aria-hidden="true" />
+			)}
+			<h2 className="next-project-title">{title}</h2>
+		</Link>
+	);
 };
 
 export default NextProject;

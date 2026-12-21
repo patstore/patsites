@@ -1,3 +1,4 @@
+@use "./screen" as *;
 .manifest-slides {
     position: relative;
     width: 100%;
@@ -10,7 +11,7 @@
     top: 60px;
     background-color: transparent;
     background-color: var(--color-white);
-    @media (max-width: 840px) {
+    @media (max-width: $media-screen) {
         --manifest-stack-step: 2.75rem;
         // top: calc(72px + var(--manifest-stack, 0) * var(--manifest-stack-step));
         top: 60px;
@@ -36,7 +37,7 @@
         min-height: 720px;    
         padding-bottom: 360px;   
         padding-top: 42px;
-        @media (max-width: 840px) {
+        @media (max-width: $media-screen) {
             flex-direction: column;
             align-items: start;
             justify-content: center;
@@ -52,7 +53,7 @@
             justify-content: flex-start;
             background-color: transparent;
             align-self: flex-end;
-            @media (max-width: 840px) {
+            @media (max-width: $media-screen) {
                 flex-direction: column;
                 align-items: start;
                 justify-content: center;

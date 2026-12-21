@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { AnimateContent, AnimateText } from "@/animations";
-import "./contact_content.css";
+import "./contact_content.scss";
 
 const ContactContent = () => {
     return (

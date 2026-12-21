@@ -1,86 +1,100 @@
 import { Link } from "@tanstack/react-router";
-import { useFindData } from "@data";
-import { ArrowUpRight } from "lucide-react";
+import { useFindData, type ArticleClass } from "@data";
+import { useLocaleStore } from "@/i18n/locale";
+import { getProjectsByDate } from "@/content/Projekt/utils";
+import { projectsCopy } from "../../copy";
 import ProjectCard from "./components/ProjectCard";
-import { getProjectArticles } from "@/content/Projekt/utils";
 import "./project_grid.scss";
-import { AnimateContent } from "@/animations";
 
-const getProjectYear = (date?: string | null) => {
-    if (!date) return null;
-    const year = new Date(date).getFullYear();
-    return Number.isNaN(year) ? null : year;
+function externalUrl(link?: string | null) {
+	const value = link?.trim();
+	if (!value || !/^https?:\/\//i.test(value)) return null;
+	return value;
+}
+
+const ProjectGridEntry = ({
+	project,
+	index,
+	website
+}: {
+	project: ArticleClass;
+	index: number;
+	website: string;
+}) => {
+	const slug = project.slug ?? "";
+	const href = externalUrl(project.link);
+	const number = String(index + 1).padStart(2, "0");
+	const title = project.title ?? "";
+
+	const websiteLabel = title ? `${website}: ${title}` : website;
+	const websiteNode = href ? (
+		<a
+			className="project-grid-website"
+			href={href}
+			target="_blank"
+			rel="noopener noreferrer"
+			aria-label={websiteLabel}
+		>
+			{website}
+		</a>
+	) : slug ? (
+		<Link
+			className="project-grid-website"
+			to="/projekte/$slug"
+			params={{ slug }}
+			aria-label={websiteLabel}
+		>
+			{website}
+		</Link>
+	) : (
+		<span className="project-grid-website">{website}</span>
+	);
+
+	return (
+		<article className="project-grid-slide">
+			<div className="project-grid-image">
+				{slug ? (
+					<Link
+						to="/projekte/$slug"
+						params={{ slug }}
+						className="project-grid-media-link"
+						aria-label={title || undefined}
+					>
+						<ProjectCard project={project} parallax />
+					</Link>
+				) : (
+					<ProjectCard project={project} parallax />
+				)}
+			</div>
+			<div className="project-grid-info">
+				<p className="project-grid-title">{title}</p>
+				{/* <p className="project-grid-index">{number}</p> */}
+				<p style={{ textTransform: "uppercase" }}>{website}</p>
+			</div>
+		</article>
+	);
 };
 
 const ProjectGrid = () => {
-    const { findByClassName } = useFindData();
-    const projects = getProjectArticles(findByClassName("articles"));
-    if (projects.length === 0) return null;
+	const { findByClassName } = useFindData();
+	const locale = useLocaleStore((state) => state.locale);
+	const copy = projectsCopy[locale];
+	const projects = getProjectsByDate(findByClassName("articles"));
 
-    return (
-        <div className="section-container padding-top-large padding-bottom-large project-grid">
-            {projects
-                .sort((a, b) => {
-                    return (
-                        new Date(b.date || "").getTime() -
-                        new Date(a.date || "").getTime()
-                    );
-                })
-                .map((project, index) => {
-                    const year = getProjectYear(project.date);
-                    const imageOnLeft = index % 2 === 0;
-                    const slug = project.slug ?? "";
+	if (projects.length === 0) return null;
 
-                    return (
-                        <article
-                            key={project.objectId}
-                            className={`project-grid-row ${imageOnLeft ? "is-left" : "is-right"}`}
-                        >
-                            <div className="project-grid-image">
-                                <Link
-                                    to="/projekte/$slug"
-                                    params={{ slug }}
-                                    className="project-grid-media-link"
-                                >
-                                    <ProjectCard
-                                        project={project}
-                                        parallax
-                                    />
-                                </Link>
-                            </div>
-                            <div className="project-grid-info">
-                                <AnimateContent
-                                    viewport={0.2}
-                                    className="project-grid-info-inner"
-                                >
-                                    {year ? (
-                                        <p className="project-grid-year">
-                                            {year}
-                                        </p>
-                                    ) : null}
-                                    <h2 className="project-grid-title">
-                                        <Link
-                                            to="/projekte/$slug"
-                                            params={{ slug }}
-                                        >
-                                            {project.title}
-                                        </Link>
-                                    </h2>
-                                    <Link
-                                        to="/projekte/$slug"
-                                        params={{ slug }}
-                                        className="project-grid-cta"
-                                    >
-                                        <span>Mehr Informationen</span>
-                                        <ArrowUpRight size={12} />
-                                    </Link>
-                                </AnimateContent>
-                            </div>
-                        </article>
-                    );
-                })}
-        </div>
-    );
+	return (
+		<section className="project-grid" aria-label={copy.title}>
+			{projects.map((project, index) => (
+				<ProjectGridEntry
+					key={project.objectId}
+					project={project}
+					index={index}
+					website={copy.website}
+				/>
+			))}
+		</section>
+	);
 };
 
 export default ProjectGrid;

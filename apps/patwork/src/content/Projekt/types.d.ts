@@ -10,6 +10,8 @@ export type ProjektHeaderProps = {
 
 export type ProjektContentProps = {
     project: ArticleClass;
+    /** Shows image.title and image.description above each image. */
+    showImageHeadline?: boolean;
 };
 
 export type NextProjectProps = {

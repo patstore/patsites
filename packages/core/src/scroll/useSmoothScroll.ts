@@ -75,7 +75,9 @@ export function useSmoothScroll({
 				wrapper: viewport,
 				content,
 				orientation,
-				gestureOrientation: orientation,
+				// Horizontal pages still move with a vertical mouse wheel.
+				// Lenis treats a strict "horizontal" gesture as trackpad-only.
+				gestureOrientation: orientation === "horizontal" ? "both" : orientation,
 				duration: options?.duration ?? 0.8,
 				lerp: options?.lerp,
 				easing: (time) => Math.min(1, 1.001 - Math.pow(2, -10 * time)),

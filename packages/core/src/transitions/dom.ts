@@ -10,13 +10,28 @@ export function copyScrollOffsets(
 		clone,
 		...Array.from(clone.querySelectorAll<HTMLElement>("*"))
 	];
+	const offsets: Array<[HTMLElement, number, number]> = [];
 	sourceNodes.forEach((node, index) => {
 		const target = cloneNodes[index];
-		if (target && (node.scrollLeft || node.scrollTop)) {
-			target.scrollLeft = node.scrollLeft;
-			target.scrollTop = node.scrollTop;
-		}
+		if (!target || (!node.scrollLeft && !node.scrollTop)) return;
+		offsets.push([target, node.scrollLeft, node.scrollTop]);
 	});
+	if (offsets.length === 0) return;
+
+	// A clone has no layout until it is in the document, and the browser
+	// clamps scroll offsets written before that. Apply after layout, then
+	// once more on the next frame in case the first write was still clamped.
+	const apply = () => {
+		if (!clone.isConnected) return;
+		void clone.offsetHeight;
+		for (const [target, left, top] of offsets) {
+			if (!target.isConnected) continue;
+			if (left) target.scrollLeft = left;
+			if (top) target.scrollTop = top;
+		}
+	};
+	apply();
+	requestAnimationFrame(apply);
 }
 
 export function elementByTransitionId(

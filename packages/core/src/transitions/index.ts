@@ -10,6 +10,7 @@ export {
 } from "./match.ts";
 export {
 	TRANSITION_ID_ATTR,
+	type ExitOverlay,
 	type RouteTransition,
 	type SharedElementTransition,
 	type TransitionMotion

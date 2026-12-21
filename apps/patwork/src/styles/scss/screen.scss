@@ -1,0 +1,3 @@
+// Compile-time mirror of the `--media-screen` token in global.scss.
+// Media queries cannot read CSS variables, so stylesheets use this value.
+$media-screen: 840px;
