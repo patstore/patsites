@@ -4,4 +4,3 @@ export * from "./Navigation";
 export * from "./PageTransition";
 export * from "./SEO";
 export * from "./ThemeToggle";
-export * from "./ContactContent";

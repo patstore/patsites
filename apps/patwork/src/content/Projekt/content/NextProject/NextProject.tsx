@@ -6,7 +6,8 @@ import { useLocaleStore } from "@/i18n/locale";
 import type { ImageClass } from "@data";
 import type { FC } from "react";
 import type { NextProjectProps } from "../../types";
-import "./next_project.scss";
+import styles from "./NextProject.module.scss";
+import arrow from "./images/image.png";
 
 type ImageWithPath = ImageClass & { filePath?: string };
 
@@ -33,21 +34,30 @@ const NextProject: FC<NextProjectProps> = ({ project }) => {
 		<Link
 			to="/projekte/$slug"
 			params={{ slug: nextProject.slug }}
-			className="next-project"
+			className={styles.next_project}
 			aria-label={`${copy.nextProject}: ${title}`}
 		>
-			{number ? <span className="next-project-index">{number}</span> : null}
-			<span className="next-project-label">{copy.nextProject}</span>
-			{image?.filePath ? (
-				<img
-					className="next-project-thumb"
-					src={`/data/files/${image.filePath}`}
-					alt=""
-				/>
-			) : (
-				<span className="next-project-thumb" aria-hidden="true" />
-			)}
-			<h2 className="next-project-title">{title}</h2>
+			<div className={styles.next_project_content}>
+				{image?.filePath ? (
+					<img
+						className={styles.next_project_thumb}
+						src={`/data/files/${image.filePath}`}
+						alt=""
+					/>
+				) : (
+					<span
+						className={styles.next_project_thumb}
+						aria-hidden="true"
+					/>
+				)}
+			</div>
+			<div className={styles.next_project_header}>
+				<span className={styles.next_project_label}>
+					{copy.nextProject}
+				</span>
+				<h2>{title}</h2>
+			</div>
+			<img src={arrow} alt="" className={styles.next_project_arrow} />
 		</Link>
 	);
 };

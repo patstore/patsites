@@ -8,8 +8,7 @@
 	box-sizing: border-box;
 	width: max-content;
 	min-width: 100%;
-	height: 100%;
-	min-height: 100dvh;
+	height: 100vh;
 	padding-bottom: var(--padding-bottom);
 	padding-top: var(--padding-top);
 	gap: 40px;
@@ -49,10 +48,14 @@
 	max-width: none;
 	color: var(--color-dark);
 	font-family: "Coco Sharp", var(--font-sans);
-	font-size: var(--font-size-large);
-	font-weight: 700;
-	line-height: 1.4;
-	letter-spacing: -0.03em;
+	font-size: var(--font-size-medium);
+	font-weight: 300;
+	line-height: 1.5;
+
+	.bold {
+		font-weight: 700;
+		font-size: var(--font-size-semilarge);
+	}
 
 	a {
 		color: inherit;
@@ -71,19 +74,35 @@
 			outline-offset: 3px;
 		}
 	}
+	@media (max-width: $media-screen) {
+		display: none;
+	}
 }
 
 .projects-intro-scroll {
-	flex: none;
-	margin: 0;
-	max-width: none;
-	color: var(--color-dark);
-	font-family: "Coco Sharp", var(--font-sans);
-	font-size: 12px;
-	font-weight: 500;
-	line-height: 1;
-	letter-spacing: 0.16em;
-	text-transform: uppercase;
+	position: absolute;
+	bottom: 0;
+	right: 0;
+	width: auto;
+	height: auto;
+	padding-right: var(--padding-right);
+}
+
+.projects-intro-mobile {
+	display: none;
+	flex-direction: column;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 24px;
+	padding: 0 var(--padding-right) 0 var(--padding-left);
+	.bold {
+		font-weight: 700;
+		line-height: 2.4;
+	}
+	p {
+		text-align: center;
+		font-size: var(--font-size-large);
+	}
 }
 
 @media (min-width: 841px) {
@@ -106,25 +125,16 @@
 		padding: 92px var(--padding-left) 96px;
 	}
 
-	.projects-title {
-		position: static;
-		display: block;
-		width: auto;
-		height: auto;
-		margin: 0 0 28px;
-		overflow: visible;
-		clip: auto;
-		max-width: none;
-		color: var(--color-dark);
-		font-weight: 700;
-		font-size: clamp(56px, 18.6vw, 108px);
-		line-height: 0.84;
-		letter-spacing: -0.055em;
-		text-transform: uppercase;
-		white-space: normal;
+	.projects-intro {
+		padding: 0;
+		align-items: center;
+		width: 100%;
+		h1 {
+			text-align: center;
+		}
 	}
 
-	.projects-intro {
-		display: none;
+	.projects-intro-mobile {
+		display: flex;
 	}
 }

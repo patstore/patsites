@@ -11,21 +11,17 @@ const InfoPanel = ({ copy, brief }: InfoPanelProps) => {
 	return (
 		<div className={styles.infoBody}>
 			<p>{copy.intro}</p>
-			<div className={styles.scale}>
-				{brief.scale ? (
-					<>
-						<p className={styles.scaleValue}>{brief.scale}</p>
-						<p>
-							{copy.sizeCaption} {brief.totalSize}
-							<span className={styles.scaleLabel}>
-								{brief.scaleLabel}
-							</span>
-						</p>
-					</>
-				) : (
-					<p>{copy.sizePending}</p>
-				)}
-			</div>
+			{brief.scale ? (
+				<div className={styles.scale}>
+					<p className={styles.scaleValue}>{brief.scale}</p>
+					<p>
+						{copy.sizeCaption} {brief.totalSize}
+						<span className={styles.scaleLabel}>
+							{brief.scaleLabel}
+						</span>
+					</p>
+				</div>
+			) : null}
 			{brief.sections.map((section) => (
 				<div key={section.id} className={styles.info_body_details}>
 					<h3>{section.title}</h3>

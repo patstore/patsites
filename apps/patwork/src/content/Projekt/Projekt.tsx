@@ -80,29 +80,16 @@ const Projekt: FC<ProjektProps> = ({ project }) => {
 				}}
 			/>
 			<Layout>
-				<article className={styles.projekt}>
-					<div className={styles.stage}>
-						<div className={styles.media}>
-							<ProjektContent
-								project={project}
-								showImageHeadline
-							/>
-						</div>
+				<div className="page">
+					<div className="page-header right">
 						<ProjektMeta project={project} />
 					</div>
-					<NextProject project={project} />
-					<div className={styles.projektFooter}>
-						<Footer
-							fixed={[false, false]}
-							progress={percent ?? undefined}
-							counterLabel={
-								percent == null
-									? undefined
-									: copy.scrollProgress
-							}
-						/>
-					</div>
-				</article>
+					<article className="page-content left">
+						<ProjektContent project={project} showImageHeadline />
+					</article>
+				</div>
+				<NextProject project={project} />
+				<Footer fixed={[false, false]} />
 			</Layout>
 		</>
 	);

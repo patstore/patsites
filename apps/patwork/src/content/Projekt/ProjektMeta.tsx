@@ -62,7 +62,7 @@ const ProjektMeta: FC<{ project: ArticleClass }> = ({ project }) => {
 			<div className={styles.metaBody}>
 				<div className={styles.metaIntro}>
 					<p className={styles.kicker}>{copy.website}</p>
-					<h1 className={styles.title}>{title}</h1>
+					<h1>{title}</h1>
 				</div>
 				{url ? (
 					<a
@@ -76,24 +76,26 @@ const ProjektMeta: FC<{ project: ArticleClass }> = ({ project }) => {
 				) : null}
 			</div>
 			{services.length > 0 || year ? (
-				<div className={styles.metaFoot}>
+				<dl className={`details ${styles.metaFoot}`}>
 					{services.length > 0 ? (
 						<div className={styles.services}>
-							<p className={styles.kicker}>{copy.services}</p>
-							<ul className={styles.serviceList}>
+							<dt>{copy.services}</dt>
+							<dd>
 								{services.map((line, index) => (
-									<li key={`${line}-${index}`}>{line}</li>
+									<span key={`${line}-${index}`}>
+										{line} <br />
+									</span>
 								))}
-							</ul>
+							</dd>
 						</div>
 					) : null}
 					{year ? (
 						<div className={styles.year}>
-							<p className={styles.kicker}>{copy.year}</p>
-							<p className={styles.yearValue}>{year}</p>
+							<dt>{copy.year}</dt>
+							<dd>{year}</dd>
 						</div>
 					) : null}
-				</div>
+				</dl>
 			) : null}
 		</header>
 	);

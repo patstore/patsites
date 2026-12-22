@@ -5,53 +5,30 @@ import { getProjectsByDate } from "@/content/Projekt/utils";
 import { projectsCopy } from "../../copy";
 import ProjectCard from "./components/ProjectCard";
 import "./project_grid.scss";
-
-function externalUrl(link?: string | null) {
-	const value = link?.trim();
-	if (!value || !/^https?:\/\//i.test(value)) return null;
-	return value;
-}
+import { useState } from "react";
+import { useMediaQuery } from "usehooks-ts";
+import { AnimateContent } from "@repo/core";
 
 const ProjectGridEntry = ({
 	project,
-	index,
 	website
 }: {
 	project: ArticleClass;
-	index: number;
 	website: string;
 }) => {
+	const [hover, setHover] = useState(false);
+	const isMobile = useMediaQuery("(max-width: 840px)");
 	const slug = project.slug ?? "";
-	const href = externalUrl(project.link);
-	const number = String(index + 1).padStart(2, "0");
 	const title = project.title ?? "";
 
-	const websiteLabel = title ? `${website}: ${title}` : website;
-	const websiteNode = href ? (
-		<a
-			className="project-grid-website"
-			href={href}
-			target="_blank"
-			rel="noopener noreferrer"
-			aria-label={websiteLabel}
-		>
-			{website}
-		</a>
-	) : slug ? (
-		<Link
-			className="project-grid-website"
-			to="/projekte/$slug"
-			params={{ slug }}
-			aria-label={websiteLabel}
-		>
-			{website}
-		</Link>
-	) : (
-		<span className="project-grid-website">{website}</span>
-	);
+	console.log(hover);
 
 	return (
-		<article className="project-grid-slide">
+		<article
+			className="project-grid-slide"
+			onMouseEnter={() => setHover(true)}
+			onMouseLeave={() => setHover(false)}
+		>
 			<div className="project-grid-image">
 				{slug ? (
 					<Link
@@ -66,11 +43,16 @@ const ProjectGridEntry = ({
 					<ProjectCard project={project} parallax />
 				)}
 			</div>
-			<div className="project-grid-info">
-				<p className="project-grid-title">{title}</p>
-				{/* <p className="project-grid-index">{number}</p> */}
-				<p style={{ textTransform: "uppercase" }}>{website}</p>
-			</div>
+			<AnimateContent
+				className="project-grid-info"
+				trigger={isMobile ? true : hover}
+				threshold={isMobile ? 0.2 : 0}
+			>
+				{/* <div className="project-grid-info"> */}
+				<span className="project-grid-website">{website}</span>
+				<h2 className="project-grid-title">{title}</h2>
+				{/* </div> */}
+			</AnimateContent>
 		</article>
 	);
 };
@@ -85,11 +67,10 @@ const ProjectGrid = () => {
 
 	return (
 		<section className="project-grid" aria-label={copy.title}>
-			{projects.map((project, index) => (
+			{projects.map((project) => (
 				<ProjectGridEntry
 					key={project.objectId}
 					project={project}
-					index={index}
 					website={copy.website}
 				/>
 			))}

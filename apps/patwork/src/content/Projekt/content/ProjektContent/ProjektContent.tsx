@@ -3,6 +3,7 @@ import type { ArticleClass, ImageClass } from "@data";
 import type { FC } from "react";
 import type { ProjektContentProps } from "../../types";
 import "./projekt_content.scss";
+import { AnimateContent } from "@repo/core";
 
 type ImageWithPath = ImageClass & { filePath?: string };
 
@@ -37,30 +38,55 @@ function isHtml(value: string) {
 }
 
 const ProjektFigure: FC<{
+	headImage?: boolean;
 	image: ImageWithPath;
 	alt: string;
 	showImageHeadline: boolean;
 	eager?: boolean;
 	className?: string;
-}> = ({ image, alt, showImageHeadline, eager = false, className }) => {
+}> = ({
+	headImage = false,
+	image,
+	alt,
+	showImageHeadline,
+	eager = false,
+	className
+}) => {
 	const title = image.title?.trim() ?? "";
 	const description = image.description?.trim() ?? "";
 	const showCaption = showImageHeadline && Boolean(title || description);
 
 	return (
-		<figure className={["projekt-figure", className].filter(Boolean).join(" ")}>
+		<figure
+			className={[
+				"projekt-figure",
+				headImage ? "projekt-figure--full-width" : "",
+				className
+			]
+				.filter(Boolean)
+				.join(" ")}
+		>
 			{showCaption ? (
-				<figcaption className="projekt-image-headline">
-					{title ? <p>{title}</p> : null}
-					{description ? <p>{description}</p> : null}
-				</figcaption>
+				<AnimateContent threshold={0.3} ease="power1.out" delay={0.6}>
+					<figcaption className="projekt-image-headline">
+						{title ? <p>{title}</p> : null}
+						{description ? <p>{description}</p> : null}
+					</figcaption>
+				</AnimateContent>
 			) : null}
-			<img
-				src={`/data/files/${image.filePath}`}
-				alt={showCaption ? "" : alt}
-				loading={eager ? "eager" : "lazy"}
-				decoding="async"
-			/>
+			<AnimateContent
+				threshold={0.1}
+				moveIn={{ x: 0, y: headImage ? 0 : 100 }}
+				ease="power1.out"
+				initial={headImage}
+			>
+				<img
+					src={`/data/files/${image.filePath}`}
+					alt={showCaption ? "" : alt}
+					loading={eager ? "eager" : "lazy"}
+					decoding="async"
+				/>
+			</AnimateContent>
 		</figure>
 	);
 };
@@ -91,6 +117,7 @@ const ProjektContent: FC<ProjektContentProps> = ({
 					alt={project.title || ""}
 					showImageHeadline={false}
 					eager
+					headImage={true}
 				/>
 			) : null}
 			{body ? (

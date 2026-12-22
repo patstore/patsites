@@ -1,11 +1,9 @@
 import type { ConfiguratorCopy } from "../constants/copy";
 import {
-	CONTACT_METHODS,
+	FUNCTIONS,
 	GOALS,
 	VISITOR_ACTIONS,
-	scaleFor,
 	selectedChoices,
-	suggestedGroups,
 	type ScaleId
 } from "../constants/options";
 import type { ConfiguratorData, ExtractedBusiness } from "../types";
@@ -90,7 +88,6 @@ export function buildBrief(
 ): ProjectBrief {
 	const bullets: BriefBullet[] = [];
 	const sections: BriefSection[] = [];
-	const breakdown: BriefRow[] = [];
 
 	const projectRows: BriefRow[] = [];
 	pushRow(projectRows, copy.fields.title, data.title);
@@ -138,12 +135,7 @@ export function buildBrief(
 	const selectedGoals = selectedChoices(GOALS, data.goals);
 	for (const goal of selectedGoals) {
 		const goalLabel = labelOf(copy.goals, goal.id);
-		pushRow(goalRows, copy.sections.goals, goalLabel, goal.size);
-		breakdown.push({
-			label: goalLabel,
-			value: goalLabel,
-			size: goal.size
-		});
+		pushRow(goalRows, copy.sections.goals, goalLabel);
 	}
 	if (data.goals.includes("other")) {
 		pushRow(goalRows, copy.info.other, data.mainGoalOther);
@@ -171,31 +163,12 @@ export function buildBrief(
 	const actions = selectedChoices(VISITOR_ACTIONS, data.visitorActions);
 	for (const action of actions) {
 		const actionLabel = labelOf(copy.actions, action.id);
-		pushRow(interactionRows, copy.info.actions, actionLabel, action.size);
-		breakdown.push({
-			label: actionLabel,
-			value: actionLabel,
-			size: action.size
-		});
+		pushRow(interactionRows, copy.info.actions, actionLabel);
 	}
 	if (data.visitorActions.includes("other")) {
 		pushRow(interactionRows, copy.info.other, data.visitorActionOther);
 	}
-	const methods = selectedChoices(CONTACT_METHODS, data.contactMethods);
-	for (const method of methods) {
-		const methodLabel = labelOf(copy.contacts, method.id);
-		pushRow(
-			interactionRows,
-			copy.info.contactMethods,
-			methodLabel,
-			method.size
-		);
-		breakdown.push({
-			label: methodLabel,
-			value: methodLabel,
-			size: method.size
-		});
-	}
+
 	if (actions.length > 0) {
 		pushBullet(
 			bullets,
@@ -206,16 +179,7 @@ export function buildBrief(
 			)
 		);
 	}
-	if (methods.length > 0) {
-		pushBullet(
-			bullets,
-			"contacts",
-			joinLabels(
-				copy.contacts,
-				methods.map((method) => method.id)
-			)
-		);
-	}
+
 	if (interactionRows.length > 0) {
 		sections.push({
 			id: "interaction",
@@ -227,25 +191,14 @@ export function buildBrief(
 
 	const featureRows: BriefRow[] = [];
 	const featureLabels: string[] = [];
-	const featureGroups: { title: string; rows: BriefRow[] }[] = [];
-	for (const group of suggestedGroups(data)) {
-		const groupLabel = labelOf(copy.groups, group.id);
-		const rows: BriefRow[] = [];
-		for (const feature of selectedChoices(group.features, data.features)) {
-			const featureLabel = labelOf(copy.features, feature.id);
-			const row = {
-				label: groupLabel,
-				value: featureLabel,
-				size: feature.size
-			};
-			rows.push(row);
-			featureRows.push(row);
-			breakdown.push(row);
-			featureLabels.push(featureLabel);
-		}
-		if (rows.length > 0) {
-			featureGroups.push({ title: groupLabel, rows });
-		}
+	for (const siteFunction of FUNCTIONS) {
+		if (!data.features.includes(siteFunction.id)) continue;
+		const featureLabel = labelOf(copy.features, siteFunction.id);
+		featureRows.push({
+			label: copy.sections.features,
+			value: featureLabel
+		});
+		featureLabels.push(featureLabel);
 	}
 	pushRow(featureRows, copy.missingFeature, data.featureNote);
 	if (featureRows.length > 0) {
@@ -285,43 +238,12 @@ export function buildBrief(
 	pushBullet(bullets, "email", data.email);
 	pushBullet(bullets, "materials", materialBits.join(" · "));
 
-	const totalSize = breakdown.reduce((sum, row) => sum + (row.size ?? 0), 0);
-	const scale = scaleFor(totalSize);
-	const sizeGroups = [
-		{
-			title: copy.sections.goals,
-			rows: goalRows.filter((row) => row.size)
-		},
-		{
-			title: copy.info.actions,
-			rows: interactionRows.filter(
-				(row) => row.label === copy.info.actions && row.size
-			)
-		},
-		{
-			title: copy.info.contactMethods,
-			rows: interactionRows.filter(
-				(row) => row.label === copy.info.contactMethods && row.size
-			)
-		},
-		...featureGroups
-	].filter((group) => group.rows.length > 0);
-	if (sizeGroups.length > 0) {
-		sections.push({
-			id: "size",
-			title: copy.sections.size,
-			paragraphs: scale ? [`${scale} · ${copy.scale[scale]}`] : [],
-			rows: breakdown,
-			groups: sizeGroups
-		});
-	}
-
 	return {
 		bullets,
 		sections,
-		totalSize,
-		scale,
-		scaleLabel: scale ? copy.scale[scale] : ""
+		totalSize: 0,
+		scale: null,
+		scaleLabel: ""
 	};
 }
 

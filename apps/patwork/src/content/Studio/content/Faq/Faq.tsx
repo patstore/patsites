@@ -47,9 +47,7 @@ const Faq = () => {
 			className={styles.chapter}
 			aria-labelledby="faq-heading"
 		>
-			<h2 id="faq-heading" className={styles.chapterTitle}>
-				{copy.faq}
-			</h2>
+			<h2 id="faq-heading">{copy.faq}</h2>
 			<div className={styles.faqList}>
 				{faqIds.map((id) => {
 					const isOpen = openIds.has(id);

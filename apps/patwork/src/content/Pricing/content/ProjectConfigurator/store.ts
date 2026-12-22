@@ -4,7 +4,10 @@ import {
 	persist,
 	type StateStorage
 } from "zustand/middleware";
-import { ADVANCED_FEATURE_IDS } from "./constants/options";
+import {
+	normalizeFeatures,
+	suggestedFunctions
+} from "./constants/options";
 import {
 	STEPS,
 	type ConfiguratorData,
@@ -65,7 +68,6 @@ type ConfiguratorStore = ConfiguratorData & {
 	toggleContactMethod: (id: string) => void;
 	setAdvanced: (advanced: boolean) => void;
 	toggleFeature: (id: string) => void;
-	markGroupDone: (id: string) => void;
 	setName: (name: string) => void;
 	setEmail: (email: string) => void;
 	setPhone: (phone: string) => void;
@@ -146,7 +148,11 @@ function sanitize(
 		visitorActionOther: asText(data.visitorActionOther, 160),
 		contactMethods: asIds(data.contactMethods),
 		advanced: Boolean(data.advanced),
-		features: asIds(data.features),
+		features: normalizeFeatures(asIds(data.features), {
+			goals: goalSelection(data),
+			visitorActions: asIds(data.visitorActions),
+			advanced: Boolean(data.advanced)
+		}),
 		doneGroups: asIds(data.doneGroups),
 		name: asText(data.name, 120),
 		email: asText(data.email, 160),
@@ -267,13 +273,29 @@ export const useConfiguratorStore = create<ConfiguratorStore>()(
 							: toggle(state.secondaryGoals, id)
 				})),
 			toggleGoal: (id) =>
-				set((state) => ({
-					goals: toggle(state.goals, id)
-				})),
+				set((state) => {
+					const goals = toggle(state.goals, id);
+					return {
+						goals,
+						features: normalizeFeatures(state.features, {
+							goals,
+							visitorActions: state.visitorActions,
+							advanced: state.advanced
+						})
+					};
+				}),
 			toggleVisitorAction: (id) =>
-				set((state) => ({
-					visitorActions: toggle(state.visitorActions, id)
-				})),
+				set((state) => {
+					const visitorActions = toggle(state.visitorActions, id);
+					return {
+						visitorActions,
+						features: normalizeFeatures(state.features, {
+							goals: state.goals,
+							visitorActions,
+							advanced: state.advanced
+						})
+					};
+				}),
 			setVisitorActionOther: (visitorActionOther) =>
 				set({ visitorActionOther }),
 			toggleContactMethod: (id) =>
@@ -283,23 +305,19 @@ export const useConfiguratorStore = create<ConfiguratorStore>()(
 			setAdvanced: (advanced) =>
 				set((state) => {
 					if (advanced) return { advanced: true };
+					const offeredIds = new Set(
+						suggestedFunctions(state).map((item) => item.id)
+					);
 					return {
 						advanced: false,
-						features: state.features.filter(
-							(id) => !ADVANCED_FEATURE_IDS.has(id)
-						),
-						doneGroups: state.doneGroups.filter(
-							(id) => id !== "advanced"
+						features: state.features.filter((id) =>
+							offeredIds.has(id)
 						)
 					};
 				}),
 			toggleFeature: (id) =>
-				set((state) => ({ features: toggle(state.features, id) })),
-			markGroupDone: (id) =>
 				set((state) => ({
-					doneGroups: state.doneGroups.includes(id)
-						? state.doneGroups
-						: [...state.doneGroups, id]
+					features: toggle(state.features, id)
 				})),
 			setName: (name) => set({ name }),
 			setEmail: (email) => set({ email }),

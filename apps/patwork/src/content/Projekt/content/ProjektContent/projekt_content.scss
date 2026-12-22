@@ -1,6 +1,6 @@
 @use "../../../../styles/scss/screen" as *;
 .projekt-content {
-	display: contents;
+	display: inline-block;
 }
 
 .projekt-figure {
@@ -10,6 +10,14 @@
 	gap: 14px;
 	width: 100%;
 	margin: 0;
+	background: var(--color-light);
+	padding: 60px 24px 24px;
+	border-radius: var(--border-radius);
+
+	&--full-width {
+		padding: 0;
+		border-radius: 0;
+	}
 
 	img {
 		width: 100%;
@@ -19,7 +27,12 @@
 }
 
 .projekt-image-headline {
-	align-self: flex-end;
+	align-self: stretch;
+	display: flex;
+	flex-direction: row;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 4px;
 	width: fit-content;
 	max-width: min(240px, 78%);
 	margin: 0;
@@ -43,58 +56,25 @@
 
 .projekt-description {
 	width: 100%;
-	margin-top: 22px;
+	max-width: 420px;
+	margin: 60px auto 60px;
 	color: var(--color-text);
-
-	p,
-	li {
-		margin: 0 0 0.8em;
-		max-width: none;
-		color: inherit;
-		font-family: "Coco Sharp", var(--font-sans);
-		font-size: 14px;
-		font-weight: 500;
-		line-height: 1.5;
-		letter-spacing: 0;
-	}
-
-	p:last-child,
-	li:last-child {
-		margin-bottom: 0;
-	}
-
-	a {
-		color: inherit;
-	}
-
-	ul,
-	ol {
-		margin: 0;
-		padding-left: 1.2em;
-	}
 }
 
 .projekt-gallery {
 	display: flex;
 	flex-direction: column;
-	gap: 80px;
+	gap: 120px;
 	width: 100%;
 	margin-top: 80px;
 }
 
-.projekt-content > .projekt-gallery:first-child,
-.projekt-content > .projekt-description:first-child {
-	margin-top: 0;
-}
-
 @media (max-width: $media-screen) {
+	.projekt-content {
+		padding-top: 90px;
+	}
 	.projekt-description {
 		margin-top: 28px;
-
-		p,
-		li {
-			font-size: 15px;
-		}
 	}
 
 	.projekt-gallery {

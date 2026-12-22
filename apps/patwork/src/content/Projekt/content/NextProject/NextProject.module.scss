@@ -1,0 +1,122 @@
+.next_project {
+	position: relative;
+	display: flex;
+	flex-direction: row;
+	align-items: flex-end;
+	justify-content: flex-start;
+	gap: 20px;
+	margin: 28px var(--padding-right) 28px var(--padding-left);
+	color: inherit;
+	text-decoration: none;
+	padding: 24px;
+	background: var(--color-light);
+	h2 {
+		margin: 0 !important;
+		font-size: var(--font-size-large) !important;
+	}
+	:hover {
+		h2 {
+			text-decoration: underline;
+			text-decoration-thickness: 1px;
+			text-underline-offset: 3px;
+		}
+	}
+}
+
+.next_project_header {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: flex-start;
+	gap: 20px;
+}
+
+.next_project_content {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 20px;
+	:first-child {
+		flex: 0 0 60px;
+	}
+	:last-child {
+		flex: 1;
+		max-width: none;
+	}
+}
+
+.next_project_index {
+	color: var(--color-dark);
+	font-family: "Coco Sharp", var(--font-sans);
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1;
+	letter-spacing: 0;
+	font-variant-numeric: tabular-nums;
+}
+
+.next_project_label {
+	flex: 1;
+	max-width: none;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1;
+	text-transform: uppercase;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.next_project_thumb {
+	grid-column: 1;
+	grid-row: 2;
+	align-self: center;
+	width: 168px;
+	height: 112px;
+	object-fit: cover;
+	object-position: center;
+	display: block;
+	background: var(--color-lightgrey);
+}
+
+.next_project_arrow {
+	width: 72px;
+	height: 72px;
+	object-fit: contain;
+	object-position: center;
+	justify-self: flex-end;
+	position: absolute;
+	bottom: 24px;
+	right: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.next-project-title {
+		transition: none;
+	}
+}
+
+@media (max-width: 840px) {
+	.next_project {
+		padding: 12px;
+	}
+
+	.next_project_content {
+		width: 90px;
+		height: 90px;
+	}
+
+	.next_project_thumb {
+		width: 90px;
+		height: 90px;
+		object-fit: cover;
+		object-position: center;
+	}
+
+	.next-project-title {
+		font-size: clamp(28px, 7.6vw, 44px);
+	}
+	.next_project_arrow {
+		display: none;
+	}
+}

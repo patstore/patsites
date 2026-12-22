@@ -17,6 +17,7 @@ const WIN_ANSI: Record<string, number> = {
 	"•": 0x95,
 	"–": 0x96,
 	"—": 0x97,
+	"−": 0x96,
 	"˜": 0x98,
 	"™": 0x99,
 	š: 0x9a,

@@ -1,13 +1,12 @@
 import { useEffect, useId, useState, type FormEvent } from "react";
 import { createPortal } from "react-dom";
-import { SlideIn } from "@/ui";
 import { useLocaleStore } from "@/i18n/locale";
-import { buildBrief, briefToLines } from "./functions/brief";
+import { buildBrief } from "./functions/brief";
 import ConfiguratorForm from "./components/ConfiguratorForm";
-import InfoPanel from "./components/InfoPanel";
 import { configuratorCopy } from "./constants/copy";
+import { ProjectConfiguratorSlideIn, type SlideInKey } from "./content";
 import { useExtractedBusiness } from "./functions/extractBusiness";
-import { downloadPdf, pdfFilename } from "./functions/pdf";
+import { pdfFilename } from "./functions/pdf";
 import {
 	configuratorData,
 	hasConfiguratorData,
@@ -29,7 +28,8 @@ const ProjectConfigurator = () => {
 	const extracted = useExtractedBusiness(data.description);
 	const formId = useId();
 	const [mounted, setMounted] = useState(false);
-	const [infoOpen, setInfoOpen] = useState(false);
+	const [slideOpen, setSlideOpen] = useState(false);
+	const [slideKey, setSlideKey] = useState<SlideInKey | null>(null);
 	const [showIntro, setShowIntro] = useState(true);
 	const [attempted, setAttempted] = useState(false);
 	const [_hintToken, setHintToken] = useState(0);
@@ -79,8 +79,8 @@ const ProjectConfigurator = () => {
 		html.style.overflow = "hidden";
 
 		function onKey(event: KeyboardEvent) {
-			if (event.key === "Escape" && !infoOpen) {
-				setInfoOpen(false);
+			if (event.key === "Escape" && !slideOpen) {
+				setSlideOpen(false);
 				setNotice(null);
 				setShowIntro(true);
 			}
@@ -91,7 +91,7 @@ const ProjectConfigurator = () => {
 			html.style.overflow = previous;
 			window.removeEventListener("keydown", onKey);
 		};
-	}, [showIntro, infoOpen]);
+	}, [showIntro, slideOpen]);
 
 	function openStep(step: StepIndex) {
 		data.setStarted(true);
@@ -99,15 +99,21 @@ const ProjectConfigurator = () => {
 		setShowIntro(false);
 	}
 
+	function openSlide(key: SlideInKey) {
+		setSlideKey(key);
+		setSlideOpen(true);
+	}
+
 	function closeModal() {
-		setInfoOpen(false);
+		setSlideOpen(false);
 		setNotice(null);
 		setShowIntro(true);
 	}
 
 	function restart() {
 		data.reset();
-		setInfoOpen(false);
+		setSlideOpen(false);
+		setSlideKey(null);
 		setNotice(null);
 		setAttempted(false);
 		setHoneypot("");
@@ -158,13 +164,24 @@ const ProjectConfigurator = () => {
 			showHint();
 			return;
 		}
-		downloadPdf(briefToLines(brief, copy), pdfFilename(snapshot.title));
+		setSlideOpen(false);
+		const previousTitle = document.title;
+		document.title = pdfFilename(snapshot.title).replace(/\.pdf$/, "");
+		const restoreTitle = () => {
+			document.title = previousTitle;
+			window.removeEventListener("afterprint", restoreTitle);
+		};
+		window.addEventListener("afterprint", restoreTitle);
+		window.print();
 	}
 
 	const modal =
 		mounted && !showIntro
 			? createPortal(
-					<div className={styles.modalOverlay} data-lenis-prevent="">
+					<div
+						className={`${styles.modalOverlay} configuratorPrintRoot`}
+						data-lenis-prevent=""
+					>
 						<div
 							className={styles.modal}
 							role="dialog"
@@ -179,7 +196,7 @@ const ProjectConfigurator = () => {
 									<button
 										type="button"
 										className={styles.modalInfo}
-										onClick={() => setInfoOpen(true)}
+										onClick={() => openSlide("info")}
 									>
 										{copy.infoToggle}
 									</button>
@@ -228,6 +245,7 @@ const ProjectConfigurator = () => {
 											formId={formId}
 											brief={brief}
 											onSubmit={onSubmit}
+											onExplainTag={openSlide}
 										/>
 									</div>
 								</div>
@@ -273,12 +291,6 @@ const ProjectConfigurator = () => {
 													: copy.submit.error}
 										</p>
 									) : null}
-									{/* <FormHint
-										embedded
-										token={hintToken}
-										message={copy.steps[snapshot.step].lead}
-										closeLabel={copy.close}
-									/> */}
 								</div>
 								<div className={styles.modalActions}>
 									{snapshot.step < 6 ? (
@@ -336,13 +348,12 @@ const ProjectConfigurator = () => {
 									/>
 								</div>
 							</div>
-							<SlideIn
-								isOpen={infoOpen}
-								setIsOpen={setInfoOpen}
-								title={copy.title}
-							>
-								<InfoPanel copy={copy} brief={brief} />
-							</SlideIn>
+							<ProjectConfiguratorSlideIn
+								isOpen={slideOpen}
+								setIsOpen={setSlideOpen}
+								contentKey={slideKey}
+								brief={brief}
+							/>
 						</div>
 					</div>,
 					document.body
@@ -435,16 +446,6 @@ const ProjectConfigurator = () => {
 						</button>
 					</div>
 				</div>
-				{/* {snapshot.started ? (
-					<div className={styles.startPager}>
-						<Pagination
-							steps={[1, 2, 3, 4, 5, 6]}
-							currentStep={snapshot.step}
-							setStep={(step) => openStep(step as StepIndex)}
-							copy={copy}
-						/>
-					</div>
-				) : null} */}
 			</div>
 			{modal}
 		</section>

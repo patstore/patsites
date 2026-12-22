@@ -9,7 +9,7 @@ export const projectsCopy = {
 		configurator: "Projekt-Konfigurator",
 		scrollFurther: "Weiter scrollen",
 		website: "Webseite",
-		scrollProgress: "Scrollfortschritt"
+		scrollProgress: "Weiter scrollen"
 	},
 	en: {
 		title: "Projects",
@@ -19,7 +19,7 @@ export const projectsCopy = {
 		configurator: "Project Configurator",
 		scrollFurther: "Scroll further",
 		website: "Website",
-		scrollProgress: "Scroll progress"
+		scrollProgress: "Scroll further"
 	}
 } as const satisfies Record<
 	Locale,

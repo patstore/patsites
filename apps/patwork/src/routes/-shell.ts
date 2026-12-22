@@ -2,13 +2,15 @@ import type { RouteTransition } from "@repo/core";
 
 export const routeTransitions: RouteTransition[] = [];
 
-/** Incoming page travel time. The leaving page takes twice as long, so it exits at half the speed. */
+/** Incoming page travel time. */
 const pageEnterDuration = 1.2;
+/** Leaving page travel time. Shorter than before so the exit clears sooner. */
+const pageExitDuration = 1.8;
 
 /**
  * The incoming page rises over a pinned copy of the page being left.
- * The copy travels the same distance in twice the time, and a veil
- * darkens it while it is still on screen.
+ * The copy travels half a viewport, and a veil darkens it while it
+ * is still on screen.
  */
 export const pageRise: Omit<RouteTransition, "from" | "to"> = {
 	clonePrevious: true,
@@ -16,8 +18,8 @@ export const pageRise: Omit<RouteTransition, "from" | "to"> = {
 	duration: pageEnterDuration,
 	ease: "power2.inOut",
 	exit: {
-		y: "-100vh",
-		duration: pageEnterDuration * 3,
+		y: "-50vh",
+		duration: pageExitDuration,
 		ease: "sine.out"
 	},
 	exitOverlay: {

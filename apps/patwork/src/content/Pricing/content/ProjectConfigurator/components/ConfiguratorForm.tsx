@@ -1,10 +1,12 @@
 import { useEffect, useId, useRef, type FormEvent } from "react";
 import type { ProjectBrief } from "../functions/brief";
+import type { SlideInKey } from "../content";
 import { configuratorCopy } from "../constants/copy";
 import FeatureGroups from "./FeatureGroups";
 import InfoPanel from "./InfoPanel";
+import PricingOverview from "./PricingOverview";
 import { useLocaleStore } from "@/i18n/locale";
-import { CONTACT_METHODS, GOALS, VISITOR_ACTIONS } from "../constants/options";
+import { GOALS, VISITOR_ACTIONS } from "../constants/options";
 import { useConfiguratorStore } from "../store";
 import { MATERIAL_KEYS, type ProjectKind } from "../types";
 import styles from "../ProjectConfigurator.module.scss";
@@ -13,6 +15,7 @@ type ConfiguratorFormProps = {
 	formId: string;
 	brief: ProjectBrief;
 	onSubmit: (event: FormEvent<HTMLFormElement>) => void;
+	onExplainTag: (key: SlideInKey) => void;
 };
 
 type ChoiceOption = {
@@ -85,7 +88,8 @@ function Choices({
 const ConfiguratorForm = ({
 	formId,
 	brief,
-	onSubmit
+	onSubmit,
+	onExplainTag
 }: ConfiguratorFormProps) => {
 	const locale = useLocaleStore((state) => state.locale);
 	const copy = configuratorCopy[locale];
@@ -114,7 +118,7 @@ const ConfiguratorForm = ({
 			<h3 id={`${baseId}-title`} ref={headingRef} tabIndex={-1}>
 				{stepCopy.title}
 			</h3>
-			<p>{stepCopy.lead}</p>
+			<p className={styles.stepLead}>{stepCopy.lead}</p>
 
 			{data.step === 1 ? (
 				<div className={styles.fields}>
@@ -241,19 +245,6 @@ const ConfiguratorForm = ({
 							/>
 						</div>
 					) : null}
-					<Choices
-						type="checkbox"
-						name={`${baseId}-contact`}
-						legend={copy.fields.contactMethods}
-						options={CONTACT_METHODS.map((method) => ({
-							id: method.id,
-							label: copy.contacts[method.id] ?? method.id,
-							description: copy.descriptions.contacts[method.id],
-							size: method.size
-						}))}
-						isSelected={(id) => data.contactMethods.includes(id)}
-						onSelect={data.toggleContactMethod}
-					/>
 				</div>
 			) : null}
 
@@ -430,6 +421,14 @@ const ConfiguratorForm = ({
 
 			{data.step === 6 ? (
 				<div className={styles.fields}>
+					<div className={styles.span}>
+						<PricingOverview
+							copy={copy}
+							data={data}
+							locale={locale}
+							onExplainTag={onExplainTag}
+						/>
+					</div>
 					<div className={styles.span}>
 						<InfoPanel copy={copy} brief={brief} />
 					</div>

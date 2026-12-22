@@ -1,5 +1,6 @@
 import type { Locale } from "@/i18n/locale";
 import type { MaterialKey, StepIndex } from "../types";
+import type { PricingTag } from "./pricing";
 import type { ScaleId } from "./options";
 
 export type ConfiguratorCopy = {
@@ -100,6 +101,23 @@ export type ConfiguratorCopy = {
 		description: string;
 	};
 	scale: Record<ScaleId, string>;
+	pricing: {
+		summary: string;
+		basePrice: string;
+		included: string;
+		from: string;
+		to: string;
+		total: string;
+		duration: (units: number, weeks: number) => string;
+		pages: (count: number) => string;
+		cms: (count: number) => string;
+		forms: (count: number) => string;
+		custom: string;
+		shop: string;
+		modules: Record<string, string>;
+		tags: Record<PricingTag, string>;
+		tagHelp: Record<PricingTag, string>;
+	};
 	submit: {
 		send: string;
 		sending: string;
@@ -132,8 +150,8 @@ const de: ConfiguratorCopy = {
 	urlHintNew: "Optional, falls schon eine Adresse existiert.",
 	urlHintRelaunch: "Für einen Relaunch brauchen wir die bestehende Adresse.",
 	otherLabel: "Kurz beschreiben",
-	advanced: "Ich brauche erweiterte Funktionen",
-	advancedLead: "Damit kommt eine weitere Auswahl dazu.",
+	advanced: "Zusätzliche Funktionen",
+	advancedLead: "Damit erscheinen die übrigen Funktionen zur Auswahl.",
 	done: "Fertig",
 	groupLead: "Aktiviere die Bausteine und schließe den Bereich mit Fertig.",
 	missingFeature: "Fehlt eine Funktion? Beschreibe hier, was du brauchst:",
@@ -147,11 +165,11 @@ const de: ConfiguratorCopy = {
 			represent: "Ein klarer Auftritt für das Unternehmen.",
 			inquiries: "Besucher können eine Anfrage stellen.",
 			sell: "Produkte oder Leistungen direkt anbieten.",
-			appointments: "Termine online vereinbaren.",
-			portfolio: "Arbeiten und Referenzen zeigen.",
+			events: "Termine, Kurse oder Workshops anbieten.",
+			portfolio: "Arbeiten, Produkte oder Gruppen zeigen.",
 			resources: "Wissen und Unterlagen bereitstellen.",
-			community: "Menschen verbinden und austauschen.",
 			platform: "Ein eigener Dienst im Browser.",
+			multilingual: "Die Seite erscheint in mehr als einer Sprache.",
 			other: "Ein Ziel, das noch nicht in der Liste steht."
 		},
 		actions: {
@@ -175,27 +193,18 @@ const de: ConfiguratorCopy = {
 			email: "E-Mail-Adresse anzeigen."
 		},
 		features: {
-			shop: "Der Einstieg in den Verkauf.",
-			product: "Eine Seite je Produkt.",
-			payment: "Bezahlen direkt auf der Website.",
-			cart: "Produkte vor dem Kauf sammeln.",
-			filters: "Angebote nach Eigenschaften finden.",
-			login: "Zugang mit einem Konto.",
-			profiles: "Eigene Angaben der Nutzer.",
-			dashboard: "Eine Übersicht nach dem Login.",
-			roles: "Unterschiedliche Rechte.",
-			eventList: "Alle Termine auf einen Blick.",
-			eventDetail: "Eine Seite je Veranstaltung.",
-			eventSignup: "Anmeldung zu einem Termin.",
-			eventCalendar: "Termine im Kalender.",
-			bookingCalendar: "Freie Zeiten zum Buchen.",
-			availability: "Zeigen, was noch frei ist.",
-			confirmation: "Eine Buchung bestätigen.",
-			resources: "Raum, Person oder Gerät wählen.",
-			integrations: "Anbindung an andere Dienste.",
-			api: "Daten mit anderen Systemen tauschen.",
-			memberships: "Zugang über eine Mitgliedschaft.",
-			search: "Inhalte gezielt finden."
+			eventPage: "Eine Seite je Veranstaltung oder Workshop.",
+			portal: "Zugang und eigene Bereiche für Nutzer.",
+			booking: "Termine online festlegen.",
+			ecommerce: "Produkte oder Leistungen verkaufen.",
+			blog: "Beiträge und Neuigkeiten veröffentlichen.",
+			projects: "Projekte und Arbeiten vorstellen.",
+			newsletter: "Neuigkeiten per E-Mail versenden.",
+			search: "Inhalte auf der Website finden.",
+			calendar: "Termine in einem Kalender zeigen.",
+			groups: "Gruppen und zugehörige Inhalte führen.",
+			integrations: "Andere Dienste an die Website anbinden.",
+			multilingual: "Inhalte in mehreren Sprachen pflegen."
 		},
 		projectKinds: {
 			new: "Eine Website von Grund auf.",
@@ -222,7 +231,7 @@ const de: ConfiguratorCopy = {
 		},
 		4: {
 			title: "Funktionen",
-			lead: "Öffne die passenden Bereiche, wähle die Bausteine und bestätige jeden Bereich mit Fertig."
+			lead: "Wähle die Funktionen, die zum Projekt gehören."
 		},
 		5: {
 			title: "Kontakt",
@@ -230,7 +239,7 @@ const de: ConfiguratorCopy = {
 		},
 		6: {
 			title: "Überblick",
-			lead: "Alle gesammelten Angaben. Von hier aus kannst du die Konfiguration senden oder als PDF sichern."
+			lead: "Die Preisübersicht und alle gesammelten Angaben. Von hier aus kannst du die Konfiguration senden oder als PDF sichern."
 		}
 	},
 	fields: {
@@ -252,14 +261,14 @@ const de: ConfiguratorCopy = {
 		relaunch: "Relaunch"
 	},
 	goals: {
-		represent: "Das Geschäft professionell repräsentieren",
+		represent: "Professionelle Repräsentation",
 		inquiries: "Anfragen erzeugen",
 		sell: "Produkte oder Dienstleistungen verkaufen",
-		appointments: "Termine buchen",
-		portfolio: "Projekte oder Arbeiten präsentieren",
+		events: "Veranstaltungen oder Workshops anbieten",
+		portfolio: "Projekte, Produkte, Arbeiten oder Gruppen präsentieren",
 		resources: "Informationen und Ressourcen bereitstellen",
-		community: "Eine Gemeinschaft aufbauen",
 		platform: "Eine Online-Plattform oder einen Service bereitstellen",
+		multilingual: "Die Seite soll mehrsprachig sein",
 		other: "Etwas anderes / noch unklar"
 	},
 	actions: {
@@ -290,27 +299,18 @@ const de: ConfiguratorCopy = {
 		advanced: "Erweiterte Funktionen"
 	},
 	features: {
-		shop: "Shop",
-		product: "Produktseiten",
-		payment: "Online-Zahlung",
-		cart: "Warenkorb",
-		filters: "Produktfilter",
-		login: "Anmeldung",
-		profiles: "Profile",
-		dashboard: "Übersicht",
-		roles: "Rollen und Rechte",
-		eventList: "Veranstaltungsliste",
-		eventDetail: "Veranstaltungsseite",
-		eventSignup: "Anmeldung zu Veranstaltungen",
-		eventCalendar: "Kalender",
-		bookingCalendar: "Buchungskalender",
-		availability: "Verfügbarkeit",
-		confirmation: "Bestätigung",
-		resources: "Auswahl von Ressourcen",
+		eventPage: "Veranstaltungsseite",
+		portal: "Nutzerportal",
+		booking: "Buchungsportal",
+		ecommerce: "E-Commerce",
+		blog: "Blog / News",
+		projects: "Projekte",
+		newsletter: "E-Mail Newsletter",
+		search: "Webseiten Suche",
+		calendar: "Kalender",
+		groups: "Gruppen",
 		integrations: "Externe Anbindungen",
-		api: "Schnittstelle",
-		memberships: "Mitgliedschaften",
-		search: "Suche"
+		multilingual: "Mehrsprachig"
 	},
 	materials: {
 		images: "Bilder",
@@ -356,6 +356,59 @@ const de: ConfiguratorCopy = {
 		L: "Umfangreiche Website",
 		XL: "Plattform"
 	},
+	pricing: {
+		summary: "Zusammenfassung",
+		basePrice: "Basispreis",
+		included: "inklusive",
+		from: "von",
+		to: "bis",
+		total: "Summe",
+		duration: (units, weeks) =>
+			`Geschätzte Dauer: ${units} Einheiten, etwa ${weeks} ${weeks === 1 ? "Woche" : "Wochen"}.`,
+		pages: (count) => `Mindestens ${count} Seiten.`,
+		cms: (count) => `${count} CMS-Bereiche.`,
+		forms: (count) => `${count} Formulare.`,
+		custom: "Individuelle Bausteine",
+		shop: "Ein Webshop ist ausgewählt.",
+		modules: {
+			home: "Home",
+			imprint: "Impressum",
+			privacy: "Datenschutz",
+			news: "News",
+			contactForm: "Kontaktformular",
+			basicSeo: "Basic SEO",
+			articles: "Articles",
+			projects: "Projekte",
+			downloads: "Downloads",
+			calendar: "Kalender",
+			groups: "Gruppen",
+			categories: "Kategorien",
+			events: "Veranstaltungen",
+			email: "E-Mail",
+			multilingual: "Mehrsprachig",
+			search: "Suche",
+			portal: "Nutzerportal",
+			booking: "Buchungsportal",
+			integrations: "Externe Anbindungen",
+			shop: "Webshop"
+		},
+		tags: {
+			page: "1 Seite",
+			subpages: "Unterseiten",
+			cms: "CMS",
+			form: "Formular",
+			custom: "Custom",
+			shop: "E-Shop"
+		},
+		tagHelp: {
+			page: "Dieser Baustein bringt mindestens eine eigene Seite mit.",
+			subpages: "Zu diesem Baustein gehören weitere Unterseiten.",
+			cms: "Inhalte dieses Bausteins lassen sich im CMS pflegen.",
+			form: "Dieser Baustein enthält ein Formular.",
+			custom: "Dieser Baustein wird individuell umgesetzt.",
+			shop: "Dieser Baustein ist ein Webshop."
+		}
+	},
 	submit: {
 		send: "Anfrage senden",
 		sending: "Sendet",
@@ -390,8 +443,8 @@ const en: ConfiguratorCopy = {
 	urlHintNew: "Optional if a site already exists.",
 	urlHintRelaunch: "A relaunch needs the address of the current site.",
 	otherLabel: "Describe it briefly",
-	advanced: "I need advanced functionality",
-	advancedLead: "This adds another set of choices.",
+	advanced: "Additional functions",
+	advancedLead: "This lists the remaining functions you can add.",
 	done: "Done",
 	groupLead: "Turn the parts on, then press Done for that group.",
 	missingFeature: "Missing a feature? Describe what you need here:",
@@ -405,11 +458,11 @@ const en: ConfiguratorCopy = {
 			represent: "A clear presence for the business.",
 			inquiries: "Visitors can send a request.",
 			sell: "Offer products or services directly.",
-			appointments: "Arrange a time online.",
-			portfolio: "Show work and references.",
+			events: "Offer dates, courses, or workshops.",
+			portfolio: "Show work, products, or groups.",
 			resources: "Publish knowledge and documents.",
-			community: "Bring people together.",
 			platform: "A service that runs in the browser.",
+			multilingual: "The site appears in more than one language.",
 			other: "A goal that is not in the list yet."
 		},
 		actions: {
@@ -433,27 +486,18 @@ const en: ConfiguratorCopy = {
 			email: "Show an email address."
 		},
 		features: {
-			shop: "The entrance to selling.",
-			product: "A page for each product.",
-			payment: "Pay on the website.",
-			cart: "Collect products before buying.",
-			filters: "Find offers by their traits.",
-			login: "Access with an account.",
-			profiles: "Details kept by each user.",
-			dashboard: "An overview after login.",
-			roles: "Different permissions.",
-			eventList: "All dates in one place.",
-			eventDetail: "A page for each event.",
-			eventSignup: "Register for a date.",
-			eventCalendar: "Dates in a calendar.",
-			bookingCalendar: "Open times to book.",
-			availability: "Show what is still free.",
-			confirmation: "Confirm a booking.",
-			resources: "Choose a room, person, or tool.",
-			integrations: "Connect other services.",
-			api: "Exchange data with other systems.",
-			memberships: "Access through a membership.",
-			search: "Find content on purpose."
+			eventPage: "A page for each event or workshop.",
+			portal: "Access and private areas for users.",
+			booking: "Set appointments online.",
+			ecommerce: "Sell products or services.",
+			blog: "Publish posts and news.",
+			projects: "Present projects and work.",
+			newsletter: "Send news by email.",
+			search: "Find content on the website.",
+			calendar: "Show dates in a calendar.",
+			groups: "Keep groups and related content.",
+			integrations: "Connect other services to the site.",
+			multilingual: "Maintain content in more than one language."
 		},
 		projectKinds: {
 			new: "A website built from the start.",
@@ -480,7 +524,7 @@ const en: ConfiguratorCopy = {
 		},
 		4: {
 			title: "Features",
-			lead: "Open the groups that apply, select the parts, and confirm each group with Done."
+			lead: "Select the features that belong in the project."
 		},
 		5: {
 			title: "Contact",
@@ -488,7 +532,7 @@ const en: ConfiguratorCopy = {
 		},
 		6: {
 			title: "Overview",
-			lead: "Everything collected. From here you can send the configuration or save it as a PDF."
+			lead: "The price overview and everything collected. From here you can send the configuration or save it as a PDF."
 		}
 	},
 	fields: {
@@ -510,14 +554,14 @@ const en: ConfiguratorCopy = {
 		relaunch: "Relaunch"
 	},
 	goals: {
-		represent: "Represent the business professionally",
+		represent: "Professional representation",
 		inquiries: "Generate inquiries",
 		sell: "Sell products or services",
-		appointments: "Book appointments",
-		portfolio: "Present projects or work",
+		events: "Offer events or workshops",
+		portfolio: "Present projects, products, work, or groups",
 		resources: "Provide information and resources",
-		community: "Build a community",
 		platform: "Provide an online platform or service",
+		multilingual: "The site should be multilingual",
 		other: "Something else / not sure yet"
 	},
 	actions: {
@@ -548,27 +592,18 @@ const en: ConfiguratorCopy = {
 		advanced: "Advanced functionality"
 	},
 	features: {
-		shop: "Shop",
-		product: "Product pages",
-		payment: "Online payment",
-		cart: "Cart",
-		filters: "Product filters",
-		login: "Login",
-		profiles: "Profiles",
-		dashboard: "Dashboard",
-		roles: "Roles and permissions",
-		eventList: "Event list",
-		eventDetail: "Event page",
-		eventSignup: "Event registration",
-		eventCalendar: "Calendar",
-		bookingCalendar: "Booking calendar",
-		availability: "Availability",
-		confirmation: "Confirmation",
-		resources: "Choice of resources",
+		eventPage: "Event page",
+		portal: "User portal",
+		booking: "Booking portal",
+		ecommerce: "E-commerce",
+		blog: "Blog / News",
+		projects: "Projects",
+		newsletter: "Email newsletter",
+		search: "Website search",
+		calendar: "Calendar",
+		groups: "Groups",
 		integrations: "External integrations",
-		api: "API",
-		memberships: "Memberships",
-		search: "Search"
+		multilingual: "Multilingual"
 	},
 	materials: {
 		images: "Images",
@@ -613,6 +648,59 @@ const en: ConfiguratorCopy = {
 		M: "Expanded website",
 		L: "Large website",
 		XL: "Platform"
+	},
+	pricing: {
+		summary: "Summary",
+		basePrice: "Base price",
+		included: "included",
+		from: "from",
+		to: "to",
+		total: "Total",
+		duration: (units, weeks) =>
+			`Estimated duration: ${units} units, about ${weeks} ${weeks === 1 ? "week" : "weeks"}.`,
+		pages: (count) => `At least ${count} pages.`,
+		cms: (count) => `${count} CMS areas.`,
+		forms: (count) => `${count} forms.`,
+		custom: "Custom elements",
+		shop: "A webshop is selected.",
+		modules: {
+			home: "Home",
+			imprint: "Imprint",
+			privacy: "Privacy",
+			news: "News",
+			contactForm: "Contact form",
+			basicSeo: "Basic SEO",
+			articles: "Articles",
+			projects: "Projects",
+			downloads: "Downloads",
+			calendar: "Calendar",
+			groups: "Groups",
+			categories: "Categories",
+			events: "Events",
+			email: "Email",
+			multilingual: "Multilingual",
+			search: "Search",
+			portal: "User portal",
+			booking: "Booking portal",
+			integrations: "External integrations",
+			shop: "Webshop"
+		},
+		tags: {
+			page: "1 page",
+			subpages: "Subpages",
+			cms: "CMS",
+			form: "Form",
+			custom: "Custom",
+			shop: "E-Shop"
+		},
+		tagHelp: {
+			page: "This element adds at least one page of its own.",
+			subpages: "This element includes further subpages.",
+			cms: "Content for this element can be maintained in the CMS.",
+			form: "This element includes a form.",
+			custom: "This element is built individually.",
+			shop: "This element is a webshop."
+		}
 	},
 	submit: {
 		send: "Send as inquiry",

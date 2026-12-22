@@ -1,5 +1,4 @@
 import type { ConfiguratorCopy } from "../constants/copy";
-import { suggestedGroups } from "../constants/options";
 import { MATERIAL_KEYS, type ConfiguratorData, type StepIndex } from "../types";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -57,18 +56,6 @@ export function missingFields(
 			data.visitorActionOther.trim().length < 2
 		) {
 			missing.push(copy.otherLabel);
-		}
-		if (data.contactMethods.length === 0)
-			missing.push(copy.fields.contactMethods);
-	}
-
-	if (step === 4) {
-		for (const group of suggestedGroups(data)) {
-			if (!data.doneGroups.includes(group.id)) {
-				missing.push(
-					copy.finishGroup(copy.groups[group.id] ?? group.id)
-				);
-			}
 		}
 	}
 

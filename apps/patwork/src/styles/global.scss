@@ -12,7 +12,7 @@
 	--color-primary: #d5fe04;
 	--color-secondary: rgb(7, 167, 114);
 	--color-dark: #101010;
-	--color-light: rgb(240, 240, 235);
+	--color-light: #e5e4e4;
 	--color-white: rgba(255, 255, 255, 1);
 	--color-grey: #a6a6a6;
 	--color-lightgrey: rgba(243, 243, 244, 1);
@@ -30,17 +30,17 @@
 	--font-size-semismall: 13px;
 	--font-size-medium: 15px;
 	--font-size-semilarge: 18px;
-	--font-size-large: calc(15px + 0.3vw);
-	--font-size-extralarge: 32px;
+	--font-size-large: 21px;
+	--font-size-extralarge: 24px;
 
 	/* Spacing */
 	--size-small: 6px;
 	--size-medium: 12px;
 	--size-large: 24px;
-	--size-extralarge: 60px;
+	--size-extralarge: 42px;
 
 	/* Layout */
-	--border-radius: 0px;
+	--border-radius: 12px;
 	--color-text: #333;
 	--border-width: 0.6px;
 	--font-sans:
@@ -75,7 +75,7 @@
 	--media-medium: 768px;
 	--padding-left: 4vw;
 	--padding-right: 4vw;
-	--padding-bottom: 90px;
+	--padding-bottom: 48px;
 	--padding-top: 120px;
 }
 
@@ -83,8 +83,8 @@
 	:root {
 		--padding-left: 4vw;
 		--padding-right: 4vw;
-		--padding-bottom: 60px;
-		--padding-top: 90px;
+		--padding-bottom: 48px;
+		--padding-top: 60px;
 	}
 }
 
@@ -307,6 +307,21 @@ button .button-text[data-has-icon="true"] {
 		text-decoration: underline;
 		text-decoration-thickness: 1px;
 		text-underline-offset: 2px;
+	}
+}
+
+.button-container {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 12px;
+	&.change-to-column {
+		@media (max-width: $media-screen) {
+			flex-direction: column;
+			align-items: center;
+			justify-content: flex-start;
+		}
 	}
 }
 

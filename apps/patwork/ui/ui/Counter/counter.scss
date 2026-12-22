@@ -10,9 +10,16 @@
 	font-size: 13px;
 	line-height: 1;
 	letter-spacing: 0;
-	font-variant-numeric: tabular-nums;
 	color: var(--color-text);
 	white-space: nowrap;
+}
+
+.ui-counter-label {
+	font-size: var(--font-size-semismall);
+	font-weight: 400;
+	text-transform: uppercase;
+	color: var(--color-dark);
+	text-align: right;
 }
 
 .ui-counter-value {

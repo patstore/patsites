@@ -17,7 +17,7 @@
 .serviceList {
 	display: flex;
 	flex-direction: column;
-	gap: 8px;
+	gap: 0px;
 	margin: 0 0 48px;
 	padding: 0;
 	list-style: none;
@@ -25,7 +25,7 @@
 	li {
 		color: var(--color-dark);
 		font-family: "Coco Sharp", var(--font-sans);
-		font-size: var(--font-size-large);
+		font-size: var(--font-size-extralarge);
 		font-weight: 500;
 		line-height: 1.4;
 		list-style: none;

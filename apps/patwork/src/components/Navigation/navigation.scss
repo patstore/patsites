@@ -9,8 +9,8 @@
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	padding-left: 2vw;
-	padding-right: 2vw;
+	padding-left: var(--padding-left);
+	padding-right: var(--padding-right);
 }
 
 .head-navigation-content {
@@ -119,7 +119,7 @@
 	position: relative;
 	text-transform: none;
 	font-family: "Coco Sharp", var(--font-sans);
-	font-size: calc(var(--font-size-semismall) + 2px);
+	font-size: var(--font-size-semismall);
 	font-weight: 500;
 	letter-spacing: 0.6px;
 	color: inherit;

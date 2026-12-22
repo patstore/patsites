@@ -2,6 +2,7 @@ import { useLayoutEffect } from "react";
 import { Layout } from "@components";
 import { HeadContent, ProjectsContent } from "./content";
 import "./home.scss";
+import { AnimateContent } from "@/animations";
 
 const Home = () => {
 	useLayoutEffect(() => {
@@ -11,24 +12,9 @@ const Home = () => {
 			)
 		];
 		const release = viewports.map((viewport) => {
-			const lock = () => {
-				if (
-					viewport.style.getPropertyPriority("overflow") ===
-					"important"
-				) {
-					return;
-				}
-				viewport.style.setProperty("overflow", "hidden", "important");
-			};
-			lock();
-			const observer = new MutationObserver(lock);
-			observer.observe(viewport, {
-				attributes: true,
-				attributeFilter: ["style"]
-			});
+			viewport.setAttribute("data-scroll-locked", "true");
 			return () => {
-				observer.disconnect();
-				viewport.style.removeProperty("overflow");
+				viewport.removeAttribute("data-scroll-locked");
 			};
 		});
 		return () => {
@@ -40,7 +26,7 @@ const Home = () => {
 		<Layout>
 			<div className="page">
 				<HeadContent />
-				<div className="page-content right">
+				<div className="page-content right align-end">
 					<ProjectsContent />
 				</div>
 			</div>

@@ -2,6 +2,7 @@ import { Footer, Layout } from "@components";
 import { kontaktCopy } from "./copy";
 import { useLocaleStore } from "@/i18n/locale";
 import ContactForm from "./components/ContactForm";
+import styles from "./Kontakt.module.scss";
 
 const Kontakt = () => {
 	const locale = useLocaleStore((state) => state.locale);
@@ -14,9 +15,9 @@ const Kontakt = () => {
 						<h1>{copy.title}</h1>
 						<p>{copy.intro}</p>
 					</div>
-					<dl className="details vertical">
-						<div className="detail address">
-							<dt className="label">{copy.addressLabel}</dt>
+					<dl className="details w-100">
+						<div className="detail">
+							<dt>{copy.addressLabel}</dt>
 							<dd>
 								{copy.address.map((line, index) => (
 									<span key={line}>
@@ -26,19 +27,21 @@ const Kontakt = () => {
 								))}
 							</dd>
 						</div>
-						<div className="detail">
-							<dt className="label">{copy.emailLabel}</dt>
-							<dd>
-								<a href={`mailto:${copy.email}`}>
-									{copy.email}
-								</a>
-							</dd>
-						</div>
-						<div className="detail">
-							<dt className="label">{copy.phoneLabel}</dt>
-							<dd>
-								<a href={copy.phoneHref}>{copy.phone}</a>
-							</dd>
+						<div className={styles.contact_details}>
+							<div className="detail">
+								<dt className="label">{copy.emailLabel}</dt>
+								<dd>
+									<a href={`mailto:${copy.email}`}>
+										{copy.email}
+									</a>
+								</dd>
+							</div>
+							<div className="detail">
+								<dt className="label">{copy.phoneLabel}</dt>
+								<dd>
+									<a href={copy.phoneHref}>{copy.phone}</a>
+								</dd>
+							</div>
 						</div>
 					</dl>
 				</header>

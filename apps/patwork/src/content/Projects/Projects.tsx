@@ -6,6 +6,7 @@ import { useLocaleStore } from "@/i18n/locale";
 import { ProjectGrid } from "./content";
 import { projectsCopy } from "./copy";
 import "./projects.scss";
+import { Counter } from "@/ui";
 
 const emptySubscribe = () => () => {};
 
@@ -24,19 +25,13 @@ function useHorizontalScrollPercent() {
 	);
 }
 
-const ProjectsFooter = () => {
-	const locale = useLocaleStore((state) => state.locale);
+const ProjectsCounter = () => {
 	const percent = useHorizontalScrollPercent();
-
+	const lang = useLocaleStore((state) => state.locale);
 	return (
-		<Footer
-			fixed={[true, true]}
-			progress={percent ?? undefined}
-			counterLabel={
-				percent == null
-					? undefined
-					: projectsCopy[locale].scrollProgress
-			}
+		<Counter
+			progress={percent ?? 0}
+			label={projectsCopy[lang].scrollFurther}
 		/>
 	);
 };
@@ -48,23 +43,33 @@ const Projects = () => {
 	return (
 		<Layout>
 			<div className="projects-page">
-				<h1 className="projects-title">{copy.title}</h1>
 				<div className="projects-intro">
+					<h1>{copy.title}</h1>
 					<p className="projects-intro-copy">
-						{copy.question}
+						<span className="bold">{copy.question}</span>
 						<br />
 						<Link to="/kontakt">{copy.contact}</Link>
 						{copy.bridge}
 						<br />
 						<Link to="/preise">{copy.configurator}</Link>
 					</p>
-					{/* <p className="projects-intro-scroll">
-						{copy.scrollFurther}
-					</p> */}
+					<div className="projects-intro-scroll">
+						<ProjectsCounter />
+					</div>
 				</div>
 				<ProjectGrid />
+				<div className="projects-intro-mobile">
+					<p>
+						<span className="bold">{copy.question}</span>
+						<br />
+						<Link to="/kontakt">{copy.contact}</Link>
+						{copy.bridge}
+						<br />
+						<Link to="/preise">{copy.configurator}</Link>
+					</p>
+				</div>
 			</div>
-			<ProjectsFooter />
+			<Footer fixed={[false, true]} />
 		</Layout>
 	);
 };

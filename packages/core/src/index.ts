@@ -1,12 +1,17 @@
 export {
 	AnimateInView,
+	AnimateContent,
 	AnimateLine,
 	AnimateText,
+	TextFlip,
 	useInView,
+	type AnimateContentProps,
 	type AnimateInViewProps,
 	type AnimateLineProps,
 	type AnimateTextProps,
-	type InViewOptions
+	type InViewOptions,
+	type TextFlipDirection,
+	type TextFlipProps
 } from "./animations/index.ts";
 export {
 	ContentProvider,

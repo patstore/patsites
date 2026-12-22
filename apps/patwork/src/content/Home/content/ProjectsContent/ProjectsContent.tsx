@@ -10,7 +10,6 @@ import {
 import { Link } from "@tanstack/react-router";
 import { useCollection } from "@repo/provider";
 import { useFindData, type ArticleClass, type ImageClass } from "@data";
-import { Counter } from "@/ui";
 import { getProjectsByDate } from "@/content/Projekt/utils";
 import "@/provider/collections";
 import { useHomeProjectScroll } from "./useHomeProjectScroll";
@@ -63,10 +62,17 @@ const ProjectSlide = ({
 			loading={eager ? "eager" : "lazy"}
 		/>
 	) : null;
+
+	const isNext = offset === 100 || offset === -100;
+
 	const slideStyle: CSSProperties | undefined =
 		offset === null
 			? undefined
-			: { transform: `translate3d(0, ${offset}%, 0)` };
+			: {
+					transform: `translate3d(0, ${offset}%, 0)`,
+					transitionDuration: isNext ? "1.5s" : "1.2s",
+					zIndex: offset === 0 ? 5 : 0
+				};
 
 	if (!slug) {
 		return (
@@ -217,18 +223,16 @@ const ProjectsContent = () => {
 		</p>
 	);
 
+	console.log({ activeIndex });
+	console.log({ current, total });
+
 	return (
 		<>
 			<section
 				className={styles.projects}
 				aria-label={copy.projectsLabel}
 			>
-				<div className={styles.meta}>
-					<div className={styles.metaCounter}>
-						<Counter value={[current, total]} hidden />
-					</div>
-					{titleNode}
-				</div>
+				<div className={styles.meta}>{titleNode}</div>
 				<div className={styles.frame}>
 					<div
 						ref={viewportRef}

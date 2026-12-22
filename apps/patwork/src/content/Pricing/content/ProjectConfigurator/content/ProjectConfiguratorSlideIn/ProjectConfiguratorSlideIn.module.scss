@@ -1,0 +1,11 @@
+.body {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.explanation {
+	margin: 0;
+	max-width: none;
+	line-height: 1.5;
+}

@@ -105,7 +105,7 @@ const NavigationBreadcrumbs = ({
 									className="head-navigation-crumb-separator"
 									aria-hidden="true"
 								>
-									/
+									-
 								</span>
 							) : null}
 							<BreadcrumbLink

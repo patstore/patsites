@@ -1,5 +1,6 @@
 import type { CounterProps } from "./types";
 import "./counter.scss";
+import { TextFlip } from "@repo/core";
 
 function pad(value: number) {
 	const safe = Number.isFinite(value) ? Math.max(0, Math.trunc(value)) : 0;
@@ -37,15 +38,17 @@ const Counter = (props: CounterProps) => {
 				aria-valuemin={0}
 				aria-valuemax={100}
 				aria-valuetext={`${percent}%`}
-				aria-label={hidden ? undefined : (label ?? `${percent} Prozent`)}
+				aria-label={
+					hidden ? undefined : (label ?? `${percent} Prozent`)
+				}
 			>
-				<span className="ui-counter-value">{percent}%</span>
-				<span className="ui-counter-track" aria-hidden="true">
-					<span
-						className="ui-counter-fill"
-						style={{ width: `${percent}%` }}
-					/>
-				</span>
+				<TextFlip
+					className="ui-counter-label"
+					text={label ?? ""}
+					nextText={`${percent}%`}
+					showText={percent > 0}
+					useHover={false}
+				/>
 			</p>
 		);
 	}
@@ -55,7 +58,9 @@ const Counter = (props: CounterProps) => {
 	return (
 		<p
 			{...shared}
-			aria-label={hidden ? undefined : (label ?? `${current} von ${total}`)}
+			aria-label={
+				hidden ? undefined : (label ?? `${current} von ${total}`)
+			}
 		>
 			<span className="ui-counter-value">
 				{current}/{total}

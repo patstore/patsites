@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Pricing } from "@content";
 import { SEO, breadcrumbList, pageUrl } from "@/components";
-import pricing_plans from "@/content/Pricing/content/PatworkPricing/constants/pricing_plans";
 import { useLocaleStore } from "@/i18n/locale";
 import { seoCopy } from "@/i18n/seo";
 
@@ -20,9 +19,9 @@ function PreiseComponent() {
 			<SEO
 				title={copy.pricingTitle}
 				description={copy.pricingDescription}
-                keywords={copy.pricingKeywords}
-                locale={locale === "en" ? "en_GB" : "de_DE"}
-                url={canonical}
+				keywords={copy.pricingKeywords}
+				locale={locale === "en" ? "en_GB" : "de_DE"}
+				url={canonical}
 				canonicalUrl={canonical}
 				type="website"
 				structuredData={{
@@ -48,23 +47,7 @@ function PreiseComponent() {
 							name: "patstore Preise",
 							description:
 								"Monatliche Pakete für das patstore Content Management System – transparent und flexibel erweiterbar.",
-							url: canonical,
-							itemListElement: pricing_plans.map(
-								(plan, index) => ({
-									"@type": "Offer",
-									position: index + 1,
-									name: plan.name,
-									description: plan.description,
-									priceSpecification: {
-										"@type": "UnitPriceSpecification",
-										price:
-											plan.price.match(/\d+/)?.[0] ??
-											undefined,
-										priceCurrency: "EUR",
-										billingDuration: "P1M"
-									}
-								})
-							)
+							url: canonical
 						},
 						breadcrumbList([
 							{ name: copy.homeCrumb, path: "/" },
