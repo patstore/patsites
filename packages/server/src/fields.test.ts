@@ -155,5 +155,7 @@ test("image records keep a local thumbnail path out of the graphql selection", (
 	assert.ok(ids.includes("thumbnailPath"));
 	assert.ok(ids.indexOf("filePath") < ids.indexOf("thumbnailPath"));
 	assert.doesNotMatch(buildSelection(image), /thumbnailPath/);
+	assert.ok(ids.includes("mediumPath"));
+	assert.doesNotMatch(buildSelection(image), /mediumPath/);
 	assert.doesNotMatch(buildSelection(image), /filePath/);
 });

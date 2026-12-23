@@ -31,6 +31,8 @@ export interface DownloadedFile {
 	type: "image" | "document";
 	/** Path under the files directory, for example `thumbnails/photo-480w.webp`. */
 	thumbnailPath?: string;
+	/** Mid-size copy, for example `medium/photo-1280w.webp`. Only when enabled. */
+	mediumPath?: string;
 }
 
 export interface ContentMeta {

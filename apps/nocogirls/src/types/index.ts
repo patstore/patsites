@@ -65,6 +65,8 @@ export type ImageRecord = {
 	active?: boolean | null;
 	file?: { url?: string; name?: string } | null;
 	filePath?: string;
+	thumbnailPath?: string;
+	mediumPath?: string;
 	file_local?: string | string[] | null;
 	url?: string;
 	categories?: string[] | null;

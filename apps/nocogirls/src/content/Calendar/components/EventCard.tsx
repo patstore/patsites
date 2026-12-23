@@ -4,7 +4,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { useLocalization } from "@repo/core";
 import { toLocalizedHref } from "@provider";
 import type { EntryRecord } from "@types";
-import { useResolveImage } from "@ui";
+import { useResolveThumbnail } from "@ui";
 import { formatDateRange, formatEventSpan } from "../format";
 import type { CalendarEvent } from "../seasons";
 import styles from "./EventCard.module.scss";
@@ -26,7 +26,7 @@ function NewsRow({
 	open: boolean;
 	onOpen: (news: EntryRecord) => void;
 }) {
-	const resolveImage = useResolveImage();
+	const resolveImage = useResolveThumbnail();
 	const src = news.image ? resolveImage(news.image) : undefined;
 
 	return (
@@ -39,7 +39,9 @@ function NewsRow({
 				onClick={() => onOpen(news)}
 			>
 				<span className={styles.news_image}>
-					{src ? <img src={src} alt="" /> : null}
+					{src ? (
+						<img src={src} alt="" loading="lazy" decoding="async" />
+					) : null}
 				</span>
 				<span className={styles.news_title}>{news.title}</span>
 			</button>

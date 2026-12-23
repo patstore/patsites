@@ -40,9 +40,14 @@ export default defineConfig(({ mode }) => {
 			}
 		},
 		resolve: {
+			// `@repo/core` and this app would otherwise each bundle their own GSAP.
+			dedupe: ["gsap"],
 			alias: {
 				"@animations": path.resolve(root, "./src/animations/index.ts"),
-				"@cms-content": path.resolve(root, "./data/cms-content-data.ts"),
+				"@cms-content": path.resolve(
+					root,
+					"./data/cms-content-data.ts"
+				),
 				"@components": path.resolve(root, "./src/components/index.ts"),
 				"@content": path.resolve(root, "./src/content"),
 				"@context": path.resolve(root, "./src/context/index.ts"),
@@ -54,7 +59,14 @@ export default defineConfig(({ mode }) => {
 			}
 		},
 		ssr: {
-			noExternal: ["@repo/core", "@repo/server", "@tanstack/react-router"]
+			// `gsap` must be processed by Vite: once deduped, Node would load
+			// its CommonJS build in dev, where the default export is not GSAP.
+			noExternal: [
+				"@repo/core",
+				"@repo/server",
+				"@tanstack/react-router",
+				"gsap"
+			]
 		},
 		optimizeDeps: {
 			exclude: ["@repo/server"],
@@ -66,6 +78,7 @@ export default defineConfig(({ mode }) => {
 				env,
 				outputDir: "data",
 				filesDir: "data/files",
+				mediumImages: true,
 				states: null,
 				recordScope: "module",
 				supplementFields,

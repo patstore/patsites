@@ -2,10 +2,11 @@ import { useEffect, useRef } from "react";
 import { Field, Section, useLocalization } from "@repo/core";
 import {
 	Gallery,
-	getImageSrc,
+	mediumSrc,
+	thumbnailSrc,
 	useFadeOnChange,
 	useGalleryStore,
-	useResolveImage
+	useResolveMedium
 } from "@ui";
 import { useCollection } from "@repo/provider";
 import type { CategoryRecord, ImageRecord, PersonRecord } from "@types";
@@ -13,7 +14,7 @@ import styles from "./Athlete.module.scss";
 
 export function Athlete({ slug }: { slug: string }) {
 	const { language } = useLocalization();
-	const resolveImage = useResolveImage();
+	const resolveImage = useResolveMedium();
 	const setActiveImage = useGalleryStore((state) => state.setActiveImage);
 	const activeImage = useGalleryStore((state) => state.activeImage);
 	const { items: people } = useCollection<PersonRecord>("Person");
@@ -43,7 +44,7 @@ export function Athlete({ slug }: { slug: string }) {
 	const nationFlag = images.find(
 		(image) => image.objectId === category?.image
 	);
-	const nationFlagSrc = getImageSrc(nationFlag);
+	const nationFlagSrc = thumbnailSrc(nationFlag);
 	const imageRef = useRef<HTMLDivElement>(null);
 	const fadingImage = useFadeOnChange(
 		activeImage,
@@ -51,7 +52,7 @@ export function Athlete({ slug }: { slug: string }) {
 		imageRef
 	);
 	const fadingImageSrc = fadingImage
-		? getImageSrc(fadingImage)
+		? mediumSrc(fadingImage)
 		: athlete?.image
 			? resolveImage(athlete.image)
 			: undefined;
@@ -89,6 +90,7 @@ export function Athlete({ slug }: { slug: string }) {
 								src={nationFlagSrc}
 								alt={athlete.title ?? ""}
 								height={30}
+								decoding="async"
 							/>
 						) : null}
 					</div>
@@ -97,6 +99,7 @@ export function Athlete({ slug }: { slug: string }) {
 							<img
 								src={fadingImageSrc}
 								alt={athlete.title ?? ""}
+								decoding="async"
 							/>
 						) : null}
 					</div>

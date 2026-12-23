@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { Field, Section, useLocalization, useOptionalScroll } from "@repo/core";
+import { Field, Section, useLocalization } from "@repo/core";
 import { useNavigate } from "@tanstack/react-router";
 import { toLocalizedHref } from "@provider";
+import { useScrollLanes } from "@ui";
 import type { PersonRecord } from "@types";
 import { AthleteCard } from "./components/AthleteCard";
 import styles from "./HomeAthletes.module.scss";
@@ -10,29 +11,6 @@ import styles from "./HomeAthletes.module.scss";
 export type HomeAthletesProps = {
 	athletes: PersonRecord[];
 };
-
-const TRAVEL_RATIO = 0.06;
-
-function clamp(value: number, min: number, max: number): number {
-	return Math.min(max, Math.max(min, value));
-}
-
-function sectionProgress(el: HTMLElement): number {
-	const rect = el.getBoundingClientRect();
-	const viewportHeight = window.innerHeight;
-	const distance = viewportHeight + rect.height;
-	if (distance === 0) {
-		return 0;
-	}
-	return clamp((viewportHeight - rect.top) / distance, 0, 1);
-}
-
-function laneTranslate(lane: HTMLElement, progress: number): string {
-	const overflow = Math.max(0, lane.scrollWidth - window.innerWidth);
-	const start = -overflow * 0.35;
-	const travel = overflow * TRAVEL_RATIO;
-	return `translate3d(${start - progress * travel}px, 0, 0)`;
-}
 
 function sampleSize<T>(items: T[], count: number): T[] {
 	const copy = [...items];
@@ -48,53 +26,27 @@ function sampleSize<T>(items: T[], count: number): T[] {
 export function HomeAthletes({ athletes }: HomeAthletesProps) {
 	const navigate = useNavigate();
 	const { language } = useLocalization();
-	const scroll = useOptionalScroll();
 	const athletesPath = toLocalizedHref("/athletes", language);
 	const selectionKey = athletes.map((item) => item.objectId).join("|");
-	const athleteArray = useMemo(() => sampleSize(athletes, 4), [selectionKey]);
+	// Server and browser must render the same four. The random pick follows
+	// after mount; the section is below the fold.
+	const [athleteArray, setAthleteArray] = useState(() =>
+		athletes.slice(0, 4)
+	);
+
+	useEffect(() => {
+		setAthleteArray(sampleSize(athletes, 4));
+	}, [selectionKey]);
 	const sectionRef = useRef<HTMLElement | null>(null);
 	const wrapRef = useRef<HTMLDivElement | null>(null);
 	const laneRef = useRef<HTMLDivElement | null>(null);
 
-	useEffect(() => {
-		const section = sectionRef.current;
-		const wrap = wrapRef.current;
-		const lane = laneRef.current;
-		if (!section || !wrap || !lane || athleteArray.length === 0) {
-			return;
-		}
-
-		const motionQuery = window.matchMedia(
-			"(prefers-reduced-motion: reduce)"
-		);
-
-		const apply = () => {
-			wrap.style.height = `${lane.offsetHeight}px`;
-			const progress = motionQuery.matches
-				? 0.5
-				: sectionProgress(section);
-			lane.style.transform = laneTranslate(lane, progress);
-		};
-
-		apply();
-		const unsubscribe = scroll
-			? scroll.subscribe(apply)
-			: () => window.removeEventListener("scroll", apply);
-		if (!scroll) {
-			window.addEventListener("scroll", apply, { passive: true });
-		}
-		window.addEventListener("resize", apply);
-		const observer = new ResizeObserver(apply);
-		observer.observe(lane);
-		motionQuery.addEventListener("change", apply);
-
-		return () => {
-			unsubscribe();
-			window.removeEventListener("resize", apply);
-			observer.disconnect();
-			motionQuery.removeEventListener("change", apply);
-		};
-	}, [athleteArray, scroll]);
+	useScrollLanes({
+		sectionRef,
+		wrapRef,
+		lanes: [{ ref: laneRef, direction: -1 }],
+		itemsKey: athleteArray.map((item) => item.objectId).join("|")
+	});
 
 	return (
 		<Section id="home-athletes">

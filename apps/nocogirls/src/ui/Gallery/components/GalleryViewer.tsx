@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { useLocalization, useOptionalScroll } from "@repo/core";
 import type { ImageRecord } from "@types";
-import { imageSrc } from "../../image-src";
+import { mediumSrc } from "../../image-src";
 import { useGalleryStore } from "../hooks/useGalleryStore";
 import styles from "./GalleryViewer.module.scss";
 
@@ -38,7 +38,7 @@ export function GalleryViewer({ images, onSelect }: GalleryViewerProps) {
 		: -1;
 	const inList = index >= 0;
 	const current = inList && activeImage ? images[index] : activeImage;
-	const src = imageSrc(current);
+	const src = mediumSrc(current);
 	const position = inList ? index : 0;
 	const total = inList ? images.length : current ? 1 : 0;
 	const imagesRef = useRef(images);
@@ -157,6 +157,7 @@ export function GalleryViewer({ images, onSelect }: GalleryViewerProps) {
 						src={src}
 						alt={current.title ?? ""}
 						draggable={false}
+						decoding="async"
 					/>
 				) : null}
 			</div>

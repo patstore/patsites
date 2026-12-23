@@ -1,0 +1,13 @@
+.home_end {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: flex-end;
+	height: 100%;
+	width: 100%;
+	padding-right: 24px;
+
+	h2 {
+		text-align: right;
+	}
+}

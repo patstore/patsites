@@ -43,7 +43,15 @@ export type PageTransitionProps = {
 	 * (e.g. sticky filters) must be layered against elements outside of it.
 	 */
 	contentStyle?: CSSProperties;
+	/**
+	 * Asked once per pathname change. Return `false` to swap without animating,
+	 * for example on browser back and forward.
+	 */
+	shouldAnimate?: (from: string, to: string) => boolean;
 };
+
+/** Present on the container while a page transition runs. */
+export const PAGE_TRANSITIONING_ATTR = "data-page-transitioning";
 
 type PendingTransition = {
 	to: string;
@@ -76,7 +84,8 @@ export function PageTransition({
 	scrollToTop = true,
 	className,
 	style,
-	contentStyle
+	contentStyle,
+	shouldAnimate
 }: PageTransitionProps) {
 	registerGsap();
 	const scroll = useOptionalScroll();
@@ -106,7 +115,14 @@ export function PageTransition({
 			typeof window !== "undefined" &&
 			window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-		if (!transition || reduced || !content || !parent) {
+		if (
+			!transition ||
+			transition.instant ||
+			reduced ||
+			!content ||
+			!parent ||
+			shouldAnimate?.(from, pathname) === false
+		) {
 			pending.current = null;
 			setActivePath(pathname);
 			if (scrollToTop) {
@@ -210,11 +226,14 @@ export function PageTransition({
 
 		const exitOverlay = job.transition.exitOverlay;
 		let veil: HTMLElement | null = null;
+		const container = containerRef.current;
+		container?.setAttribute(PAGE_TRANSITIONING_ATTR, "");
 
 		const context = gsap.context(() => {
 			const timeline = gsap.timeline({
 				defaults: { duration: pageDuration, ease: pageEase },
 				onComplete: () => {
+					container?.removeAttribute(PAGE_TRANSITIONING_ATTR);
 					hidden.forEach((node) => {
 						gsap.set(node, { clearProps: "opacity,visibility" });
 					});
@@ -240,7 +259,18 @@ export function PageTransition({
 						pointerEvents: "none",
 						zIndex: "3"
 					});
-					job.ghost.appendChild(veil);
+					if (
+						exitOverlay.placement === "container" &&
+						container &&
+						next.parentElement === container
+					) {
+						// Same layer as the clone and later in the DOM, so it
+						// covers the clone and stays under the incoming page.
+						veil.style.zIndex = "1";
+						container.insertBefore(veil, next);
+					} else {
+						job.ghost.appendChild(veil);
+					}
 					timeline.to(
 						veil,
 						{
@@ -248,7 +278,7 @@ export function PageTransition({
 							duration: exitOverlay.duration ?? pageDuration,
 							ease: exitOverlay.ease ?? pageEase
 						},
-						0
+						exitOverlay.delay ?? 0
 					);
 				}
 				timeline.to(
@@ -399,6 +429,7 @@ export function PageTransition({
 		return () => {
 			window.cancelAnimationFrame(raf);
 			context.revert();
+			container?.removeAttribute(PAGE_TRANSITIONING_ATTR);
 			veil?.remove();
 			job.ghost?.remove();
 			overlays.forEach((node) => node.remove());

@@ -43,6 +43,7 @@ export function AnimateText({
 	const seen = useInView(ref, { once, threshold });
 	const active = trigger ?? (animate === "mount" ? true : seen);
 	const text = children;
+	const shownText = useRef<string | null>(null);
 
 	useGSAP(
 		() => {
@@ -62,13 +63,28 @@ export function AnimateText({
 				type === "chars"
 					? { y: 0, autoAlpha: 1 }
 					: { y: "0%", autoAlpha: 1 };
-			if (!active || prefersReducedMotion()) {
-				gsap.set(
-					targets,
-					prefersReducedMotion() && active ? visible : hidden
-				);
+			if (prefersReducedMotion()) {
+				gsap.set(targets, active ? visible : hidden);
 				return;
 			}
+			if (!active) {
+				// Text that was on screen leaves the way it came.
+				if (trigger === false && shownText.current === text) {
+					shownText.current = null;
+					gsap.fromTo(targets, visible, {
+						...hidden,
+						duration,
+						delay,
+						ease,
+						stagger,
+						overwrite: "auto"
+					});
+					return;
+				}
+				gsap.set(targets, hidden);
+				return;
+			}
+			shownText.current = text;
 			gsap.fromTo(targets, hidden, {
 				...visible,
 				duration,
@@ -84,14 +100,11 @@ export function AnimateText({
 		}
 	);
 
+	// Server and browser render the same string, so hydration matches. React only
+	// rewrites it when `text` changes, and the effect above then splits it again.
 	return (
-		<div
-			ref={ref}
-			className={className}
-			style={style}
-			suppressHydrationWarning
-		>
-			{typeof window === "undefined" ? text : null}
+		<div ref={ref} className={className} style={style}>
+			{text}
 		</div>
 	);
 }

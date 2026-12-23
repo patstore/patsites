@@ -1,0 +1,170 @@
+{
+  "pages": {
+    "/about": {
+      "about": {
+        "type": "section",
+        "label": "About us",
+        "content": {
+          "services": {
+            "type": "collection",
+            "label": "Services",
+            "fields": {
+              "service-title": {
+                "type": "text",
+                "label": "Service Titel",
+                "default": "Service Titel"
+              },
+              "service-description": {
+                "type": "text",
+                "label": "Service Beschreibung",
+                "default": "Service Beschreibung"
+              }
+            },
+            "default": [
+              {
+                "service-title": "Service Titel",
+                "service-description": "Service Beschreibung"
+              }
+            ]
+          },
+          "title": {
+            "type": "text",
+            "label": "Titel",
+            "default": "Link 3D"
+          },
+          "subtitle": {
+            "type": "text",
+            "label": "Untertitel",
+            "default": "Digitale Archäologie"
+          },
+          "presentation-title": {
+            "type": "text",
+            "label": "Über uns",
+            "default": "Über uns"
+          },
+          "presentation": {
+            "type": "richtext",
+            "label": "Präsentation",
+            "default": "Wir streben nach der Kombination technischer Kompetenz mit visueller Exzellenz, um die Vergangheit wieder aufleben zu lassen. Der Umgang mit Medien und Didaktik ist unser Beruf - mit den traditionellen wie auch den inzwischen nicht mehr so ganz &quot;neuen&quot; Medien. Darum können Sie hier zu Recht auch Besonderes von uns erwarten. Von der Beratung bis zur Ausführung, von der klassischen Ausstellungstafel bis zur interaktiven Installation."
+          },
+          "team-image": {
+            "type": "image",
+            "label": "Team Bild",
+            "default": ""
+          },
+          "team-text": {
+            "type": "richtext",
+            "label": "Team Text",
+            "default": "Unser täglicher Antrieb ist es Menschen eine neue Perspektive auf die Gegenwart und Vergangenheit zu geben."
+          },
+          "service-image": {
+            "type": "image",
+            "label": "Service Bild",
+            "default": ""
+          }
+        }
+      },
+      "about_end": {
+        "type": "section",
+        "label": "Ende Über uns",
+        "content": {
+          "title": {
+            "type": "text",
+            "label": "Titel",
+            "default": "Alle Projekte"
+          },
+          "button": {
+            "type": "text",
+            "label": "Button",
+            "default": "Gehe zu allen Projekten"
+          }
+        }
+      }
+    },
+    "/artikel": {
+      "artikel": {
+        "type": "section",
+        "label": "Artikel",
+        "content": {
+          "title": {
+            "type": "text",
+            "label": "Titel",
+            "default": "Artikel"
+          },
+          "lede": {
+            "type": "text",
+            "label": "Einleitung",
+            "default": "Dies ist die Artikelseite."
+          }
+        }
+      }
+    },
+    "/": {
+      "home_end": {
+        "type": "section",
+        "label": "Ende Startseite",
+        "content": {
+          "title": {
+            "type": "text",
+            "label": "Titel",
+            "default": "Alle Projekte"
+          },
+          "button": {
+            "type": "text",
+            "label": "Button",
+            "default": "Gehe zu allen Projekten"
+          }
+        }
+      },
+      "home_start": {
+        "type": "section",
+        "label": "Start",
+        "content": {
+          "title": {
+            "type": "text",
+            "label": "Titel",
+            "default": "Digitale Archäologie"
+          },
+          "service-1": {
+            "type": "text",
+            "label": "Leistung 1",
+            "default": "3D-Rekonstruktion"
+          },
+          "service-2": {
+            "type": "text",
+            "label": "Leistung 2",
+            "default": "Stereoskopie"
+          },
+          "service-3": {
+            "type": "text",
+            "label": "Leistung 3",
+            "default": "Modellbau"
+          },
+          "service-4": {
+            "type": "text",
+            "label": "Leistung 4",
+            "default": "VR Interactive"
+          }
+        }
+      }
+    },
+    "/projects": {
+      "projects": {
+        "type": "section",
+        "label": "Projekte",
+        "content": {
+          "title": {
+            "type": "text",
+            "label": "Titel",
+            "default": "Alle Projekte"
+          },
+          "lede": {
+            "type": "text",
+            "label": "Einleitung",
+            "default": "Eine Übersicht über unserer Projekte der letzten Jahre."
+          }
+        }
+      }
+    }
+  }
+}

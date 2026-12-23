@@ -1,0 +1,174 @@
+{
+  "_meta": {
+    "generatedAt": "2026-12-22T09:13:15.542Z",
+    "projectId": "iGN7zfnk9R",
+    "source": "cms",
+    "languages": [
+      "de-DE",
+      "en-EN"
+    ]
+  },
+  "pages": {
+    "/about": [
+      {
+        "path": "home_start.title",
+        "value": "Digitale Archäologie"
+      },
+      {
+        "path": "about.title",
+        "value": "Link 3D"
+      },
+      {
+        "path": "about.subtitle",
+        "value": "Digitale Archäologie"
+      },
+      {
+        "path": "about.presentation",
+        "value": "Wir sind ein Team streben nach der Kombination technischer Kompetenz mit visueller Exzellenz, um die Vergangheit wieder aufleben zu lassen. Der Umgang mit Medien und Didaktik ist unser Beruf - mit den traditionellen wie auch den inzwischen nicht mehr so ganz \"neuen\" Medien. Darum können Sie hier zu Recht auch Besonderes von uns erwarten. Von der Beratung bis zur Ausführung, von der klassischen Ausstellungstafel bis zur interaktiven Installation."
+      },
+      {
+        "path": "about.team-image",
+        "value": ""
+      },
+      {
+        "path": "about.team-text",
+        "value": "Unser täglicher Antrieb ist es Menschen eine neue Perspektive auf die Gegenwart und Vergangenheit zu geben."
+      },
+      {
+        "path": "about.presentation-title",
+        "value": "Über uns"
+      },
+      {
+        "path": "about.service-image",
+        "value": ""
+      },
+      {
+        "path": "en-EN.home_start.title",
+        "value": ""
+      },
+      {
+        "path": "en-EN.about.title",
+        "value": "Link 3D"
+      },
+      {
+        "path": "en-EN.about.subtitle",
+        "value": "Digital Archaeology"
+      },
+      {
+        "path": "en-EN.about.presentation-title",
+        "value": ""
+      },
+      {
+        "path": "en-EN.about.presentation",
+        "value": "<p>Wir sind ein Team streben nach der Kombination technischer Kompetenz mit visueller Exzellenz, um die Vergangenheit wieder aufleben zu lassen. Der Umgang mit Medien und Didaktik ist unser Beruf - mit den traditionellen wie auch den inzwischen nicht mehr so ganz \"neuen\" Medien. Darum können Sie hier zu Recht auch Besonderes von uns erwarten. Von der Beratung bis zur Ausführung, von der klassischen Ausstellungstafel bis zur interaktiven Installation.</p>"
+      },
+      {
+        "path": "en-EN.about.team-image",
+        "value": "pa6JcVayH6"
+      },
+      {
+        "path": "en-EN.about.team-text",
+        "value": "<p>We are a Team</p>"
+      },
+      {
+        "path": "en-EN.about.service-image",
+        "value": "9BJMV2JoEg"
+      },
+      {
+        "path": "de-DE.about.services",
+        "value": [
+          {
+            "service-title": "3D Visualisierung",
+            "service-description": "Wir erschaffen 3D Umgebungen. "
+          }
+        ]
+      },
+      {
+        "path": "de-DE.about.title",
+        "value": "Link 3D"
+      },
+      {
+        "path": "de-DE.about.subtitle",
+        "value": "Digitale Archäologie"
+      },
+      {
+        "path": "de-DE.about.presentation-title",
+        "value": ""
+      },
+      {
+        "path": "de-DE.about.presentation",
+        "value": "<p>Wir sind ein kreatives Studio für 3D-Visualisierung und CGI. Gemeinsam mit Marken, Agenturen und internen Kreativteams weltweit entwickeln wir hochwertige visuelle Welten, die Ideen zum Leben erwecken. Jedes Projekt ist eine Chance, gestalterische, technische und konzeptionelle Grenzen neu zu definieren. Mit einem Gespür für Design, fundierter Recherche und kreativer Exploration begleiten wir jedes Projekt von der ersten Idee bis zum finalen Render.</p>"
+      },
+      {
+        "path": "de-DE.about.team-image",
+        "value": "pa6JcVayH6"
+      },
+      {
+        "path": "de-DE.about.team-text",
+        "value": "<p><span style=\"color: rgb(51, 51, 51)\">Wir streben nach der Kombination technischer Kompetenz mit visueller Exzellenz, um die Vergangenheit wieder aufleben zu lassen. Der Umgang mit Medien und Didaktik ist unser Beruf - mit den traditionellen wie auch den inzwischen nicht mehr so ganz \"neuen\" Medien. Darum können Sie hier zu Recht auch Besonderes von uns erwarten. Von der Beratung bis zur Ausführung, von der klassischen Ausstellungstafel bis zur interaktiven Installation.</span></p>"
+      },
+      {
+        "path": "de-DE.about.service-image",
+        "value": "wdS8xHZRG2"
+      }
+    ],
+    "/": [
+      {
+        "path": "home_start.title",
+        "value": "Digitale Archäologie"
+      },
+      {
+        "path": "about.title",
+        "value": "About us"
+      },
+      {
+        "path": "about.presentation",
+        "value": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quos."
+      },
+      {
+        "path": "de-DE.home_start.title",
+        "value": "Digitale Archäologie"
+      },
+      {
+        "path": "de-DE.about.title",
+        "value": "Über uns"
+      },
+      {
+        "path": "de-DE.about.presentation",
+        "value": ""
+      },
+      {
+        "path": "en-EN.home_start.title",
+        "value": "Digital Archaeolog"
+      },
+      {
+        "path": "en-EN.about.title",
+        "value": "About Us"
+      },
+      {
+        "path": "en-EN.about.presentation",
+        "value": ""
+      },
+      {
+        "path": "about.subtitle",
+        "value": "Digitale Archäologie"
+      },
+      {
+        "path": "about.team-image",
+        "value": ""
+      },
+      {
+        "path": "about.team-text",
+        "value": "Unser täglicher Antrieb ist es Menschen eine neue Perspektive auf die Gegenwart und Vergangenheit zu geben."
+      },
+      {
+        "path": "about.presentation-title",
+        "value": "Über uns"
+      },
+      {
+        "path": "about.service-image",
+        "value": ""
+      }
+    ]
+  }
+}

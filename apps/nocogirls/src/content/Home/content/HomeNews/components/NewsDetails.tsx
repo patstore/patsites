@@ -4,7 +4,7 @@ import { X } from "lucide-react";
 import { useLocalization } from "@repo/core";
 import { useCollection } from "@repo/provider";
 import type { EntryRecord, EventRecord } from "@types";
-import { useResolveImage } from "@ui";
+import { useResolveMedium } from "@ui";
 import styles from "./NewsDetails.module.scss";
 
 type NewsDetailsProps = {
@@ -65,7 +65,7 @@ export function NewsDetails({
 	showEvent = true
 }: NewsDetailsProps) {
 	const { language } = useLocalization();
-	const resolveImage = useResolveImage();
+	const resolveImage = useResolveMedium();
 	const { find: findEvent } = useCollection<EventRecord>("Event");
 	const titleId = useId();
 	const closeRef = useRef<HTMLButtonElement>(null);
@@ -224,7 +224,12 @@ export function NewsDetails({
 					</h2>
 					{src ? (
 						<div className={styles.image}>
-							<img src={src} alt={news.title ?? ""} />
+							<img
+								src={src}
+								alt={news.title ?? ""}
+								loading="lazy"
+								decoding="async"
+							/>
 						</div>
 					) : null}
 					{news.text ? (

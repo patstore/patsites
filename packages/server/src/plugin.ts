@@ -40,6 +40,11 @@ export interface ServerDataPluginOptions {
 	dataAlias?: string | false;
 	downloadFiles?: boolean;
 	/**
+	 * Also write a 1280px copy of each downloaded photo and store it as
+	 * `mediumPath`, for viewers and high-density screens. Off by default.
+	 */
+	mediumImages?: boolean;
+	/**
 	 * `project` stores rows that point at the project.
 	 * `module` stores rows attached to each module.
 	 */
@@ -133,6 +138,7 @@ export function serverDataPlugin(
 					states,
 					filesDir,
 					downloadFiles: options.downloadFiles !== false,
+					mediumImages: options.mediumImages,
 					recordScope: options.recordScope,
 					supplementFields: options.supplementFields,
 					extraClasses: options.extraClasses

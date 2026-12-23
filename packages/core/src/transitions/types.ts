@@ -25,6 +25,14 @@ export type ExitOverlay = {
 	duration?: number;
 	/** Defaults to the page transition ease. */
 	ease?: string;
+	/** Seconds to wait after the exit starts before the veil fades in. */
+	delay?: number;
+	/**
+	 * `"page"` (default) darkens the clone itself, so the veil moves with it.
+	 * `"container"` lays a stationary veil over the whole transition area,
+	 * above the clone and below the incoming page.
+	 */
+	placement?: "page" | "container";
 };
 
 export type SharedElementTransition = {
@@ -42,6 +50,12 @@ export type RouteTransition = {
 	/** Pathname, `"*"` for any path, or a prefix such as `"/projects/*"`. */
 	from: string;
 	to: string;
+	/**
+	 * Swap the pages without any animation. Use it to exempt a destination from
+	 * `fallback`, for example when the previous page already animated itself out
+	 * with `departWithElement`.
+	 */
+	instant?: boolean;
 	/** Overrides the `clonePrevious` prop for this pair. */
 	clonePrevious?: boolean;
 	/**

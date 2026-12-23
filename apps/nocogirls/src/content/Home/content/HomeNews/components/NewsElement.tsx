@@ -1,6 +1,6 @@
 import { useLocalization } from "@repo/core";
 import type { EntryRecord } from "@types";
-import { useResolveImage } from "@ui";
+import { useResolveCardImage } from "@ui";
 import styles from "./NewsElement.module.scss";
 
 function formatNewsDate(value: string | null | undefined, language: string) {
@@ -25,9 +25,9 @@ export function NewsElement({
 	open: boolean;
 	onOpen: (news: EntryRecord) => void;
 }) {
-	const resolveImage = useResolveImage();
+	const resolveImage = useResolveCardImage();
 	const { language } = useLocalization();
-	const src = news.image ? resolveImage(news.image) : undefined;
+	const photo = news.image ? resolveImage(news.image) : undefined;
 	const formattedDate = formatNewsDate(news.date, language);
 
 	return (
@@ -45,9 +45,15 @@ export function NewsElement({
 				}
 			}}
 		>
-			{src ? (
+			{photo?.src ? (
 				<div className={styles.news_element_image}>
-					<img src={src} alt={news.title ?? ""} />
+					<img
+						sizes="400px"
+						{...photo}
+						alt={news.title ?? ""}
+						loading="lazy"
+						decoding="async"
+					/>
 				</div>
 			) : null}
 			<div className={styles.news_element_content}>

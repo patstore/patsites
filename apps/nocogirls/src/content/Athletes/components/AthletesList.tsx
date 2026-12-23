@@ -1,19 +1,27 @@
 import { useLocalization } from "@repo/core";
 import { useNavigate } from "@tanstack/react-router";
 import { toLocalizedHref } from "@provider";
-import { useResolveImage } from "@ui";
+import { useResolveCardImage, useResolveThumbnail } from "@ui";
 import type { CategoryRecord, PersonRecord } from "@types";
 import styles from "../Athletes.module.scss";
 
 export type AthleteStatus = "all" | "active" | "inactive";
 
 function Flag({ imageId, title }: { imageId: string; title: string }) {
-	const resolveImage = useResolveImage();
+	const resolveImage = useResolveThumbnail();
 	const src = resolveImage(imageId);
 	if (!src) {
 		return null;
 	}
-	return <img src={src} alt={title} height={18} />;
+	return (
+		<img
+			src={src}
+			alt={title}
+			height={18}
+			loading="lazy"
+			decoding="async"
+		/>
+	);
 }
 
 function matchesStatus(athlete: PersonRecord, status: AthleteStatus) {
@@ -41,7 +49,7 @@ export function AthletesList({
 }) {
 	const navigate = useNavigate();
 	const { language } = useLocalization();
-	const resolveImage = useResolveImage();
+	const resolveImage = useResolveCardImage();
 	const sorted = [...athletes].sort((a, b) =>
 		(a.title ?? "").localeCompare(b.title ?? "")
 	);
@@ -69,7 +77,7 @@ export function AthletesList({
 		<ul className={styles.athletes_list}>
 			{filtered.map((athlete) => {
 				const category = categoryFor(athlete.categories);
-				const src = athlete.image
+				const photo = athlete.image
 					? resolveImage(athlete.image)
 					: undefined;
 				const name = (athlete.title ?? "").trim();
@@ -96,8 +104,16 @@ export function AthletesList({
 							}}
 						>
 							<div className={styles.athlete_card_image}>
-								{src ? (
-									<img src={src} alt="" loading="lazy" />
+								{photo?.src ? (
+									// The 3:4 card crops a 3:2 photo, drawn about twice as wide
+									// as the card. Understated so 1x screens keep the thumbnail.
+									<img
+										sizes="(min-width: 1100px) 32vw, (min-width: 769px) 48vw, 80vw"
+										{...photo}
+										alt=""
+										loading="lazy"
+										decoding="async"
+									/>
 								) : null}
 								{athlete.active !== true ? (
 									<span className={styles.tag}>

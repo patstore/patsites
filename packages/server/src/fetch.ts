@@ -226,6 +226,8 @@ export async function fetchStaticRecords(
 		states?: readonly string[] | null;
 		filesDir?: string;
 		downloadFiles?: boolean;
+		/** Also write a 1280px copy of each downloaded photo. */
+		mediumImages?: boolean;
 		recordScope?: RecordScope;
 		supplementFields?: Record<string, readonly SupplementalField[]>;
 		extraClasses?: readonly ExtraClassFetch[];
@@ -243,7 +245,9 @@ export async function fetchStaticRecords(
 	const downloader =
 		options.downloadFiles === false || !options.filesDir
 			? null
-			: new FileDownloader(options.filesDir);
+			: new FileDownloader(options.filesDir, {
+					mediumImages: options.mediumImages
+				});
 	const states = options.states ?? null;
 
 	for (const module of modules) {

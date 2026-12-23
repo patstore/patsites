@@ -4,10 +4,12 @@ import type { DownloadedFile } from "./types.ts";
 
 export class FileDownloader {
 	private readonly outputDir: string;
+	private readonly mediumImages: boolean;
 	private readonly downloaded = new Map<string, DownloadedFile>();
 
-	constructor(outputDir: string) {
+	constructor(outputDir: string, options: { mediumImages?: boolean } = {}) {
 		this.outputDir = outputDir;
+		this.mediumImages = options.mediumImages === true;
 		fs.mkdirSync(outputDir, { recursive: true });
 	}
 
@@ -43,6 +45,9 @@ export class FileDownloader {
 				record.filePath = file.localPath;
 				if (file.thumbnailPath) {
 					record.thumbnailPath = file.thumbnailPath;
+				}
+				if (file.mediumPath) {
+					record.mediumPath = file.mediumPath;
 				}
 			}
 		}
@@ -80,13 +85,23 @@ export class FileDownloader {
 		}
 
 		if (record.type === "image") {
-			const { writeImageThumbnail } = await import("./thumbnails.ts");
+			const { writeImageMedium, writeImageThumbnail } =
+				await import("./thumbnails.ts");
 			const thumbnailPath = await writeImageThumbnail(
 				this.outputDir,
 				filename
 			);
 			if (thumbnailPath) {
 				record.thumbnailPath = thumbnailPath;
+			}
+			if (this.mediumImages) {
+				const mediumPath = await writeImageMedium(
+					this.outputDir,
+					filename
+				);
+				if (mediumPath) {
+					record.mediumPath = mediumPath;
+				}
 			}
 		}
 
@@ -98,13 +113,19 @@ export class FileDownloader {
 /** Width descriptor used in thumbnail filenames (`photo-480w.webp`). */
 export const THUMBNAIL_WIDTH = 480;
 export const THUMBNAIL_DIRECTORY = "thumbnails";
+/** Width of the optional mid-size copy (`photo-1280w.webp`). */
+export const MEDIUM_WIDTH = 1280;
+export const MEDIUM_DIRECTORY = "medium";
 
 export function isImageFile(filename: string): boolean {
 	return isImage(filename);
 }
 
-/** Relative path stored on the image as `thumbnailPath`. */
-export function thumbnailRelativePath(filename: string): string | null {
+function variantRelativePath(
+	filename: string,
+	directory: string,
+	width: number
+): string | null {
 	if (!isImageFile(filename)) {
 		return null;
 	}
@@ -114,12 +135,28 @@ export function thumbnailRelativePath(filename: string): string | null {
 	if (!stem || stem === "." || stem === "..") {
 		return null;
 	}
-	return `${THUMBNAIL_DIRECTORY}/${stem}-${THUMBNAIL_WIDTH}w.webp`;
+	return `${directory}/${stem}-${width}w.webp`;
+}
+
+/** Relative path stored on the image as `thumbnailPath`. */
+export function thumbnailRelativePath(filename: string): string | null {
+	return variantRelativePath(filename, THUMBNAIL_DIRECTORY, THUMBNAIL_WIDTH);
+}
+
+/**
+ * Relative path stored on the image as `mediumPath`. Only for photo formats:
+ * a resized GIF would lose its animation and an SVG already scales.
+ */
+export function mediumRelativePath(filename: string): string | null {
+	return /\.(png|jpe?g|webp)(?:\?|$)/i.test(filename)
+		? variantRelativePath(filename, MEDIUM_DIRECTORY, MEDIUM_WIDTH)
+		: null;
 }
 
 /**
  * Local file for a `/data/files/` request.
- * Originals sit in the files directory. Thumbnails sit in `thumbnails/` beside them.
+ * Originals sit in the files directory. Resized copies sit in `thumbnails/`
+ * and `medium/` beside them.
  */
 export function resolveServedFile(
 	filesDir: string,
@@ -135,7 +172,9 @@ export function resolveServedFile(
 	}
 	const allowed =
 		parts.length === 1 ||
-		(parts.length === 2 && parts[0] === THUMBNAIL_DIRECTORY);
+		(parts.length === 2 &&
+			(parts[0] === THUMBNAIL_DIRECTORY ||
+				parts[0] === MEDIUM_DIRECTORY));
 	if (!allowed) {
 		return null;
 	}

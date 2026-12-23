@@ -123,6 +123,12 @@ export type CollectionOptions = {
 	 * `null` reads every state. Use it for records that are only looked up by id.
 	 */
 	states?: readonly string[] | null;
+	/**
+	 * `false` returns the stored rows, `translations` included, without applying
+	 * the active language. Use it for values that must not change per language,
+	 * such as URL slugs. Defaults to `true`.
+	 */
+	localize?: boolean;
 };
 
 /** Published snapshot, or live rows — including `translations` — in draft mode. */
@@ -131,7 +137,8 @@ export function usePatstoreCollection<T extends CollectionRecord>(
 	options: CollectionOptions = {}
 ): T[] {
 	const localization = useOptionalLocalization();
-	const states = options.states === undefined ? ["published"] : options.states;
+	const states =
+		options.states === undefined ? ["published"] : options.states;
 	const records = (
 		isDraftMode() && isPublicClass(className)
 			? readLiveCollection(className)
@@ -139,6 +146,9 @@ export function usePatstoreCollection<T extends CollectionRecord>(
 					states: states === null ? null : [...states]
 				})
 	) as T[];
+	if (options.localize === false) {
+		return records;
+	}
 	if (!localization || localization.languages.length <= 1) {
 		return records.map(
 			(record) =>

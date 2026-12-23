@@ -5,4 +5,14 @@ export {
 	useGalleryStore
 } from "./Gallery";
 export { Image } from "./Image";
-export { imageSrc, useResolveImage } from "./image-src";
+export {
+	cardImage,
+	imageSrc,
+	mediumSrc,
+	thumbnailSrc,
+	useResolveCardImage,
+	useResolveImage,
+	useResolveMedium,
+	useResolveThumbnail
+} from "./image-src";
+export { useScrollLanes } from "./useScrollLanes";

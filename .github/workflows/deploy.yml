@@ -36,7 +36,8 @@ jobs:
             {"name":"koloproktologie","secret":"COOLIFY_WEBHOOK_KOLOPROKTOLOGIE"},
             {"name":"coloproktologen","secret":"COOLIFY_WEBHOOK_COLOPROKTOLOGEN"},
             {"name":"tvstg","secret":"COOLIFY_WEBHOOK_TVSTG"},
-            {"name":"nocogirls","secret":"COOLIFY_WEBHOOK_NOCOGIRLS"}
+            {"name":"nocogirls","secret":"COOLIFY_WEBHOOK_NOCOGIRLS"},
+            {"name":"digitale-archaeologie","secret":"COOLIFY_WEBHOOK_DIGITALE_ARCHAEOLOGIE"}
           ]'
 
           select_all=0
@@ -52,7 +53,7 @@ jobs:
             apps="$(node -e 'console.log(JSON.stringify(JSON.parse(process.argv[1])))' "$all")"
           else
             pnpm dlx turbo@2.11.10 query affected \
-              --packages hebammenteam koloproktologie coloproktologen tvstg nocogirls \
+              --packages hebammenteam koloproktologie coloproktologen tvstg nocogirls digitale-archaeologie \
               --base "$PUSH_BEFORE" \
               --head HEAD > affected.json
             apps="$(ALL_APPS="$all" node --input-type=module -e '

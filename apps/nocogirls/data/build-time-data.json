@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-11T10:28:11.232Z",
+    "generatedAt": "2026-12-23T08:59:47.836Z",
     "projectId": "H7eK6Fv3cn",
     "moduleCount": 8,
     "states": null,
@@ -1464,7 +1464,8 @@
       "localPath": "Fw13M8GsO2-Estland.png",
       "filename": "Fw13M8GsO2-Estland.png",
       "type": "image",
-      "thumbnailPath": "thumbnails/Fw13M8GsO2-Estland-480w.webp"
+      "thumbnailPath": "thumbnails/Fw13M8GsO2-Estland-480w.webp",
+      "mediumPath": "medium/Fw13M8GsO2-Estland-1280w.webp"
     },
     {
       "objectId": "ioWhR8C2h2",
@@ -1472,7 +1473,8 @@
       "localPath": "ioWhR8C2h2-Polen.png",
       "filename": "ioWhR8C2h2-Polen.png",
       "type": "image",
-      "thumbnailPath": "thumbnails/ioWhR8C2h2-Polen-480w.webp"
+      "thumbnailPath": "thumbnails/ioWhR8C2h2-Polen-480w.webp",
+      "mediumPath": "medium/ioWhR8C2h2-Polen-1280w.webp"
     },
     {
       "objectId": "k6qm57G1gD",
@@ -1480,7 +1482,8 @@
       "localPath": "k6qm57G1gD-Norwegen.png",
       "filename": "k6qm57G1gD-Norwegen.png",
       "type": "image",
-      "thumbnailPath": "thumbnails/k6qm57G1gD-Norwegen-480w.webp"
+      "thumbnailPath": "thumbnails/k6qm57G1gD-Norwegen-480w.webp",
+      "mediumPath": "medium/k6qm57G1gD-Norwegen-1280w.webp"
     },
     {
       "objectId": "Nc1YrpsrJI",
@@ -1488,7 +1491,8 @@
       "localPath": "Nc1YrpsrJI-Japan.png",
       "filename": "Nc1YrpsrJI-Japan.png",
       "type": "image",
-      "thumbnailPath": "thumbnails/Nc1YrpsrJI-Japan-480w.webp"
+      "thumbnailPath": "thumbnails/Nc1YrpsrJI-Japan-480w.webp",
+      "mediumPath": "medium/Nc1YrpsrJI-Japan-1280w.webp"
     },
     {
       "objectId": "nPnUrudkRk",
@@ -1496,7 +1500,8 @@
       "localPath": "nPnUrudkRk-Deutschland.png",
       "filename": "nPnUrudkRk-Deutschland.png",
       "type": "image",
-      "thumbnailPath": "thumbnails/nPnUrudkRk-Deutschland-480w.webp"
+      "thumbnailPath": "thumbnails/nPnUrudkRk-Deutschland-480w.webp",
+      "mediumPath": "medium/nPnUrudkRk-Deutschland-1280w.webp"
     },
     {
       "objectId": "DhsNOxWAUn",
@@ -1504,7 +1509,8 @@
       "localPath": "DhsNOxWAUn-Finnland.png",
       "filename": "DhsNOxWAUn-Finnland.png",
       "type": "image",
-      "thumbnailPath": "thumbnails/DhsNOxWAUn-Finnland-480w.webp"
+      "thumbnailPath": "thumbnails/DhsNOxWAUn-Finnland-480w.webp",
+      "mediumPath": "medium/DhsNOxWAUn-Finnland-1280w.webp"
     },
     {
       "objectId": "pPnEs5lpWs",
@@ -1512,7 +1518,8 @@
       "localPath": "pPnEs5lpWs-Tschechien.png",
       "filename": "pPnEs5lpWs-Tschechien.png",
       "type": "image",
-      "thumbnailPath": "thumbnails/pPnEs5lpWs-Tschechien-480w.webp"
+      "thumbnailPath": "thumbnails/pPnEs5lpWs-Tschechien-480w.webp",
+      "mediumPath": "medium/pPnEs5lpWs-Tschechien-1280w.webp"
     },
     {
       "objectId": "Gs6tI4jwa9",
@@ -1520,7 +1527,8 @@
       "localPath": "Gs6tI4jwa9-Österreich.png",
       "filename": "Gs6tI4jwa9-Österreich.png",
       "type": "image",
-      "thumbnailPath": "thumbnails/Gs6tI4jwa9-Österreich-480w.webp"
+      "thumbnailPath": "thumbnails/Gs6tI4jwa9-Österreich-480w.webp",
+      "mediumPath": "medium/Gs6tI4jwa9-Österreich-1280w.webp"
     },
     {
       "objectId": "q4rmqw3ExK",
@@ -1528,7 +1536,8 @@
       "localPath": "q4rmqw3ExK-United States.png",
       "filename": "q4rmqw3ExK-United States.png",
       "type": "image",
-      "thumbnailPath": "thumbnails/q4rmqw3ExK-United States-480w.webp"
+      "thumbnailPath": "thumbnails/q4rmqw3ExK-United States-480w.webp",
+      "mediumPath": "medium/q4rmqw3ExK-United States-1280w.webp"
     },
     {
       "objectId": "YqBaP3eztX",
@@ -1536,7 +1545,8 @@
       "localPath": "YqBaP3eztX-Slowenien.png",
       "filename": "YqBaP3eztX-Slowenien.png",
       "type": "image",
-      "thumbnailPath": "thumbnails/YqBaP3eztX-Slowenien-480w.webp"
+      "thumbnailPath": "thumbnails/YqBaP3eztX-Slowenien-480w.webp",
+      "mediumPath": "medium/YqBaP3eztX-Slowenien-1280w.webp"
     },
     {
       "objectId": "B7eGecGbdd",
@@ -1544,7 +1554,8 @@
       "localPath": "B7eGecGbdd-Russland 123.png",
       "filename": "B7eGecGbdd-Russland 123.png",
       "type": "image",
-      "thumbnailPath": "thumbnails/B7eGecGbdd-Russland 123-480w.webp"
+      "thumbnailPath": "thumbnails/B7eGecGbdd-Russland 123-480w.webp",
+      "mediumPath": "medium/B7eGecGbdd-Russland 123-1280w.webp"
     },
     {
       "objectId": "2L7qNgJqxO",
@@ -1552,7 +1563,8 @@
       "localPath": "2L7qNgJqxO-Maria Gerboth.jpg",
       "filename": "2L7qNgJqxO-Maria Gerboth.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/2L7qNgJqxO-Maria Gerboth-480w.webp"
+      "thumbnailPath": "thumbnails/2L7qNgJqxO-Maria Gerboth-480w.webp",
+      "mediumPath": "medium/2L7qNgJqxO-Maria Gerboth-1280w.webp"
     },
     {
       "objectId": "9uYhI9nybN",
@@ -1560,7 +1572,8 @@
       "localPath": "9uYhI9nybN-Anastasia Goncharova.jpg",
       "filename": "9uYhI9nybN-Anastasia Goncharova.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/9uYhI9nybN-Anastasia Goncharova-480w.webp"
+      "thumbnailPath": "thumbnails/9uYhI9nybN-Anastasia Goncharova-480w.webp",
+      "mediumPath": "medium/9uYhI9nybN-Anastasia Goncharova-1280w.webp"
     },
     {
       "objectId": "ieuFQODaqc",
@@ -1568,7 +1581,8 @@
       "localPath": "ieuFQODaqc-Anne Häckel.jpg",
       "filename": "ieuFQODaqc-Anne Häckel.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/ieuFQODaqc-Anne Häckel-480w.webp"
+      "thumbnailPath": "thumbnails/ieuFQODaqc-Anne Häckel-480w.webp",
+      "mediumPath": "medium/ieuFQODaqc-Anne Häckel-1280w.webp"
     },
     {
       "objectId": "sPKIlwyI2T",
@@ -1576,7 +1590,8 @@
       "localPath": "sPKIlwyI2T-Mari Leinan Lund.jpg",
       "filename": "sPKIlwyI2T-Mari Leinan Lund.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/sPKIlwyI2T-Mari Leinan Lund-480w.webp"
+      "thumbnailPath": "thumbnails/sPKIlwyI2T-Mari Leinan Lund-480w.webp",
+      "mediumPath": "medium/sPKIlwyI2T-Mari Leinan Lund-1280w.webp"
     },
     {
       "objectId": "i2k4xolU0b",
@@ -1584,7 +1599,8 @@
       "localPath": "i2k4xolU0b-Marte Leinan Lund.jpg",
       "filename": "i2k4xolU0b-Marte Leinan Lund.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/i2k4xolU0b-Marte Leinan Lund-480w.webp"
+      "thumbnailPath": "thumbnails/i2k4xolU0b-Marte Leinan Lund-480w.webp",
+      "mediumPath": "medium/i2k4xolU0b-Marte Leinan Lund-1280w.webp"
     },
     {
       "objectId": "N50GGMX3aQ",
@@ -1592,7 +1608,8 @@
       "localPath": "N50GGMX3aQ-Sophia Maurus.jpg",
       "filename": "N50GGMX3aQ-Sophia Maurus.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/N50GGMX3aQ-Sophia Maurus-480w.webp"
+      "thumbnailPath": "thumbnails/N50GGMX3aQ-Sophia Maurus-480w.webp",
+      "mediumPath": "medium/N50GGMX3aQ-Sophia Maurus-1280w.webp"
     },
     {
       "objectId": "8xF6T2ETXC",
@@ -1600,7 +1617,8 @@
       "localPath": "8xF6T2ETXC-Hanna Midtsundstad.jpg",
       "filename": "8xF6T2ETXC-Hanna Midtsundstad.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/8xF6T2ETXC-Hanna Midtsundstad-480w.webp"
+      "thumbnailPath": "thumbnails/8xF6T2ETXC-Hanna Midtsundstad-480w.webp",
+      "mediumPath": "medium/8xF6T2ETXC-Hanna Midtsundstad-1280w.webp"
     },
     {
       "objectId": "cvFyBuLWz0",
@@ -1608,7 +1626,8 @@
       "localPath": "cvFyBuLWz0-Anju Nakamura.jpg",
       "filename": "cvFyBuLWz0-Anju Nakamura.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/cvFyBuLWz0-Anju Nakamura-480w.webp"
+      "thumbnailPath": "thumbnails/cvFyBuLWz0-Anju Nakamura-480w.webp",
+      "mediumPath": "medium/cvFyBuLWz0-Anju Nakamura-1280w.webp"
     },
     {
       "objectId": "Bfeb5ypitb",
@@ -1616,7 +1635,8 @@
       "localPath": "Bfeb5ypitb-Jenny Nowak.jpg",
       "filename": "Bfeb5ypitb-Jenny Nowak.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/Bfeb5ypitb-Jenny Nowak-480w.webp"
+      "thumbnailPath": "thumbnails/Bfeb5ypitb-Jenny Nowak-480w.webp",
+      "mediumPath": "medium/Bfeb5ypitb-Jenny Nowak-1280w.webp"
     },
     {
       "objectId": "sznwpyCMoW",
@@ -1624,7 +1644,8 @@
       "localPath": "sznwpyCMoW-Thea Oeihaugen.jpg",
       "filename": "sznwpyCMoW-Thea Oeihaugen.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/sznwpyCMoW-Thea Oeihaugen-480w.webp"
+      "thumbnailPath": "thumbnails/sznwpyCMoW-Thea Oeihaugen-480w.webp",
+      "mediumPath": "medium/sznwpyCMoW-Thea Oeihaugen-1280w.webp"
     },
     {
       "objectId": "VLuAeFfcey",
@@ -1632,7 +1653,8 @@
       "localPath": "VLuAeFfcey-Claudia Purker.jpg",
       "filename": "VLuAeFfcey-Claudia Purker.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/VLuAeFfcey-Claudia Purker-480w.webp"
+      "thumbnailPath": "thumbnails/VLuAeFfcey-Claudia Purker-480w.webp",
+      "mediumPath": "medium/VLuAeFfcey-Claudia Purker-1280w.webp"
     },
     {
       "objectId": "5N84AVSYAi",
@@ -1640,7 +1662,8 @@
       "localPath": "5N84AVSYAi-Annika Sieff.jpg",
       "filename": "5N84AVSYAi-Annika Sieff.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/5N84AVSYAi-Annika Sieff-480w.webp"
+      "thumbnailPath": "thumbnails/5N84AVSYAi-Annika Sieff-480w.webp",
+      "mediumPath": "medium/5N84AVSYAi-Annika Sieff-1280w.webp"
     },
     {
       "objectId": "qFJbknm42x",
@@ -1648,7 +1671,8 @@
       "localPath": "qFJbknm42x-Annalena Slamik.jpg",
       "filename": "qFJbknm42x-Annalena Slamik.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/qFJbknm42x-Annalena Slamik-480w.webp"
+      "thumbnailPath": "thumbnails/qFJbknm42x-Annalena Slamik-480w.webp",
+      "mediumPath": "medium/qFJbknm42x-Annalena Slamik-1280w.webp"
     },
     {
       "objectId": "BUpYw7s1zC",
@@ -1656,7 +1680,8 @@
       "localPath": "BUpYw7s1zC-Silva Verbic.jpg",
       "filename": "BUpYw7s1zC-Silva Verbic.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/BUpYw7s1zC-Silva Verbic-480w.webp"
+      "thumbnailPath": "thumbnails/BUpYw7s1zC-Silva Verbic-480w.webp",
+      "mediumPath": "medium/BUpYw7s1zC-Silva Verbic-1280w.webp"
     },
     {
       "objectId": "MfWmBEEKE8",
@@ -1664,7 +1689,8 @@
       "localPath": "MfWmBEEKE8-Ema Volavsek.jpg",
       "filename": "MfWmBEEKE8-Ema Volavsek.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/MfWmBEEKE8-Ema Volavsek-480w.webp"
+      "thumbnailPath": "thumbnails/MfWmBEEKE8-Ema Volavsek-480w.webp",
+      "mediumPath": "medium/MfWmBEEKE8-Ema Volavsek-1280w.webp"
     },
     {
       "objectId": "J5ULDwB4lv",
@@ -1672,7 +1698,8 @@
       "localPath": "J5ULDwB4lv-Annika.jpg",
       "filename": "J5ULDwB4lv-Annika.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/J5ULDwB4lv-Annika-480w.webp"
+      "thumbnailPath": "thumbnails/J5ULDwB4lv-Annika-480w.webp",
+      "mediumPath": "medium/J5ULDwB4lv-Annika-1280w.webp"
     },
     {
       "objectId": "uaC4jef9XT",
@@ -1680,7 +1707,8 @@
       "localPath": "uaC4jef9XT-Annamaija Oinas.jpg",
       "filename": "uaC4jef9XT-Annamaija Oinas.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/uaC4jef9XT-Annamaija Oinas-480w.webp"
+      "thumbnailPath": "thumbnails/uaC4jef9XT-Annamaija Oinas-480w.webp",
+      "mediumPath": "medium/uaC4jef9XT-Annamaija Oinas-1280w.webp"
     },
     {
       "objectId": "JdgORcHw2s",
@@ -1688,7 +1716,8 @@
       "localPath": "JdgORcHw2s-Ami Sawaya.jpg",
       "filename": "JdgORcHw2s-Ami Sawaya.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/JdgORcHw2s-Ami Sawaya-480w.webp"
+      "thumbnailPath": "thumbnails/JdgORcHw2s-Ami Sawaya-480w.webp",
+      "mediumPath": "medium/JdgORcHw2s-Ami Sawaya-1280w.webp"
     },
     {
       "objectId": "rA0AFlNYK7",
@@ -1696,7 +1725,8 @@
       "localPath": "rA0AFlNYK7-Stefaniya Nadymova.jpg",
       "filename": "rA0AFlNYK7-Stefaniya Nadymova.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/rA0AFlNYK7-Stefaniya Nadymova-480w.webp"
+      "thumbnailPath": "thumbnails/rA0AFlNYK7-Stefaniya Nadymova-480w.webp",
+      "mediumPath": "medium/rA0AFlNYK7-Stefaniya Nadymova-1280w.webp"
     },
     {
       "objectId": "cjIRkGJN1a",
@@ -1704,7 +1734,8 @@
       "localPath": "cjIRkGJN1a-Svetlana.jpg",
       "filename": "cjIRkGJN1a-Svetlana.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/cjIRkGJN1a-Svetlana-480w.webp"
+      "thumbnailPath": "thumbnails/cjIRkGJN1a-Svetlana-480w.webp",
+      "mediumPath": "medium/cjIRkGJN1a-Svetlana-1280w.webp"
     },
     {
       "objectId": "BZFyqT9uDM",
@@ -1712,7 +1743,8 @@
       "localPath": "BZFyqT9uDM-Alexandra.jpg",
       "filename": "BZFyqT9uDM-Alexandra.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/BZFyqT9uDM-Alexandra-480w.webp"
+      "thumbnailPath": "thumbnails/BZFyqT9uDM-Alexandra-480w.webp",
+      "mediumPath": "medium/BZFyqT9uDM-Alexandra-1280w.webp"
     },
     {
       "objectId": "HNU4DXqpTE",
@@ -1720,7 +1752,8 @@
       "localPath": "HNU4DXqpTE-Hazuki.jpg",
       "filename": "HNU4DXqpTE-Hazuki.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/HNU4DXqpTE-Hazuki-480w.webp"
+      "thumbnailPath": "thumbnails/HNU4DXqpTE-Hazuki-480w.webp",
+      "mediumPath": "medium/HNU4DXqpTE-Hazuki-1280w.webp"
     },
     {
       "objectId": "BcAQpzKVub",
@@ -1728,7 +1761,8 @@
       "localPath": "BcAQpzKVub-Joanna Kil.jpg",
       "filename": "BcAQpzKVub-Joanna Kil.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/BcAQpzKVub-Joanna Kil-480w.webp"
+      "thumbnailPath": "thumbnails/BcAQpzKVub-Joanna Kil-480w.webp",
+      "mediumPath": "medium/BcAQpzKVub-Joanna Kil-1280w.webp"
     },
     {
       "objectId": "d6Q1qxUoBr",
@@ -1736,7 +1770,8 @@
       "localPath": "d6Q1qxUoBr-Gyda.jpg",
       "filename": "d6Q1qxUoBr-Gyda.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/d6Q1qxUoBr-Gyda-480w.webp"
+      "thumbnailPath": "thumbnails/d6Q1qxUoBr-Gyda-480w.webp",
+      "mediumPath": "medium/d6Q1qxUoBr-Gyda-1280w.webp"
     },
     {
       "objectId": "BIgMWeG9Cj",
@@ -1744,7 +1779,8 @@
       "localPath": "BIgMWeG9Cj-Nathalie Armbruster.jpg",
       "filename": "BIgMWeG9Cj-Nathalie Armbruster.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/BIgMWeG9Cj-Nathalie Armbruster-480w.webp"
+      "thumbnailPath": "thumbnails/BIgMWeG9Cj-Nathalie Armbruster-480w.webp",
+      "mediumPath": "medium/BIgMWeG9Cj-Nathalie Armbruster-1280w.webp"
     },
     {
       "objectId": "6oVQvqehE4",
@@ -1752,7 +1788,8 @@
       "localPath": "6oVQvqehE4-Tess Arnone.jpg",
       "filename": "6oVQvqehE4-Tess Arnone.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/6oVQvqehE4-Tess Arnone-480w.webp"
+      "thumbnailPath": "thumbnails/6oVQvqehE4-Tess Arnone-480w.webp",
+      "mediumPath": "medium/6oVQvqehE4-Tess Arnone-1280w.webp"
     },
     {
       "objectId": "n53CIkPW14",
@@ -1760,7 +1797,8 @@
       "localPath": "n53CIkPW14-Sana Azegami.jpg",
       "filename": "n53CIkPW14-Sana Azegami.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/n53CIkPW14-Sana Azegami-480w.webp"
+      "thumbnailPath": "thumbnails/n53CIkPW14-Sana Azegami-480w.webp",
+      "mediumPath": "medium/n53CIkPW14-Sana Azegami-1280w.webp"
     },
     {
       "objectId": "QtwXKjEdzT",
@@ -1768,7 +1806,8 @@
       "localPath": "QtwXKjEdzT-Alexa Brabec.jpg",
       "filename": "QtwXKjEdzT-Alexa Brabec.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/QtwXKjEdzT-Alexa Brabec-480w.webp"
+      "thumbnailPath": "thumbnails/QtwXKjEdzT-Alexa Brabec-480w.webp",
+      "mediumPath": "medium/QtwXKjEdzT-Alexa Brabec-1280w.webp"
     },
     {
       "objectId": "SnFkZS6ewb",
@@ -1776,7 +1815,8 @@
       "localPath": "SnFkZS6ewb-Lena Brocard.jpg",
       "filename": "SnFkZS6ewb-Lena Brocard.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/SnFkZS6ewb-Lena Brocard-480w.webp"
+      "thumbnailPath": "thumbnails/SnFkZS6ewb-Lena Brocard-480w.webp",
+      "mediumPath": "medium/SnFkZS6ewb-Lena Brocard-1280w.webp"
     },
     {
       "objectId": "u2pCEx6VX1",
@@ -1784,7 +1824,8 @@
       "localPath": "u2pCEx6VX1-Magdalena Burger.jpg",
       "filename": "u2pCEx6VX1-Magdalena Burger.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/u2pCEx6VX1-Magdalena Burger-480w.webp"
+      "thumbnailPath": "thumbnails/u2pCEx6VX1-Magdalena Burger-480w.webp",
+      "mediumPath": "medium/u2pCEx6VX1-Magdalena Burger-1280w.webp"
     },
     {
       "objectId": "NSLte9tN6n",
@@ -1792,7 +1833,8 @@
       "localPath": "NSLte9tN6n-Daniela Dejori.jpg",
       "filename": "NSLte9tN6n-Daniela Dejori.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/NSLte9tN6n-Daniela Dejori-480w.webp"
+      "thumbnailPath": "thumbnails/NSLte9tN6n-Daniela Dejori-480w.webp",
+      "mediumPath": "medium/NSLte9tN6n-Daniela Dejori-1280w.webp"
     },
     {
       "objectId": "1c6dIIaS6b",
@@ -1800,7 +1842,8 @@
       "localPath": "1c6dIIaS6b-Veronica Gianmoena.jpg",
       "filename": "1c6dIIaS6b-Veronica Gianmoena.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/1c6dIIaS6b-Veronica Gianmoena-480w.webp"
+      "thumbnailPath": "thumbnails/1c6dIIaS6b-Veronica Gianmoena-480w.webp",
+      "mediumPath": "medium/1c6dIIaS6b-Veronica Gianmoena-1280w.webp"
     },
     {
       "objectId": "8Wgd3Empmq",
@@ -1808,7 +1851,8 @@
       "localPath": "8Wgd3Empmq-Cindy Haasch.jpg",
       "filename": "8Wgd3Empmq-Cindy Haasch.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/8Wgd3Empmq-Cindy Haasch-480w.webp"
+      "thumbnailPath": "thumbnails/8Wgd3Empmq-Cindy Haasch-480w.webp",
+      "mediumPath": "medium/8Wgd3Empmq-Cindy Haasch-1280w.webp"
     },
     {
       "objectId": "FL9cxQu516",
@@ -1816,7 +1860,8 @@
       "localPath": "FL9cxQu516-Ida Marie Hagen.jpg",
       "filename": "FL9cxQu516-Ida Marie Hagen.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/FL9cxQu516-Ida Marie Hagen-480w.webp"
+      "thumbnailPath": "thumbnails/FL9cxQu516-Ida Marie Hagen-480w.webp",
+      "mediumPath": "medium/FL9cxQu516-Ida Marie Hagen-1280w.webp"
     },
     {
       "objectId": "od7IobrMaO",
@@ -1824,7 +1869,8 @@
       "localPath": "od7IobrMaO-Mille Marie Hagen.jpg",
       "filename": "od7IobrMaO-Mille Marie Hagen.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/od7IobrMaO-Mille Marie Hagen-480w.webp"
+      "thumbnailPath": "thumbnails/od7IobrMaO-Mille Marie Hagen-480w.webp",
+      "mediumPath": "medium/od7IobrMaO-Mille Marie Hagen-1280w.webp"
     },
     {
       "objectId": "44kw1ChDIP",
@@ -1832,7 +1878,8 @@
       "localPath": "44kw1ChDIP-Lisa.jpg",
       "filename": "44kw1ChDIP-Lisa.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/44kw1ChDIP-Lisa-480w.webp"
+      "thumbnailPath": "thumbnails/44kw1ChDIP-Lisa-480w.webp",
+      "mediumPath": "medium/44kw1ChDIP-Lisa-1280w.webp"
     },
     {
       "objectId": "Gc5iBCbjuV",
@@ -1840,7 +1887,8 @@
       "localPath": "Gc5iBCbjuV-Jolana Hradilova.jpg",
       "filename": "Gc5iBCbjuV-Jolana Hradilova.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/Gc5iBCbjuV-Jolana Hradilova-480w.webp"
+      "thumbnailPath": "thumbnails/Gc5iBCbjuV-Jolana Hradilova-480w.webp",
+      "mediumPath": "medium/Gc5iBCbjuV-Jolana Hradilova-1280w.webp"
     },
     {
       "objectId": "P84Z0oPw1c",
@@ -1848,7 +1896,8 @@
       "localPath": "P84Z0oPw1c-Eva Hubinger.jpg",
       "filename": "P84Z0oPw1c-Eva Hubinger.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/P84Z0oPw1c-Eva Hubinger-480w.webp"
+      "thumbnailPath": "thumbnails/P84Z0oPw1c-Eva Hubinger-480w.webp",
+      "mediumPath": "medium/P84Z0oPw1c-Eva Hubinger-1280w.webp"
     },
     {
       "objectId": "wzmrMjAEg0",
@@ -1856,7 +1905,8 @@
       "localPath": "wzmrMjAEg0-Haruka Kasai.jpg",
       "filename": "wzmrMjAEg0-Haruka Kasai.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/wzmrMjAEg0-Haruka Kasai-480w.webp"
+      "thumbnailPath": "thumbnails/wzmrMjAEg0-Haruka Kasai-480w.webp",
+      "mediumPath": "medium/wzmrMjAEg0-Haruka Kasai-1280w.webp"
     },
     {
       "objectId": "LXtnPzqwJi",
@@ -1864,7 +1914,8 @@
       "localPath": "LXtnPzqwJi-Yuna Kasai.jpg",
       "filename": "LXtnPzqwJi-Yuna Kasai.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/LXtnPzqwJi-Yuna Kasai-480w.webp"
+      "thumbnailPath": "thumbnails/LXtnPzqwJi-Yuna Kasai-480w.webp",
+      "mediumPath": "medium/LXtnPzqwJi-Yuna Kasai-1280w.webp"
     },
     {
       "objectId": "1usjf2cILA",
@@ -1872,7 +1923,8 @@
       "localPath": "1usjf2cILA-Tereza.jpg",
       "filename": "1usjf2cILA-Tereza.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/1usjf2cILA-Tereza-480w.webp"
+      "thumbnailPath": "thumbnails/1usjf2cILA-Tereza-480w.webp",
+      "mediumPath": "medium/1usjf2cILA-Tereza-1280w.webp"
     },
     {
       "objectId": "AIPMfTDK2t",
@@ -1880,7 +1932,8 @@
       "localPath": "AIPMfTDK2t-Minja Korhonen.jpg",
       "filename": "AIPMfTDK2t-Minja Korhonen.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/AIPMfTDK2t-Minja Korhonen-480w.webp"
+      "thumbnailPath": "thumbnails/AIPMfTDK2t-Minja Korhonen-480w.webp",
+      "mediumPath": "medium/AIPMfTDK2t-Minja Korhonen-1280w.webp"
     },
     {
       "objectId": "vhuokkswZJ",
@@ -1888,7 +1941,8 @@
       "localPath": "vhuokkswZJ-Alva.jpg",
       "filename": "vhuokkswZJ-Alva.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/vhuokkswZJ-Alva-480w.webp"
+      "thumbnailPath": "thumbnails/vhuokkswZJ-Alva-480w.webp",
+      "mediumPath": "medium/vhuokkswZJ-Alva-1280w.webp"
     },
     {
       "objectId": "tIeAlNt1PS",
@@ -1896,7 +1950,8 @@
       "localPath": "tIeAlNt1PS-Greta Pinzani.jpg",
       "filename": "tIeAlNt1PS-Greta Pinzani.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/tIeAlNt1PS-Greta Pinzani-480w.webp"
+      "thumbnailPath": "thumbnails/tIeAlNt1PS-Greta Pinzani-480w.webp",
+      "mediumPath": "medium/tIeAlNt1PS-Greta Pinzani-1280w.webp"
     },
     {
       "objectId": "aRDInMq44D",
@@ -1904,7 +1959,8 @@
       "localPath": "aRDInMq44D-Anna.jpg",
       "filename": "aRDInMq44D-Anna.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/aRDInMq44D-Anna-480w.webp"
+      "thumbnailPath": "thumbnails/aRDInMq44D-Anna-480w.webp",
+      "mediumPath": "medium/aRDInMq44D-Anna-1280w.webp"
     },
     {
       "objectId": "reyy6PSz2A",
@@ -1912,7 +1968,8 @@
       "localPath": "reyy6PSz2A-Teja Pavec.jpg",
       "filename": "reyy6PSz2A-Teja Pavec.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/reyy6PSz2A-Teja Pavec-480w.webp"
+      "thumbnailPath": "thumbnails/reyy6PSz2A-Teja Pavec-480w.webp",
+      "mediumPath": "medium/reyy6PSz2A-Teja Pavec-1280w.webp"
     },
     {
       "objectId": "m7Nj3YFp9v",
@@ -1920,7 +1977,8 @@
       "localPath": "m7Nj3YFp9v-Ingrid Laate.jpg",
       "filename": "m7Nj3YFp9v-Ingrid Laate.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/m7Nj3YFp9v-Ingrid Laate-480w.webp"
+      "thumbnailPath": "thumbnails/m7Nj3YFp9v-Ingrid Laate-480w.webp",
+      "mediumPath": "medium/m7Nj3YFp9v-Ingrid Laate-1280w.webp"
     },
     {
       "objectId": "U62MVtARzP",
@@ -1928,7 +1986,8 @@
       "localPath": "U62MVtARzP-Kjersti Kraesli.jpg",
       "filename": "U62MVtARzP-Kjersti Kraesli.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/U62MVtARzP-Kjersti Kraesli-480w.webp"
+      "thumbnailPath": "thumbnails/U62MVtARzP-Kjersti Kraesli-480w.webp",
+      "mediumPath": "medium/U62MVtARzP-Kjersti Kraesli-1280w.webp"
     },
     {
       "objectId": "RNUFFqVlDN",
@@ -1936,7 +1995,8 @@
       "localPath": "RNUFFqVlDN-Heta Hirvonen.jpg",
       "filename": "RNUFFqVlDN-Heta Hirvonen.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/RNUFFqVlDN-Heta Hirvonen-480w.webp"
+      "thumbnailPath": "thumbnails/RNUFFqVlDN-Heta Hirvonen-480w.webp",
+      "mediumPath": "medium/RNUFFqVlDN-Heta Hirvonen-1280w.webp"
     },
     {
       "objectId": "LlrPgcjw2M",
@@ -1944,7 +2004,8 @@
       "localPath": "LlrPgcjw2M-Ronja Loh.jpg",
       "filename": "LlrPgcjw2M-Ronja Loh.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/LlrPgcjw2M-Ronja Loh-480w.webp"
+      "thumbnailPath": "thumbnails/LlrPgcjw2M-Ronja Loh-480w.webp",
+      "mediumPath": "medium/LlrPgcjw2M-Ronja Loh-1280w.webp"
     },
     {
       "objectId": "GkE6VLG3zq",
@@ -1952,7 +2013,8 @@
       "localPath": "GkE6VLG3zq-Clara Mentil.jpg",
       "filename": "GkE6VLG3zq-Clara Mentil.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/GkE6VLG3zq-Clara Mentil-480w.webp"
+      "thumbnailPath": "thumbnails/GkE6VLG3zq-Clara Mentil-480w.webp",
+      "mediumPath": "medium/GkE6VLG3zq-Clara Mentil-1280w.webp"
     },
     {
       "objectId": "CoSzR1tgAQ",
@@ -1960,7 +2022,8 @@
       "localPath": "CoSzR1tgAQ-Svenja.jpg",
       "filename": "CoSzR1tgAQ-Svenja.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/CoSzR1tgAQ-Svenja-480w.webp"
+      "thumbnailPath": "thumbnails/CoSzR1tgAQ-Svenja-480w.webp",
+      "mediumPath": "medium/CoSzR1tgAQ-Svenja-1280w.webp"
     },
     {
       "objectId": "ZAgG4DE5Ja",
@@ -1968,7 +2031,8 @@
       "localPath": "ZAgG4DE5Ja-News_05.jpg",
       "filename": "ZAgG4DE5Ja-News_05.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/ZAgG4DE5Ja-News_05-480w.webp"
+      "thumbnailPath": "thumbnails/ZAgG4DE5Ja-News_05-480w.webp",
+      "mediumPath": "medium/ZAgG4DE5Ja-News_05-1280w.webp"
     },
     {
       "objectId": "MpzJk2UGga",
@@ -1976,7 +2040,8 @@
       "localPath": "MpzJk2UGga-News_04.jpg",
       "filename": "MpzJk2UGga-News_04.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/MpzJk2UGga-News_04-480w.webp"
+      "thumbnailPath": "thumbnails/MpzJk2UGga-News_04-480w.webp",
+      "mediumPath": "medium/MpzJk2UGga-News_04-1280w.webp"
     },
     {
       "objectId": "FxwACiZpF7",
@@ -1984,7 +2049,8 @@
       "localPath": "FxwACiZpF7-New_03.jpg",
       "filename": "FxwACiZpF7-New_03.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/FxwACiZpF7-New_03-480w.webp"
+      "thumbnailPath": "thumbnails/FxwACiZpF7-New_03-480w.webp",
+      "mediumPath": "medium/FxwACiZpF7-New_03-1280w.webp"
     },
     {
       "objectId": "FJdDkV8q2B",
@@ -1992,7 +2058,8 @@
       "localPath": "FJdDkV8q2B-News_02.jpg",
       "filename": "FJdDkV8q2B-News_02.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/FJdDkV8q2B-News_02-480w.webp"
+      "thumbnailPath": "thumbnails/FJdDkV8q2B-News_02-480w.webp",
+      "mediumPath": "medium/FJdDkV8q2B-News_02-1280w.webp"
     },
     {
       "objectId": "Z3q5sUA4FQ",
@@ -2000,7 +2067,8 @@
       "localPath": "Z3q5sUA4FQ-News_01.jpg",
       "filename": "Z3q5sUA4FQ-News_01.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/Z3q5sUA4FQ-News_01-480w.webp"
+      "thumbnailPath": "thumbnails/Z3q5sUA4FQ-News_01-480w.webp",
+      "mediumPath": "medium/Z3q5sUA4FQ-News_01-1280w.webp"
     },
     {
       "objectId": "ImqRZOxVzE",
@@ -2008,7 +2076,8 @@
       "localPath": "ImqRZOxVzE-Bild 7.jpg",
       "filename": "ImqRZOxVzE-Bild 7.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/ImqRZOxVzE-Bild 7-480w.webp"
+      "thumbnailPath": "thumbnails/ImqRZOxVzE-Bild 7-480w.webp",
+      "mediumPath": "medium/ImqRZOxVzE-Bild 7-1280w.webp"
     },
     {
       "objectId": "7m8OkXQljd",
@@ -2016,7 +2085,8 @@
       "localPath": "7m8OkXQljd-Bild 6.jpg",
       "filename": "7m8OkXQljd-Bild 6.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/7m8OkXQljd-Bild 6-480w.webp"
+      "thumbnailPath": "thumbnails/7m8OkXQljd-Bild 6-480w.webp",
+      "mediumPath": "medium/7m8OkXQljd-Bild 6-1280w.webp"
     },
     {
       "objectId": "8pdNrdk4kT",
@@ -2024,7 +2094,8 @@
       "localPath": "8pdNrdk4kT-Bild 8.jpg",
       "filename": "8pdNrdk4kT-Bild 8.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/8pdNrdk4kT-Bild 8-480w.webp"
+      "thumbnailPath": "thumbnails/8pdNrdk4kT-Bild 8-480w.webp",
+      "mediumPath": "medium/8pdNrdk4kT-Bild 8-1280w.webp"
     },
     {
       "objectId": "wH7bEYk7ls",
@@ -2032,7 +2103,8 @@
       "localPath": "wH7bEYk7ls-Bild 5.jpg",
       "filename": "wH7bEYk7ls-Bild 5.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/wH7bEYk7ls-Bild 5-480w.webp"
+      "thumbnailPath": "thumbnails/wH7bEYk7ls-Bild 5-480w.webp",
+      "mediumPath": "medium/wH7bEYk7ls-Bild 5-1280w.webp"
     },
     {
       "objectId": "4yrGfRYbQO",
@@ -2040,7 +2112,8 @@
       "localPath": "4yrGfRYbQO-Bild 4.jpg",
       "filename": "4yrGfRYbQO-Bild 4.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/4yrGfRYbQO-Bild 4-480w.webp"
+      "thumbnailPath": "thumbnails/4yrGfRYbQO-Bild 4-480w.webp",
+      "mediumPath": "medium/4yrGfRYbQO-Bild 4-1280w.webp"
     },
     {
       "objectId": "6TDfGckQ7Y",
@@ -2048,7 +2121,8 @@
       "localPath": "6TDfGckQ7Y-Bild 3.jpg",
       "filename": "6TDfGckQ7Y-Bild 3.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/6TDfGckQ7Y-Bild 3-480w.webp"
+      "thumbnailPath": "thumbnails/6TDfGckQ7Y-Bild 3-480w.webp",
+      "mediumPath": "medium/6TDfGckQ7Y-Bild 3-1280w.webp"
     },
     {
       "objectId": "2p0I6rBbzE",
@@ -2056,7 +2130,8 @@
       "localPath": "2p0I6rBbzE-Bild 2.jpg",
       "filename": "2p0I6rBbzE-Bild 2.jpg",
       "type": "image",
-      "thumbnailPath": "thumbnails/2p0I6rBbzE-Bild 2-480w.webp"
+      "thumbnailPath": "thumbnails/2p0I6rBbzE-Bild 2-480w.webp",
+      "mediumPath": "medium/2p0I6rBbzE-Bild 2-1280w.webp"
     },
     {
       "objectId": "537EfVpEMj",
@@ -2064,7 +2139,8 @@
       "localPath": "537EfVpEMj-Bild 1.JPG",
       "filename": "537EfVpEMj-Bild 1.JPG",
       "type": "image",
-      "thumbnailPath": "thumbnails/537EfVpEMj-Bild 1-480w.webp"
+      "thumbnailPath": "thumbnails/537EfVpEMj-Bild 1-480w.webp",
+      "mediumPath": "medium/537EfVpEMj-Bild 1-1280w.webp"
     }
   ],
   "locations": [
@@ -2390,7 +2466,7 @@
       "objectId": "PHDpeE7vgp",
       "categories": null,
       "title": "Japan",
-      "image": null,
+      "image": "k6qm57G1gD",
       "gallery": null,
       "translations": null
     },
@@ -3543,7 +3619,8 @@
       "active": false,
       "translations": null,
       "filePath": "Fw13M8GsO2-Estland.png",
-      "thumbnailPath": "thumbnails/Fw13M8GsO2-Estland-480w.webp"
+      "thumbnailPath": "thumbnails/Fw13M8GsO2-Estland-480w.webp",
+      "mediumPath": "medium/Fw13M8GsO2-Estland-1280w.webp"
     },
     {
       "id": "SW1hZ2U6aW9XaFI4QzJoMg==",
@@ -3560,7 +3637,8 @@
       "active": false,
       "translations": null,
       "filePath": "ioWhR8C2h2-Polen.png",
-      "thumbnailPath": "thumbnails/ioWhR8C2h2-Polen-480w.webp"
+      "thumbnailPath": "thumbnails/ioWhR8C2h2-Polen-480w.webp",
+      "mediumPath": "medium/ioWhR8C2h2-Polen-1280w.webp"
     },
     {
       "id": "SW1hZ2U6azZxbTU3RzFnRA==",
@@ -3577,7 +3655,8 @@
       "active": false,
       "translations": null,
       "filePath": "k6qm57G1gD-Norwegen.png",
-      "thumbnailPath": "thumbnails/k6qm57G1gD-Norwegen-480w.webp"
+      "thumbnailPath": "thumbnails/k6qm57G1gD-Norwegen-480w.webp",
+      "mediumPath": "medium/k6qm57G1gD-Norwegen-1280w.webp"
     },
     {
       "id": "SW1hZ2U6TmMxWXJwc3JKSQ==",
@@ -3594,7 +3673,8 @@
       "active": false,
       "translations": null,
       "filePath": "Nc1YrpsrJI-Japan.png",
-      "thumbnailPath": "thumbnails/Nc1YrpsrJI-Japan-480w.webp"
+      "thumbnailPath": "thumbnails/Nc1YrpsrJI-Japan-480w.webp",
+      "mediumPath": "medium/Nc1YrpsrJI-Japan-1280w.webp"
     },
     {
       "id": "SW1hZ2U6blBuVXJ1ZGtSaw==",
@@ -3611,7 +3691,8 @@
       "active": false,
       "translations": null,
       "filePath": "nPnUrudkRk-Deutschland.png",
-      "thumbnailPath": "thumbnails/nPnUrudkRk-Deutschland-480w.webp"
+      "thumbnailPath": "thumbnails/nPnUrudkRk-Deutschland-480w.webp",
+      "mediumPath": "medium/nPnUrudkRk-Deutschland-1280w.webp"
     },
     {
       "id": "SW1hZ2U6RGhzTk94V0FVbg==",
@@ -3628,7 +3709,8 @@
       "active": false,
       "translations": null,
       "filePath": "DhsNOxWAUn-Finnland.png",
-      "thumbnailPath": "thumbnails/DhsNOxWAUn-Finnland-480w.webp"
+      "thumbnailPath": "thumbnails/DhsNOxWAUn-Finnland-480w.webp",
+      "mediumPath": "medium/DhsNOxWAUn-Finnland-1280w.webp"
     },
     {
       "id": "SW1hZ2U6cFBuRXM1bHBXcw==",
@@ -3645,7 +3727,8 @@
       "active": false,
       "translations": null,
       "filePath": "pPnEs5lpWs-Tschechien.png",
-      "thumbnailPath": "thumbnails/pPnEs5lpWs-Tschechien-480w.webp"
+      "thumbnailPath": "thumbnails/pPnEs5lpWs-Tschechien-480w.webp",
+      "mediumPath": "medium/pPnEs5lpWs-Tschechien-1280w.webp"
     },
     {
       "id": "SW1hZ2U6R3M2dEk0andhOQ==",
@@ -3662,7 +3745,8 @@
       "active": false,
       "translations": null,
       "filePath": "Gs6tI4jwa9-Österreich.png",
-      "thumbnailPath": "thumbnails/Gs6tI4jwa9-Österreich-480w.webp"
+      "thumbnailPath": "thumbnails/Gs6tI4jwa9-Österreich-480w.webp",
+      "mediumPath": "medium/Gs6tI4jwa9-Österreich-1280w.webp"
     },
     {
       "id": "SW1hZ2U6cTRybXF3M0V4Sw==",
@@ -3679,7 +3763,8 @@
       "active": false,
       "translations": null,
       "filePath": "q4rmqw3ExK-United States.png",
-      "thumbnailPath": "thumbnails/q4rmqw3ExK-United States-480w.webp"
+      "thumbnailPath": "thumbnails/q4rmqw3ExK-United States-480w.webp",
+      "mediumPath": "medium/q4rmqw3ExK-United States-1280w.webp"
     },
     {
       "id": "SW1hZ2U6WXFCYVAzZXp0WA==",
@@ -3696,7 +3781,8 @@
       "active": false,
       "translations": null,
       "filePath": "YqBaP3eztX-Slowenien.png",
-      "thumbnailPath": "thumbnails/YqBaP3eztX-Slowenien-480w.webp"
+      "thumbnailPath": "thumbnails/YqBaP3eztX-Slowenien-480w.webp",
+      "mediumPath": "medium/YqBaP3eztX-Slowenien-1280w.webp"
     },
     {
       "id": "SW1hZ2U6QjdlR2VjR2JkZA==",
@@ -3713,7 +3799,8 @@
       "active": false,
       "translations": null,
       "filePath": "B7eGecGbdd-Russland 123.png",
-      "thumbnailPath": "thumbnails/B7eGecGbdd-Russland 123-480w.webp"
+      "thumbnailPath": "thumbnails/B7eGecGbdd-Russland 123-480w.webp",
+      "mediumPath": "medium/B7eGecGbdd-Russland 123-1280w.webp"
     },
     {
       "id": "SW1hZ2U6Mkw3cU5nSnF4Tw==",
@@ -3732,7 +3819,8 @@
       "active": true,
       "translations": null,
       "filePath": "2L7qNgJqxO-Maria Gerboth.jpg",
-      "thumbnailPath": "thumbnails/2L7qNgJqxO-Maria Gerboth-480w.webp"
+      "thumbnailPath": "thumbnails/2L7qNgJqxO-Maria Gerboth-480w.webp",
+      "mediumPath": "medium/2L7qNgJqxO-Maria Gerboth-1280w.webp"
     },
     {
       "id": "SW1hZ2U6OXVZaEk5bnliTg==",
@@ -3751,7 +3839,8 @@
       "active": true,
       "translations": null,
       "filePath": "9uYhI9nybN-Anastasia Goncharova.jpg",
-      "thumbnailPath": "thumbnails/9uYhI9nybN-Anastasia Goncharova-480w.webp"
+      "thumbnailPath": "thumbnails/9uYhI9nybN-Anastasia Goncharova-480w.webp",
+      "mediumPath": "medium/9uYhI9nybN-Anastasia Goncharova-1280w.webp"
     },
     {
       "id": "SW1hZ2U6aWV1RlFPRGFxYw==",
@@ -3770,7 +3859,8 @@
       "active": true,
       "translations": null,
       "filePath": "ieuFQODaqc-Anne Häckel.jpg",
-      "thumbnailPath": "thumbnails/ieuFQODaqc-Anne Häckel-480w.webp"
+      "thumbnailPath": "thumbnails/ieuFQODaqc-Anne Häckel-480w.webp",
+      "mediumPath": "medium/ieuFQODaqc-Anne Häckel-1280w.webp"
     },
     {
       "id": "SW1hZ2U6c1BLSWx3eUkyVA==",
@@ -3789,7 +3879,8 @@
       "active": true,
       "translations": null,
       "filePath": "sPKIlwyI2T-Mari Leinan Lund.jpg",
-      "thumbnailPath": "thumbnails/sPKIlwyI2T-Mari Leinan Lund-480w.webp"
+      "thumbnailPath": "thumbnails/sPKIlwyI2T-Mari Leinan Lund-480w.webp",
+      "mediumPath": "medium/sPKIlwyI2T-Mari Leinan Lund-1280w.webp"
     },
     {
       "id": "SW1hZ2U6aTJrNHhvbFUwYg==",
@@ -3808,7 +3899,8 @@
       "active": true,
       "translations": null,
       "filePath": "i2k4xolU0b-Marte Leinan Lund.jpg",
-      "thumbnailPath": "thumbnails/i2k4xolU0b-Marte Leinan Lund-480w.webp"
+      "thumbnailPath": "thumbnails/i2k4xolU0b-Marte Leinan Lund-480w.webp",
+      "mediumPath": "medium/i2k4xolU0b-Marte Leinan Lund-1280w.webp"
     },
     {
       "id": "SW1hZ2U6TjUwR0dNWDNhUQ==",
@@ -3827,7 +3919,8 @@
       "active": true,
       "translations": null,
       "filePath": "N50GGMX3aQ-Sophia Maurus.jpg",
-      "thumbnailPath": "thumbnails/N50GGMX3aQ-Sophia Maurus-480w.webp"
+      "thumbnailPath": "thumbnails/N50GGMX3aQ-Sophia Maurus-480w.webp",
+      "mediumPath": "medium/N50GGMX3aQ-Sophia Maurus-1280w.webp"
     },
     {
       "id": "SW1hZ2U6OHhGNlQyRVRYQw==",
@@ -3846,7 +3939,8 @@
       "active": true,
       "translations": null,
       "filePath": "8xF6T2ETXC-Hanna Midtsundstad.jpg",
-      "thumbnailPath": "thumbnails/8xF6T2ETXC-Hanna Midtsundstad-480w.webp"
+      "thumbnailPath": "thumbnails/8xF6T2ETXC-Hanna Midtsundstad-480w.webp",
+      "mediumPath": "medium/8xF6T2ETXC-Hanna Midtsundstad-1280w.webp"
     },
     {
       "id": "SW1hZ2U6Y3ZGeUJ1TFd6MA==",
@@ -3863,7 +3957,8 @@
       "active": false,
       "translations": null,
       "filePath": "cvFyBuLWz0-Anju Nakamura.jpg",
-      "thumbnailPath": "thumbnails/cvFyBuLWz0-Anju Nakamura-480w.webp"
+      "thumbnailPath": "thumbnails/cvFyBuLWz0-Anju Nakamura-480w.webp",
+      "mediumPath": "medium/cvFyBuLWz0-Anju Nakamura-1280w.webp"
     },
     {
       "id": "SW1hZ2U6QmZlYjV5cGl0Yg==",
@@ -3880,7 +3975,8 @@
       "active": false,
       "translations": null,
       "filePath": "Bfeb5ypitb-Jenny Nowak.jpg",
-      "thumbnailPath": "thumbnails/Bfeb5ypitb-Jenny Nowak-480w.webp"
+      "thumbnailPath": "thumbnails/Bfeb5ypitb-Jenny Nowak-480w.webp",
+      "mediumPath": "medium/Bfeb5ypitb-Jenny Nowak-1280w.webp"
     },
     {
       "id": "SW1hZ2U6c3pud3B5Q01vVw==",
@@ -3897,7 +3993,8 @@
       "active": false,
       "translations": null,
       "filePath": "sznwpyCMoW-Thea Oeihaugen.jpg",
-      "thumbnailPath": "thumbnails/sznwpyCMoW-Thea Oeihaugen-480w.webp"
+      "thumbnailPath": "thumbnails/sznwpyCMoW-Thea Oeihaugen-480w.webp",
+      "mediumPath": "medium/sznwpyCMoW-Thea Oeihaugen-1280w.webp"
     },
     {
       "id": "SW1hZ2U6Vkx1QWVGZmNleQ==",
@@ -3914,7 +4011,8 @@
       "active": false,
       "translations": null,
       "filePath": "VLuAeFfcey-Claudia Purker.jpg",
-      "thumbnailPath": "thumbnails/VLuAeFfcey-Claudia Purker-480w.webp"
+      "thumbnailPath": "thumbnails/VLuAeFfcey-Claudia Purker-480w.webp",
+      "mediumPath": "medium/VLuAeFfcey-Claudia Purker-1280w.webp"
     },
     {
       "id": "SW1hZ2U6NU44NEFWU1lBaQ==",
@@ -3931,7 +4029,8 @@
       "active": false,
       "translations": null,
       "filePath": "5N84AVSYAi-Annika Sieff.jpg",
-      "thumbnailPath": "thumbnails/5N84AVSYAi-Annika Sieff-480w.webp"
+      "thumbnailPath": "thumbnails/5N84AVSYAi-Annika Sieff-480w.webp",
+      "mediumPath": "medium/5N84AVSYAi-Annika Sieff-1280w.webp"
     },
     {
       "id": "SW1hZ2U6cUZKYmtubTQyeA==",
@@ -3948,7 +4047,8 @@
       "active": false,
       "translations": null,
       "filePath": "qFJbknm42x-Annalena Slamik.jpg",
-      "thumbnailPath": "thumbnails/qFJbknm42x-Annalena Slamik-480w.webp"
+      "thumbnailPath": "thumbnails/qFJbknm42x-Annalena Slamik-480w.webp",
+      "mediumPath": "medium/qFJbknm42x-Annalena Slamik-1280w.webp"
     },
     {
       "id": "SW1hZ2U6QlVwWXc3czF6Qw==",
@@ -3965,7 +4065,8 @@
       "active": false,
       "translations": null,
       "filePath": "BUpYw7s1zC-Silva Verbic.jpg",
-      "thumbnailPath": "thumbnails/BUpYw7s1zC-Silva Verbic-480w.webp"
+      "thumbnailPath": "thumbnails/BUpYw7s1zC-Silva Verbic-480w.webp",
+      "mediumPath": "medium/BUpYw7s1zC-Silva Verbic-1280w.webp"
     },
     {
       "id": "SW1hZ2U6TWZXbUJFRUtFOA==",
@@ -3982,7 +4083,8 @@
       "active": false,
       "translations": null,
       "filePath": "MfWmBEEKE8-Ema Volavsek.jpg",
-      "thumbnailPath": "thumbnails/MfWmBEEKE8-Ema Volavsek-480w.webp"
+      "thumbnailPath": "thumbnails/MfWmBEEKE8-Ema Volavsek-480w.webp",
+      "mediumPath": "medium/MfWmBEEKE8-Ema Volavsek-1280w.webp"
     },
     {
       "id": "SW1hZ2U6SjVVTER3QjRsdg==",
@@ -3999,7 +4101,8 @@
       "active": false,
       "translations": null,
       "filePath": "J5ULDwB4lv-Annika.jpg",
-      "thumbnailPath": "thumbnails/J5ULDwB4lv-Annika-480w.webp"
+      "thumbnailPath": "thumbnails/J5ULDwB4lv-Annika-480w.webp",
+      "mediumPath": "medium/J5ULDwB4lv-Annika-1280w.webp"
     },
     {
       "id": "SW1hZ2U6dWFDNGplZjlYVA==",
@@ -4016,7 +4119,8 @@
       "active": false,
       "translations": null,
       "filePath": "uaC4jef9XT-Annamaija Oinas.jpg",
-      "thumbnailPath": "thumbnails/uaC4jef9XT-Annamaija Oinas-480w.webp"
+      "thumbnailPath": "thumbnails/uaC4jef9XT-Annamaija Oinas-480w.webp",
+      "mediumPath": "medium/uaC4jef9XT-Annamaija Oinas-1280w.webp"
     },
     {
       "id": "SW1hZ2U6SmRnT1JjSHcycw==",
@@ -4033,7 +4137,8 @@
       "active": false,
       "translations": null,
       "filePath": "JdgORcHw2s-Ami Sawaya.jpg",
-      "thumbnailPath": "thumbnails/JdgORcHw2s-Ami Sawaya-480w.webp"
+      "thumbnailPath": "thumbnails/JdgORcHw2s-Ami Sawaya-480w.webp",
+      "mediumPath": "medium/JdgORcHw2s-Ami Sawaya-1280w.webp"
     },
     {
       "id": "SW1hZ2U6ckEwQUZsTllLNw==",
@@ -4050,7 +4155,8 @@
       "active": false,
       "translations": null,
       "filePath": "rA0AFlNYK7-Stefaniya Nadymova.jpg",
-      "thumbnailPath": "thumbnails/rA0AFlNYK7-Stefaniya Nadymova-480w.webp"
+      "thumbnailPath": "thumbnails/rA0AFlNYK7-Stefaniya Nadymova-480w.webp",
+      "mediumPath": "medium/rA0AFlNYK7-Stefaniya Nadymova-1280w.webp"
     },
     {
       "id": "SW1hZ2U6Y2pJUmtHSk4xYQ==",
@@ -4067,7 +4173,8 @@
       "active": false,
       "translations": null,
       "filePath": "cjIRkGJN1a-Svetlana.jpg",
-      "thumbnailPath": "thumbnails/cjIRkGJN1a-Svetlana-480w.webp"
+      "thumbnailPath": "thumbnails/cjIRkGJN1a-Svetlana-480w.webp",
+      "mediumPath": "medium/cjIRkGJN1a-Svetlana-1280w.webp"
     },
     {
       "id": "SW1hZ2U6QlpGeXFUOXVETQ==",
@@ -4084,7 +4191,8 @@
       "active": false,
       "translations": null,
       "filePath": "BZFyqT9uDM-Alexandra.jpg",
-      "thumbnailPath": "thumbnails/BZFyqT9uDM-Alexandra-480w.webp"
+      "thumbnailPath": "thumbnails/BZFyqT9uDM-Alexandra-480w.webp",
+      "mediumPath": "medium/BZFyqT9uDM-Alexandra-1280w.webp"
     },
     {
       "id": "SW1hZ2U6SE5VNERYcXBURQ==",
@@ -4101,7 +4209,8 @@
       "active": false,
       "translations": null,
       "filePath": "HNU4DXqpTE-Hazuki.jpg",
-      "thumbnailPath": "thumbnails/HNU4DXqpTE-Hazuki-480w.webp"
+      "thumbnailPath": "thumbnails/HNU4DXqpTE-Hazuki-480w.webp",
+      "mediumPath": "medium/HNU4DXqpTE-Hazuki-1280w.webp"
     },
     {
       "id": "SW1hZ2U6QmNBUXB6S1Z1Yg==",
@@ -4118,7 +4227,8 @@
       "active": false,
       "translations": null,
       "filePath": "BcAQpzKVub-Joanna Kil.jpg",
-      "thumbnailPath": "thumbnails/BcAQpzKVub-Joanna Kil-480w.webp"
+      "thumbnailPath": "thumbnails/BcAQpzKVub-Joanna Kil-480w.webp",
+      "mediumPath": "medium/BcAQpzKVub-Joanna Kil-1280w.webp"
     },
     {
       "id": "SW1hZ2U6ZDZRMXF4VW9Ccg==",
@@ -4135,7 +4245,8 @@
       "active": false,
       "translations": null,
       "filePath": "d6Q1qxUoBr-Gyda.jpg",
-      "thumbnailPath": "thumbnails/d6Q1qxUoBr-Gyda-480w.webp"
+      "thumbnailPath": "thumbnails/d6Q1qxUoBr-Gyda-480w.webp",
+      "mediumPath": "medium/d6Q1qxUoBr-Gyda-1280w.webp"
     },
     {
       "id": "SW1hZ2U6QklnTVdlRzlDag==",
@@ -4152,7 +4263,8 @@
       "active": false,
       "translations": null,
       "filePath": "BIgMWeG9Cj-Nathalie Armbruster.jpg",
-      "thumbnailPath": "thumbnails/BIgMWeG9Cj-Nathalie Armbruster-480w.webp"
+      "thumbnailPath": "thumbnails/BIgMWeG9Cj-Nathalie Armbruster-480w.webp",
+      "mediumPath": "medium/BIgMWeG9Cj-Nathalie Armbruster-1280w.webp"
     },
     {
       "id": "SW1hZ2U6Nm9WUXZxZWhFNA==",
@@ -4169,7 +4281,8 @@
       "active": false,
       "translations": null,
       "filePath": "6oVQvqehE4-Tess Arnone.jpg",
-      "thumbnailPath": "thumbnails/6oVQvqehE4-Tess Arnone-480w.webp"
+      "thumbnailPath": "thumbnails/6oVQvqehE4-Tess Arnone-480w.webp",
+      "mediumPath": "medium/6oVQvqehE4-Tess Arnone-1280w.webp"
     },
     {
       "id": "SW1hZ2U6bjUzQ0lrUFcxNA==",
@@ -4186,7 +4299,8 @@
       "active": false,
       "translations": null,
       "filePath": "n53CIkPW14-Sana Azegami.jpg",
-      "thumbnailPath": "thumbnails/n53CIkPW14-Sana Azegami-480w.webp"
+      "thumbnailPath": "thumbnails/n53CIkPW14-Sana Azegami-480w.webp",
+      "mediumPath": "medium/n53CIkPW14-Sana Azegami-1280w.webp"
     },
     {
       "id": "SW1hZ2U6UXR3WEtqRWR6VA==",
@@ -4203,7 +4317,8 @@
       "active": false,
       "translations": null,
       "filePath": "QtwXKjEdzT-Alexa Brabec.jpg",
-      "thumbnailPath": "thumbnails/QtwXKjEdzT-Alexa Brabec-480w.webp"
+      "thumbnailPath": "thumbnails/QtwXKjEdzT-Alexa Brabec-480w.webp",
+      "mediumPath": "medium/QtwXKjEdzT-Alexa Brabec-1280w.webp"
     },
     {
       "id": "SW1hZ2U6U25Ga1pTNmV3Yg==",
@@ -4220,7 +4335,8 @@
       "active": false,
       "translations": null,
       "filePath": "SnFkZS6ewb-Lena Brocard.jpg",
-      "thumbnailPath": "thumbnails/SnFkZS6ewb-Lena Brocard-480w.webp"
+      "thumbnailPath": "thumbnails/SnFkZS6ewb-Lena Brocard-480w.webp",
+      "mediumPath": "medium/SnFkZS6ewb-Lena Brocard-1280w.webp"
     },
     {
       "id": "SW1hZ2U6dTJwQ0V4NlZYMQ==",
@@ -4237,7 +4353,8 @@
       "active": false,
       "translations": null,
       "filePath": "u2pCEx6VX1-Magdalena Burger.jpg",
-      "thumbnailPath": "thumbnails/u2pCEx6VX1-Magdalena Burger-480w.webp"
+      "thumbnailPath": "thumbnails/u2pCEx6VX1-Magdalena Burger-480w.webp",
+      "mediumPath": "medium/u2pCEx6VX1-Magdalena Burger-1280w.webp"
     },
     {
       "id": "SW1hZ2U6TlNMdGU5dE42bg==",
@@ -4254,7 +4371,8 @@
       "active": false,
       "translations": null,
       "filePath": "NSLte9tN6n-Daniela Dejori.jpg",
-      "thumbnailPath": "thumbnails/NSLte9tN6n-Daniela Dejori-480w.webp"
+      "thumbnailPath": "thumbnails/NSLte9tN6n-Daniela Dejori-480w.webp",
+      "mediumPath": "medium/NSLte9tN6n-Daniela Dejori-1280w.webp"
     },
     {
       "id": "SW1hZ2U6MWM2ZElJYVM2Yg==",
@@ -4271,7 +4389,8 @@
       "active": false,
       "translations": null,
       "filePath": "1c6dIIaS6b-Veronica Gianmoena.jpg",
-      "thumbnailPath": "thumbnails/1c6dIIaS6b-Veronica Gianmoena-480w.webp"
+      "thumbnailPath": "thumbnails/1c6dIIaS6b-Veronica Gianmoena-480w.webp",
+      "mediumPath": "medium/1c6dIIaS6b-Veronica Gianmoena-1280w.webp"
     },
     {
       "id": "SW1hZ2U6OFdnZDNFbXBtcQ==",
@@ -4288,7 +4407,8 @@
       "active": false,
       "translations": null,
       "filePath": "8Wgd3Empmq-Cindy Haasch.jpg",
-      "thumbnailPath": "thumbnails/8Wgd3Empmq-Cindy Haasch-480w.webp"
+      "thumbnailPath": "thumbnails/8Wgd3Empmq-Cindy Haasch-480w.webp",
+      "mediumPath": "medium/8Wgd3Empmq-Cindy Haasch-1280w.webp"
     },
     {
       "id": "SW1hZ2U6Rkw5Y3hRdTUxNg==",
@@ -4305,7 +4425,8 @@
       "active": false,
       "translations": null,
       "filePath": "FL9cxQu516-Ida Marie Hagen.jpg",
-      "thumbnailPath": "thumbnails/FL9cxQu516-Ida Marie Hagen-480w.webp"
+      "thumbnailPath": "thumbnails/FL9cxQu516-Ida Marie Hagen-480w.webp",
+      "mediumPath": "medium/FL9cxQu516-Ida Marie Hagen-1280w.webp"
     },
     {
       "id": "SW1hZ2U6b2Q3SW9ick1hTw==",
@@ -4322,7 +4443,8 @@
       "active": false,
       "translations": null,
       "filePath": "od7IobrMaO-Mille Marie Hagen.jpg",
-      "thumbnailPath": "thumbnails/od7IobrMaO-Mille Marie Hagen-480w.webp"
+      "thumbnailPath": "thumbnails/od7IobrMaO-Mille Marie Hagen-480w.webp",
+      "mediumPath": "medium/od7IobrMaO-Mille Marie Hagen-1280w.webp"
     },
     {
       "id": "SW1hZ2U6NDRrdzFDaERJUA==",
@@ -4339,7 +4461,8 @@
       "active": false,
       "translations": null,
       "filePath": "44kw1ChDIP-Lisa.jpg",
-      "thumbnailPath": "thumbnails/44kw1ChDIP-Lisa-480w.webp"
+      "thumbnailPath": "thumbnails/44kw1ChDIP-Lisa-480w.webp",
+      "mediumPath": "medium/44kw1ChDIP-Lisa-1280w.webp"
     },
     {
       "id": "SW1hZ2U6R2M1aUJDYmp1Vg==",
@@ -4356,7 +4479,8 @@
       "active": false,
       "translations": null,
       "filePath": "Gc5iBCbjuV-Jolana Hradilova.jpg",
-      "thumbnailPath": "thumbnails/Gc5iBCbjuV-Jolana Hradilova-480w.webp"
+      "thumbnailPath": "thumbnails/Gc5iBCbjuV-Jolana Hradilova-480w.webp",
+      "mediumPath": "medium/Gc5iBCbjuV-Jolana Hradilova-1280w.webp"
     },
     {
       "id": "SW1hZ2U6UDg0WjBvUHcxYw==",
@@ -4373,7 +4497,8 @@
       "active": false,
       "translations": null,
       "filePath": "P84Z0oPw1c-Eva Hubinger.jpg",
-      "thumbnailPath": "thumbnails/P84Z0oPw1c-Eva Hubinger-480w.webp"
+      "thumbnailPath": "thumbnails/P84Z0oPw1c-Eva Hubinger-480w.webp",
+      "mediumPath": "medium/P84Z0oPw1c-Eva Hubinger-1280w.webp"
     },
     {
       "id": "SW1hZ2U6d3ptck1qQUVnMA==",
@@ -4390,7 +4515,8 @@
       "active": false,
       "translations": null,
       "filePath": "wzmrMjAEg0-Haruka Kasai.jpg",
-      "thumbnailPath": "thumbnails/wzmrMjAEg0-Haruka Kasai-480w.webp"
+      "thumbnailPath": "thumbnails/wzmrMjAEg0-Haruka Kasai-480w.webp",
+      "mediumPath": "medium/wzmrMjAEg0-Haruka Kasai-1280w.webp"
     },
     {
       "id": "SW1hZ2U6TFh0blB6cXdKaQ==",
@@ -4409,7 +4535,8 @@
       "active": false,
       "translations": null,
       "filePath": "LXtnPzqwJi-Yuna Kasai.jpg",
-      "thumbnailPath": "thumbnails/LXtnPzqwJi-Yuna Kasai-480w.webp"
+      "thumbnailPath": "thumbnails/LXtnPzqwJi-Yuna Kasai-480w.webp",
+      "mediumPath": "medium/LXtnPzqwJi-Yuna Kasai-1280w.webp"
     },
     {
       "id": "SW1hZ2U6MXVzamYyY0lMQQ==",
@@ -4428,7 +4555,8 @@
       "active": false,
       "translations": null,
       "filePath": "1usjf2cILA-Tereza.jpg",
-      "thumbnailPath": "thumbnails/1usjf2cILA-Tereza-480w.webp"
+      "thumbnailPath": "thumbnails/1usjf2cILA-Tereza-480w.webp",
+      "mediumPath": "medium/1usjf2cILA-Tereza-1280w.webp"
     },
     {
       "id": "SW1hZ2U6QUlQTWZUREsydA==",
@@ -4445,7 +4573,8 @@
       "active": false,
       "translations": null,
       "filePath": "AIPMfTDK2t-Minja Korhonen.jpg",
-      "thumbnailPath": "thumbnails/AIPMfTDK2t-Minja Korhonen-480w.webp"
+      "thumbnailPath": "thumbnails/AIPMfTDK2t-Minja Korhonen-480w.webp",
+      "mediumPath": "medium/AIPMfTDK2t-Minja Korhonen-1280w.webp"
     },
     {
       "id": "SW1hZ2U6dmh1b2trc3daSg==",
@@ -4462,7 +4591,8 @@
       "active": false,
       "translations": null,
       "filePath": "vhuokkswZJ-Alva.jpg",
-      "thumbnailPath": "thumbnails/vhuokkswZJ-Alva-480w.webp"
+      "thumbnailPath": "thumbnails/vhuokkswZJ-Alva-480w.webp",
+      "mediumPath": "medium/vhuokkswZJ-Alva-1280w.webp"
     },
     {
       "id": "SW1hZ2U6dEllQWxOdDFQUw==",
@@ -4479,7 +4609,8 @@
       "active": false,
       "translations": null,
       "filePath": "tIeAlNt1PS-Greta Pinzani.jpg",
-      "thumbnailPath": "thumbnails/tIeAlNt1PS-Greta Pinzani-480w.webp"
+      "thumbnailPath": "thumbnails/tIeAlNt1PS-Greta Pinzani-480w.webp",
+      "mediumPath": "medium/tIeAlNt1PS-Greta Pinzani-1280w.webp"
     },
     {
       "id": "SW1hZ2U6YVJESW5NcTQ0RA==",
@@ -4496,7 +4627,8 @@
       "active": false,
       "translations": null,
       "filePath": "aRDInMq44D-Anna.jpg",
-      "thumbnailPath": "thumbnails/aRDInMq44D-Anna-480w.webp"
+      "thumbnailPath": "thumbnails/aRDInMq44D-Anna-480w.webp",
+      "mediumPath": "medium/aRDInMq44D-Anna-1280w.webp"
     },
     {
       "id": "SW1hZ2U6cmV5eTZQU3oyQQ==",
@@ -4513,7 +4645,8 @@
       "active": false,
       "translations": null,
       "filePath": "reyy6PSz2A-Teja Pavec.jpg",
-      "thumbnailPath": "thumbnails/reyy6PSz2A-Teja Pavec-480w.webp"
+      "thumbnailPath": "thumbnails/reyy6PSz2A-Teja Pavec-480w.webp",
+      "mediumPath": "medium/reyy6PSz2A-Teja Pavec-1280w.webp"
     },
     {
       "id": "SW1hZ2U6bTdOajNZRnA5dg==",
@@ -4530,7 +4663,8 @@
       "active": false,
       "translations": null,
       "filePath": "m7Nj3YFp9v-Ingrid Laate.jpg",
-      "thumbnailPath": "thumbnails/m7Nj3YFp9v-Ingrid Laate-480w.webp"
+      "thumbnailPath": "thumbnails/m7Nj3YFp9v-Ingrid Laate-480w.webp",
+      "mediumPath": "medium/m7Nj3YFp9v-Ingrid Laate-1280w.webp"
     },
     {
       "id": "SW1hZ2U6VTYyTVZ0QVJ6UA==",
@@ -4547,7 +4681,8 @@
       "active": false,
       "translations": null,
       "filePath": "U62MVtARzP-Kjersti Kraesli.jpg",
-      "thumbnailPath": "thumbnails/U62MVtARzP-Kjersti Kraesli-480w.webp"
+      "thumbnailPath": "thumbnails/U62MVtARzP-Kjersti Kraesli-480w.webp",
+      "mediumPath": "medium/U62MVtARzP-Kjersti Kraesli-1280w.webp"
     },
     {
       "id": "SW1hZ2U6Uk5VRkZxVmxETg==",
@@ -4564,7 +4699,8 @@
       "active": false,
       "translations": null,
       "filePath": "RNUFFqVlDN-Heta Hirvonen.jpg",
-      "thumbnailPath": "thumbnails/RNUFFqVlDN-Heta Hirvonen-480w.webp"
+      "thumbnailPath": "thumbnails/RNUFFqVlDN-Heta Hirvonen-480w.webp",
+      "mediumPath": "medium/RNUFFqVlDN-Heta Hirvonen-1280w.webp"
     },
     {
       "id": "SW1hZ2U6TGxyUGdjancyTQ==",
@@ -4581,7 +4717,8 @@
       "active": false,
       "translations": null,
       "filePath": "LlrPgcjw2M-Ronja Loh.jpg",
-      "thumbnailPath": "thumbnails/LlrPgcjw2M-Ronja Loh-480w.webp"
+      "thumbnailPath": "thumbnails/LlrPgcjw2M-Ronja Loh-480w.webp",
+      "mediumPath": "medium/LlrPgcjw2M-Ronja Loh-1280w.webp"
     },
     {
       "id": "SW1hZ2U6R2tFNlZMRzN6cQ==",
@@ -4598,7 +4735,8 @@
       "active": false,
       "translations": null,
       "filePath": "GkE6VLG3zq-Clara Mentil.jpg",
-      "thumbnailPath": "thumbnails/GkE6VLG3zq-Clara Mentil-480w.webp"
+      "thumbnailPath": "thumbnails/GkE6VLG3zq-Clara Mentil-480w.webp",
+      "mediumPath": "medium/GkE6VLG3zq-Clara Mentil-1280w.webp"
     },
     {
       "id": "SW1hZ2U6Q29TelIxdGdBUQ==",
@@ -4615,7 +4753,8 @@
       "active": false,
       "translations": null,
       "filePath": "CoSzR1tgAQ-Svenja.jpg",
-      "thumbnailPath": "thumbnails/CoSzR1tgAQ-Svenja-480w.webp"
+      "thumbnailPath": "thumbnails/CoSzR1tgAQ-Svenja-480w.webp",
+      "mediumPath": "medium/CoSzR1tgAQ-Svenja-1280w.webp"
     },
     {
       "id": "SW1hZ2U6WkFnRzRERTVKYQ==",
@@ -4632,7 +4771,8 @@
       "active": false,
       "translations": null,
       "filePath": "ZAgG4DE5Ja-News_05.jpg",
-      "thumbnailPath": "thumbnails/ZAgG4DE5Ja-News_05-480w.webp"
+      "thumbnailPath": "thumbnails/ZAgG4DE5Ja-News_05-480w.webp",
+      "mediumPath": "medium/ZAgG4DE5Ja-News_05-1280w.webp"
     },
     {
       "id": "SW1hZ2U6TXB6SmsyVUdnYQ==",
@@ -4649,7 +4789,8 @@
       "active": false,
       "translations": null,
       "filePath": "MpzJk2UGga-News_04.jpg",
-      "thumbnailPath": "thumbnails/MpzJk2UGga-News_04-480w.webp"
+      "thumbnailPath": "thumbnails/MpzJk2UGga-News_04-480w.webp",
+      "mediumPath": "medium/MpzJk2UGga-News_04-1280w.webp"
     },
     {
       "id": "SW1hZ2U6Rnh3QUNpWnBGNw==",
@@ -4666,7 +4807,8 @@
       "active": false,
       "translations": null,
       "filePath": "FxwACiZpF7-New_03.jpg",
-      "thumbnailPath": "thumbnails/FxwACiZpF7-New_03-480w.webp"
+      "thumbnailPath": "thumbnails/FxwACiZpF7-New_03-480w.webp",
+      "mediumPath": "medium/FxwACiZpF7-New_03-1280w.webp"
     },
     {
       "id": "SW1hZ2U6RkpkRGtWOHEyQg==",
@@ -4685,7 +4827,8 @@
       "active": false,
       "translations": null,
       "filePath": "FJdDkV8q2B-News_02.jpg",
-      "thumbnailPath": "thumbnails/FJdDkV8q2B-News_02-480w.webp"
+      "thumbnailPath": "thumbnails/FJdDkV8q2B-News_02-480w.webp",
+      "mediumPath": "medium/FJdDkV8q2B-News_02-1280w.webp"
     },
     {
       "id": "SW1hZ2U6WjNxNXNVQTRGUQ==",
@@ -4704,7 +4847,8 @@
       "active": false,
       "translations": null,
       "filePath": "Z3q5sUA4FQ-News_01.jpg",
-      "thumbnailPath": "thumbnails/Z3q5sUA4FQ-News_01-480w.webp"
+      "thumbnailPath": "thumbnails/Z3q5sUA4FQ-News_01-480w.webp",
+      "mediumPath": "medium/Z3q5sUA4FQ-News_01-1280w.webp"
     },
     {
       "id": "SW1hZ2U6SW1xUlpPeFZ6RQ==",
@@ -4721,7 +4865,8 @@
       "active": false,
       "translations": null,
       "filePath": "ImqRZOxVzE-Bild 7.jpg",
-      "thumbnailPath": "thumbnails/ImqRZOxVzE-Bild 7-480w.webp"
+      "thumbnailPath": "thumbnails/ImqRZOxVzE-Bild 7-480w.webp",
+      "mediumPath": "medium/ImqRZOxVzE-Bild 7-1280w.webp"
     },
     {
       "id": "SW1hZ2U6N204T2tYUWxqZA==",
@@ -4738,7 +4883,8 @@
       "active": false,
       "translations": null,
       "filePath": "7m8OkXQljd-Bild 6.jpg",
-      "thumbnailPath": "thumbnails/7m8OkXQljd-Bild 6-480w.webp"
+      "thumbnailPath": "thumbnails/7m8OkXQljd-Bild 6-480w.webp",
+      "mediumPath": "medium/7m8OkXQljd-Bild 6-1280w.webp"
     },
     {
       "id": "SW1hZ2U6OHBkTnJkazRrVA==",
@@ -4755,7 +4901,8 @@
       "active": false,
       "translations": null,
       "filePath": "8pdNrdk4kT-Bild 8.jpg",
-      "thumbnailPath": "thumbnails/8pdNrdk4kT-Bild 8-480w.webp"
+      "thumbnailPath": "thumbnails/8pdNrdk4kT-Bild 8-480w.webp",
+      "mediumPath": "medium/8pdNrdk4kT-Bild 8-1280w.webp"
     },
     {
       "id": "SW1hZ2U6d0g3YkVZazdscw==",
@@ -4772,7 +4919,8 @@
       "active": false,
       "translations": null,
       "filePath": "wH7bEYk7ls-Bild 5.jpg",
-      "thumbnailPath": "thumbnails/wH7bEYk7ls-Bild 5-480w.webp"
+      "thumbnailPath": "thumbnails/wH7bEYk7ls-Bild 5-480w.webp",
+      "mediumPath": "medium/wH7bEYk7ls-Bild 5-1280w.webp"
     },
     {
       "id": "SW1hZ2U6NHlyR2ZSWWJRTw==",
@@ -4789,7 +4937,8 @@
       "active": false,
       "translations": null,
       "filePath": "4yrGfRYbQO-Bild 4.jpg",
-      "thumbnailPath": "thumbnails/4yrGfRYbQO-Bild 4-480w.webp"
+      "thumbnailPath": "thumbnails/4yrGfRYbQO-Bild 4-480w.webp",
+      "mediumPath": "medium/4yrGfRYbQO-Bild 4-1280w.webp"
     },
     {
       "id": "SW1hZ2U6NlREZkdja1E3WQ==",
@@ -4806,7 +4955,8 @@
       "active": false,
       "translations": null,
       "filePath": "6TDfGckQ7Y-Bild 3.jpg",
-      "thumbnailPath": "thumbnails/6TDfGckQ7Y-Bild 3-480w.webp"
+      "thumbnailPath": "thumbnails/6TDfGckQ7Y-Bild 3-480w.webp",
+      "mediumPath": "medium/6TDfGckQ7Y-Bild 3-1280w.webp"
     },
     {
       "id": "SW1hZ2U6MnAwSTZyQmJ6RQ==",
@@ -4823,7 +4973,8 @@
       "active": false,
       "translations": null,
       "filePath": "2p0I6rBbzE-Bild 2.jpg",
-      "thumbnailPath": "thumbnails/2p0I6rBbzE-Bild 2-480w.webp"
+      "thumbnailPath": "thumbnails/2p0I6rBbzE-Bild 2-480w.webp",
+      "mediumPath": "medium/2p0I6rBbzE-Bild 2-1280w.webp"
     },
     {
       "id": "SW1hZ2U6NTM3RWZWcEVNag==",
@@ -4840,7 +4991,8 @@
       "active": false,
       "translations": null,
       "filePath": "537EfVpEMj-Bild 1.JPG",
-      "thumbnailPath": "thumbnails/537EfVpEMj-Bild 1-480w.webp"
+      "thumbnailPath": "thumbnails/537EfVpEMj-Bild 1-480w.webp",
+      "mediumPath": "medium/537EfVpEMj-Bild 1-1280w.webp"
     }
   ]
 }

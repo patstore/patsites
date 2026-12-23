@@ -123,6 +123,7 @@ export const imageSchema = z.looseObject({
   active: z.boolean().nullable().optional(),
   filePath: z.string().optional(),
   thumbnailPath: z.string().optional(),
+  mediumPath: z.string().optional(),
 });
 
 export const applicationSchemas = {

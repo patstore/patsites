@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useRef } from "react";
+import { useMemo, useRef } from "react";
 import { ArrowRight } from "lucide-react";
-import { Field, Section, useLocalization, useOptionalScroll } from "@repo/core";
+import { Field, Section, useLocalization } from "@repo/core";
 import { useNavigate } from "@tanstack/react-router";
 import { toLocalizedHref } from "@provider";
 import type { ImageRecord } from "@types";
-import { imageSrc } from "@ui";
+import { cardImage, useScrollLanes } from "@ui";
 import styles from "./HomeGallery.module.scss";
 
 export type HomeGalleryProps = {
@@ -14,6 +14,7 @@ export type HomeGalleryProps = {
 type LaneSource = {
 	id: string;
 	src: string;
+	srcSet?: string;
 	alt: string;
 };
 
@@ -22,15 +23,13 @@ type LaneItem = LaneSource & {
 };
 
 const LANE_COPIES = 4;
-const TRAVEL_RATIO = 0.06;
-
 function toSources(images: ImageRecord[]): LaneSource[] {
 	return images.flatMap((image) => {
-		const src = imageSrc(image);
+		const { src, srcSet } = cardImage(image);
 		if (!src) {
 			return [];
 		}
-		return [{ id: image.objectId, src, alt: image.title ?? "" }];
+		return [{ id: image.objectId, src, srcSet, alt: image.title ?? "" }];
 	});
 }
 
@@ -50,6 +49,7 @@ function repeatItems(
 				key: `${prefix}-${copy}-${index}-${source.id}`,
 				id: source.id,
 				src: source.src,
+				srcSet: source.srcSet,
 				alt: source.alt
 			});
 		}
@@ -77,35 +77,9 @@ function splitLanes(gallery: ImageRecord[]): {
 	};
 }
 
-function clamp(value: number, min: number, max: number): number {
-	return Math.min(max, Math.max(min, value));
-}
-
-function sectionProgress(el: HTMLElement): number {
-	const rect = el.getBoundingClientRect();
-	const viewportHeight = window.innerHeight;
-	const distance = viewportHeight + rect.height;
-	if (distance === 0) {
-		return 0;
-	}
-	return clamp((viewportHeight - rect.top) / distance, 0, 1);
-}
-
-function laneTranslate(
-	lane: HTMLElement,
-	progress: number,
-	direction: 1 | -1
-): string {
-	const overflow = Math.max(0, lane.scrollWidth - window.innerWidth);
-	const start = -overflow * 0.35;
-	const travel = overflow * TRAVEL_RATIO;
-	return `translate3d(${start + direction * progress * travel}px, 0, 0)`;
-}
-
 export function HomeGallery({ gallery }: HomeGalleryProps) {
 	const navigate = useNavigate();
 	const { language } = useLocalization();
-	const scroll = useOptionalScroll();
 	const galleryHref = toLocalizedHref("/gallery", language);
 	const openImage = (id: string) => {
 		void navigate({
@@ -124,50 +98,14 @@ export function HomeGallery({ gallery }: HomeGalleryProps) {
 	const lane1Ref = useRef<HTMLDivElement | null>(null);
 	const lane2Ref = useRef<HTMLDivElement | null>(null);
 
-	useEffect(() => {
-		const section = sectionRef.current;
-		const firstLane = lane1Ref.current;
-		const secondLane = lane2Ref.current;
-		if (!section || !firstLane || !secondLane) {
-			return;
-		}
-
-		const motionQuery = window.matchMedia(
-			"(prefers-reduced-motion: reduce)"
-		);
-
-		const apply = () => {
-			const progress = motionQuery.matches
-				? 0.5
-				: sectionProgress(section);
-			firstLane.style.transform = laneTranslate(firstLane, progress, 1);
-			secondLane.style.transform = laneTranslate(
-				secondLane,
-				progress,
-				-1
-			);
-		};
-
-		apply();
-		const unsubscribe = scroll
-			? scroll.subscribe(apply)
-			: () => window.removeEventListener("scroll", apply);
-		if (!scroll) {
-			window.addEventListener("scroll", apply, { passive: true });
-		}
-		window.addEventListener("resize", apply);
-		const observer = new ResizeObserver(apply);
-		observer.observe(firstLane);
-		observer.observe(secondLane);
-		motionQuery.addEventListener("change", apply);
-
-		return () => {
-			unsubscribe();
-			window.removeEventListener("resize", apply);
-			observer.disconnect();
-			motionQuery.removeEventListener("change", apply);
-		};
-	}, [lane1, lane2, scroll]);
+	useScrollLanes({
+		sectionRef,
+		lanes: [
+			{ ref: lane1Ref, direction: 1 },
+			{ ref: lane2Ref, direction: -1 }
+		],
+		itemsKey: galleryArray.map((image) => image.objectId).join("|")
+	});
 
 	return (
 		<Section id="home-gallery">
@@ -203,9 +141,13 @@ export function HomeGallery({ gallery }: HomeGalleryProps) {
 							>
 								<img
 									className={styles.lane_image}
+									sizes="400px"
+									srcSet={item.srcSet}
 									src={item.src}
 									alt={item.alt}
 									draggable={false}
+									loading="lazy"
+									decoding="async"
 								/>
 							</button>
 						))}
@@ -220,9 +162,13 @@ export function HomeGallery({ gallery }: HomeGalleryProps) {
 							>
 								<img
 									className={styles.lane_image}
+									sizes="400px"
+									srcSet={item.srcSet}
 									src={item.src}
 									alt={item.alt}
 									draggable={false}
+									loading="lazy"
+									decoding="async"
 								/>
 							</button>
 						))}

@@ -1,7 +1,7 @@
 import type { ImageRecord } from "@types";
 import styles from "../Gallery.module.scss";
 import { useGalleryStore } from "../hooks/useGalleryStore";
-import { imageSrc } from "../../image-src";
+import { cardImage } from "../../image-src";
 
 export function GalleryImage({
 	image,
@@ -14,7 +14,7 @@ export function GalleryImage({
 }) {
 	const setActiveImage = useGalleryStore((state) => state.setActiveImage);
 	const activeImage = useGalleryStore((state) => state.activeImage);
-	const src = imageSrc(image);
+	const { src, srcSet } = cardImage(image);
 
 	return (
 		<button
@@ -37,9 +37,12 @@ export function GalleryImage({
 		>
 			{src ? (
 				<img
+					sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw"
+					srcSet={srcSet}
 					src={src}
 					alt={image.title ?? ""}
 					draggable={false}
+					loading="lazy"
 					decoding="async"
 				/>
 			) : null}

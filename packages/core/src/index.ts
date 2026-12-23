@@ -25,6 +25,7 @@ export {
 	Section,
 	canonicalPagePath,
 	findValueForKey,
+	isDirectMediaSrc,
 	isRoutablePath,
 	isSamePagePath,
 	languageFromPath,
@@ -51,9 +52,13 @@ export {
 	type SmoothScrollProps
 } from "./scroll/index.ts";
 export {
+	PAGE_TRANSITIONING_ATTR,
 	PageTransition,
 	TransitionElement,
+	departWithElement,
 	matchRouteTransition,
+	type DepartureOptions,
+	type DepartureRect,
 	type ExitOverlay,
 	type PageTransitionProps,
 	type RouteTransition,

@@ -315,14 +315,16 @@ export function describeModule(module: PatStoreModule): FieldDescription[] {
 	}
 
 	if (module.connected_class === "Image") {
-		push({
-			id: "thumbnailPath",
-			required: false,
-			tsType: "string",
-			zodExpr: "z.string().optional()",
-			zodType: z.string().optional(),
-			selection: ""
-		});
+		for (const id of ["thumbnailPath", "mediumPath"]) {
+			push({
+				id,
+				required: false,
+				tsType: "string",
+				zodExpr: "z.string().optional()",
+				zodType: z.string().optional(),
+				selection: ""
+			});
+		}
 	}
 
 	return fields;

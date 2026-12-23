@@ -1,0 +1,237 @@
+.site_header {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 10;
+	height: 100vh;
+	width: 48px;
+	background: transparent;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	.inner {
+		position: relative;
+		z-index: 7;
+		border-right: 1px solid var(--border);
+		width: 100%;
+		height: calc(100% - 24px);
+		margin: auto 0;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-md);
+		background: var(--white);
+	}
+	.logo {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-sm);
+		text-decoration: none;
+		font-weight: 700;
+		letter-spacing: -0.02em;
+	}
+	.menu {
+		display: inline-block;
+		transform: rotate(-90deg);
+		background: transparent;
+		text-transform: uppercase;
+		border: none;
+		font-size: 12px;
+		font-weight: 600;
+	}
+	.flyout_overlay {
+		position: fixed;
+		top: 0;
+		left: 0;
+		z-index: 5;
+		width: 100%;
+		height: 100%;
+		will-change: background;
+		transition: background 3.35s ease;
+		background: rgba(0, 0, 0, 0.2);
+		&[aria-hidden="true"] {
+			display: none;
+		}
+	}
+	.flyout {
+		position: fixed;
+		top: 0;
+		left: 0;
+		z-index: 6;
+		box-sizing: border-box;
+		width: 360px;
+		height: 100vh;
+		padding: 12px var(--space-lg) 12px calc(48px + var(--space-lg));
+		overflow-y: auto;
+		background: var(--bg-elevated);
+		border-right: 1px solid var(--border);
+		box-shadow: var(--shadow);
+		transform: translateX(-100%);
+		visibility: hidden;
+		pointer-events: none;
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		justify-content: space-between;
+		transition:
+			transform 0.35s ease,
+			visibility 0s linear 0.35s;
+
+		&.is-open {
+			transform: translateX(0);
+			visibility: visible;
+			pointer-events: auto;
+			transition:
+				transform 0.35s ease,
+				visibility 0s linear 0s;
+		}
+
+		.header {
+			flex: 0.33;
+		}
+		.nav_list {
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			justify-content: center;
+			gap: var(--space-xs);
+			margin: 0;
+			padding: 0;
+			list-style: none;
+			flex: 0.33;
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			transition: none;
+
+			&.is-open {
+				transition: none;
+			}
+		}
+	}
+
+	.footer {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		justify-content: flex-end;
+		gap: 0;
+		width: 100%;
+		flex: 0.33;
+		.footer_follow {
+			display: flex;
+			flex-direction: row;
+			align-items: center;
+			justify-content: space-between;
+			gap: var(--space-xs);
+			margin: 0;
+			padding: 12px 0;
+			border-top: 1px solid var(--border);
+			.icons {
+				display: flex;
+				flex-direction: row;
+				align-items: center;
+				justify-content: center;
+				gap: var(--space-md);
+			}
+			.icon {
+				width: 15px;
+				height: 15px;
+				cursor: pointer;
+				svg {
+					width: 15px;
+					height: 15px;
+				}
+			}
+		}
+		.footer_links {
+			display: flex;
+			flex-direction: row;
+			align-items: center;
+			justify-content: space-between;
+			gap: var(--space-xs);
+			margin: 0;
+			padding: 12px 0;
+			border-top: 1px solid var(--border);
+			.footer_link {
+				text-decoration: none !important;
+				color: var(--dark) !important;
+				font-size: var(--text-sm);
+				font-weight: 500;
+				text-transform: uppercase;
+				letter-spacing: -0.2px;
+			}
+		}
+	}
+	.nav_link {
+		position: relative;
+		display: inline-block;
+		font-size: 15px;
+		font-weight: 400;
+		text-decoration: none;
+		text-transform: uppercase;
+		letter-spacing: -0.2px;
+		margin: 0 -0.25rem;
+		padding: 0 0.25rem;
+
+		span {
+			position: relative;
+			z-index: 1;
+			color: #fff;
+			mix-blend-mode: difference;
+		}
+
+		// &:before {
+		// 	content: '';
+		// 	position: absolute;
+		// 	top: 0;
+		// 	left: 0;
+		// 	height: 100%;
+		// 	width: 0;
+		// 	background: var(--dark);
+		// 	z-index: -1;
+		// 	transition: width 0.3s ease-in-out;
+		// }
+
+		// &:hover,
+		// &.is-active {
+		// 	&:before {
+		// 		width: 100%;
+		// 	}
+		// }
+	}
+	.actions {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-sm);
+	}
+}
+
+.language_toggle {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.language_toggle_button {
+	min-width: 2.25rem;
+	padding: 0.45rem 0.65rem;
+	border: 0;
+	background: transparent;
+	color: var(--text-muted);
+	font: inherit;
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	cursor: pointer;
+	transition: border 0.15s ease;
+
+	&:hover {
+		border-bottom: 1px solid var(--border);
+	}
+
+	&.is-active {
+		border-bottom: 1px solid var(--border);
+	}
+}

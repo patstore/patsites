@@ -1,0 +1,1059 @@
+{
+  "_meta": {
+    "generatedAt": "2026-12-22T08:37:29.845Z",
+    "projectId": "iGN7zfnk9R",
+    "moduleCount": 4,
+    "states": null,
+    "recordScope": "project",
+    "translations": true
+  },
+  "_modules": [
+    {
+      "objectId": "NtLm2CRT2i",
+      "name": "Webseite",
+      "connected_class": "Webpage",
+      "fields": [
+        {
+          "id": "path",
+          "label": "path",
+          "required": false,
+          "type": "string",
+          "active": true,
+          "position": 0
+        },
+        {
+          "id": "title",
+          "label": "title",
+          "required": false,
+          "type": "string",
+          "active": true,
+          "position": 1
+        },
+        {
+          "id": "description",
+          "label": "description",
+          "required": false,
+          "type": "string",
+          "active": true,
+          "position": 2
+        }
+      ],
+      "data_fields": [],
+      "categories": []
+    },
+    {
+      "objectId": "ezoyvqq3iC",
+      "name": "Kategorien",
+      "connected_class": "Category",
+      "fields": [
+        {
+          "id": "title",
+          "label": "Titel",
+          "required": false,
+          "type": "edit_string",
+          "active": true,
+          "position": 1,
+          "default": false,
+          "hidden": false
+        },
+        {
+          "id": "createdAt",
+          "label": "Erstellt am",
+          "required": false,
+          "type": "date",
+          "active": false,
+          "position": 2,
+          "default": false,
+          "hidden": false
+        },
+        {
+          "id": "updatedAt",
+          "label": "Aktualisiert am",
+          "required": false,
+          "type": "date",
+          "active": false,
+          "position": 2,
+          "default": false,
+          "hidden": false
+        },
+        {
+          "id": "description",
+          "label": "Beschreibung",
+          "required": false,
+          "type": "edit_textfield",
+          "active": false,
+          "position": 2,
+          "default": false,
+          "hidden": false
+        },
+        {
+          "id": "text",
+          "label": "Text",
+          "required": false,
+          "type": "texteditor",
+          "active": false,
+          "position": 3,
+          "default": false,
+          "hidden": false
+        },
+        {
+          "id": "image",
+          "label": "Bild",
+          "required": false,
+          "type": "edit_image",
+          "active": false,
+          "position": 4,
+          "default": false,
+          "hidden": false
+        },
+        {
+          "id": "state",
+          "label": "Status",
+          "required": false,
+          "type": "edit_state",
+          "active": false,
+          "position": 5,
+          "default": false,
+          "hidden": false
+        },
+        {
+          "id": "gallery",
+          "label": "Galerie",
+          "required": false,
+          "type": "gallery",
+          "active": false,
+          "position": 6,
+          "default": false,
+          "hidden": false
+        },
+        {
+          "id": "color",
+          "label": "Farbe",
+          "required": false,
+          "type": "edit_color",
+          "active": false,
+          "position": 9,
+          "default": false,
+          "hidden": false
+        },
+        {
+          "id": "active",
+          "label": "Aktiv",
+          "required": false,
+          "type": "boolean",
+          "active": false,
+          "position": 10,
+          "default": false,
+          "hidden": false
+        },
+        {
+          "id": "file",
+          "type": "file",
+          "label": "Datei",
+          "required": false,
+          "active": false,
+          "position": 12,
+          "default": false,
+          "hidden": false
+        },
+        {
+          "id": "date",
+          "label": "Datum",
+          "required": false,
+          "type": "date_picker",
+          "active": false,
+          "position": 13,
+          "default": false,
+          "hidden": false
+        },
+        {
+          "id": "dates",
+          "label": "Termine",
+          "required": false,
+          "type": "edit_dates",
+          "active": false,
+          "position": 14,
+          "default": false,
+          "hidden": false
+        },
+        {
+          "id": "times",
+          "label": "Zeiten",
+          "required": false,
+          "type": "edit_times",
+          "active": false,
+          "position": 15,
+          "default": false,
+          "hidden": false
+        },
+        {
+          "id": "link",
+          "label": "Link",
+          "required": false,
+          "type": "edit_string",
+          "active": false,
+          "position": 16,
+          "default": false,
+          "hidden": false
+        },
+        {
+          "id": "documents",
+          "label": "Dokumente",
+          "required": false,
+          "type": "files",
+          "active": false,
+          "position": 17,
+          "default": false,
+          "hidden": false
+        },
+        {
+          "id": "created_by",
+          "label": "Erstellt von",
+          "required": false,
+          "type": "user",
+          "active": false,
+          "position": 5,
+          "default": false,
+          "hidden": false
+        },
+        {
+          "id": "updated_by",
+          "label": "Aktualisiert von",
+          "required": false,
+          "type": "user",
+          "active": true,
+          "position": 18,
+          "default": false,
+          "hidden": false
+        },
+        {
+          "id": "location",
+          "label": "Ort",
+          "required": false,
+          "type": "location",
+          "active": false,
+          "position": 19,
+          "default": false,
+          "hidden": false
+        },
+        {
+          "id": "slug",
+          "label": "Slug",
+          "required": false,
+          "type": "string",
+          "active": false,
+          "position": 20,
+          "default": false,
+          "hidden": false
+        },
+        {
+          "id": "lang",
+          "label": "Sprache",
+          "required": false,
+          "type": "lang",
+          "active": false,
+          "position": 21,
+          "default": false,
+          "hidden": false
+        }
+      ],
+      "data_fields": [],
+      "categories": [
+        {
+          "id": "9bd0a8fd-f323-4843-8cdd-d3f6e7b3fc55",
+          "moduleId": "ezoyvqq3iC",
+          "label": "Kategorien",
+          "key": "",
+          "connected_class": "Category",
+          "is_multi": true,
+          "position": 1,
+          "category_ids": [
+            "8e8dfe14-269c-4a31-9f9e-7358f183c626"
+          ]
+        }
+      ]
+    },
+    {
+      "objectId": "cLGltEHI2B",
+      "name": "Bilder",
+      "connected_class": "Image",
+      "fields": [
+        {
+          "id": "file",
+          "label": "Vorschaubild",
+          "required": false,
+          "type": "image_preview",
+          "active": true,
+          "position": 1,
+          "default": true
+        },
+        {
+          "id": "title",
+          "label": "Titel",
+          "required": false,
+          "type": "edit_string",
+          "active": true,
+          "position": 1,
+          "default": false
+        },
+        {
+          "id": "createdAt",
+          "label": "Erstellt am",
+          "required": false,
+          "type": "date",
+          "active": false,
+          "position": 2,
+          "default": false
+        },
+        {
+          "id": "updatedAt",
+          "label": "Aktualisiert am",
+          "required": false,
+          "type": "date",
+          "active": false,
+          "position": 2,
+          "default": false
+        },
+        {
+          "id": "description",
+          "label": "Beschreibung",
+          "required": false,
+          "type": "edit_textfield",
+          "active": true,
+          "position": 2,
+          "default": false
+        },
+        {
+          "id": "text",
+          "label": "Text",
+          "required": false,
+          "type": "texteditor",
+          "active": false,
+          "position": 3,
+          "default": false
+        },
+        {
+          "id": "state",
+          "label": "Status",
+          "required": false,
+          "type": "edit_state",
+          "active": false,
+          "position": 5,
+          "default": false
+        },
+        {
+          "id": "created_by",
+          "label": "Erstellt von",
+          "required": false,
+          "type": "user",
+          "active": false,
+          "position": 5,
+          "default": false
+        },
+        {
+          "id": "gallery",
+          "label": "Galerie",
+          "required": false,
+          "type": "gallery",
+          "active": false,
+          "position": 6,
+          "default": false
+        },
+        {
+          "id": "color",
+          "label": "Farbe",
+          "required": false,
+          "type": "edit_color",
+          "active": false,
+          "position": 9,
+          "default": false
+        },
+        {
+          "id": "connected_elements",
+          "label": "Verbundene Elemente",
+          "required": false,
+          "type": "connected_elements",
+          "active": true,
+          "position": 10,
+          "default": true
+        },
+        {
+          "id": "active",
+          "label": "Aktiv",
+          "required": false,
+          "type": "boolean",
+          "active": false,
+          "position": 10,
+          "default": false
+        },
+        {
+          "id": "date",
+          "label": "Datum",
+          "required": false,
+          "type": "date_picker",
+          "active": false,
+          "position": 13,
+          "default": false
+        },
+        {
+          "id": "dates",
+          "label": "Termine",
+          "required": false,
+          "type": "edit_dates",
+          "active": false,
+          "position": 14,
+          "default": false
+        },
+        {
+          "id": "times",
+          "label": "Zeiten",
+          "required": false,
+          "type": "edit_times",
+          "active": false,
+          "position": 15,
+          "default": false
+        },
+        {
+          "id": "link",
+          "label": "Link",
+          "required": false,
+          "type": "edit_string",
+          "active": false,
+          "position": 16,
+          "default": false
+        },
+        {
+          "id": "documents",
+          "label": "Dokumente",
+          "required": false,
+          "type": "files",
+          "active": false,
+          "position": 17,
+          "default": false
+        },
+        {
+          "id": "updated_by",
+          "label": "Aktualisiert von",
+          "required": false,
+          "type": "user",
+          "active": false,
+          "position": 18,
+          "default": false
+        },
+        {
+          "id": "location",
+          "label": "Ort",
+          "required": false,
+          "type": "location",
+          "active": false,
+          "position": 19,
+          "default": false
+        }
+      ],
+      "data_fields": [],
+      "categories": []
+    },
+    {
+      "objectId": "1dDGcRAQmP",
+      "name": "Beiträge",
+      "connected_class": "Article",
+      "fields": [
+        {
+          "id": "author",
+          "label": "Autor",
+          "required": false,
+          "type": "edit_person",
+          "active": false,
+          "position": 1,
+          "default": false,
+          "hidden": false,
+          "disabled": false
+        },
+        {
+          "id": "title",
+          "label": "Titel",
+          "required": true,
+          "type": "edit_string",
+          "active": true,
+          "position": 1,
+          "default": true,
+          "disabled": true
+        },
+        {
+          "id": "createdAt",
+          "label": "Erstellt am",
+          "required": false,
+          "type": "date",
+          "active": false,
+          "position": 2,
+          "default": false,
+          "disabled": false
+        },
+        {
+          "id": "updatedAt",
+          "label": "Aktualisiert am",
+          "required": false,
+          "type": "date",
+          "active": false,
+          "position": 2,
+          "default": false,
+          "disabled": false
+        },
+        {
+          "id": "description",
+          "label": "Beschreibung",
+          "required": false,
+          "type": "edit_textfield",
+          "active": true,
+          "position": 2,
+          "default": false,
+          "disabled": false
+        },
+        {
+          "id": "text",
+          "label": "Text",
+          "required": false,
+          "type": "texteditor",
+          "active": true,
+          "position": 3,
+          "default": true,
+          "disabled": true
+        },
+        {
+          "id": "image",
+          "label": "Bild",
+          "required": false,
+          "type": "edit_image",
+          "active": true,
+          "position": 4,
+          "default": true,
+          "disabled": true
+        },
+        {
+          "id": "state",
+          "label": "Status",
+          "required": false,
+          "type": "edit_state",
+          "active": true,
+          "position": 5,
+          "default": true,
+          "disabled": true
+        },
+        {
+          "id": "gallery",
+          "label": "Galerie",
+          "required": false,
+          "type": "gallery",
+          "active": true,
+          "position": 6,
+          "default": false,
+          "disabled": false
+        },
+        {
+          "id": "color",
+          "label": "Farbe",
+          "required": false,
+          "type": "edit_color",
+          "active": false,
+          "position": 9,
+          "default": false,
+          "disabled": false
+        },
+        {
+          "id": "active",
+          "label": "Aktiv",
+          "required": false,
+          "type": "boolean",
+          "active": true,
+          "position": 10,
+          "default": false,
+          "disabled": false
+        },
+        {
+          "id": "file",
+          "type": "file",
+          "label": "Datei",
+          "required": false,
+          "active": false,
+          "position": 12,
+          "default": false,
+          "disabled": false
+        },
+        {
+          "id": "date",
+          "label": "Datum",
+          "required": false,
+          "type": "date_picker",
+          "active": true,
+          "position": 13,
+          "default": true,
+          "disabled": true
+        },
+        {
+          "id": "dates",
+          "label": "Termine",
+          "required": false,
+          "type": "edit_dates",
+          "active": false,
+          "position": 14,
+          "default": false,
+          "disabled": false
+        },
+        {
+          "id": "times",
+          "label": "Zeiten",
+          "required": false,
+          "type": "edit_times",
+          "active": false,
+          "position": 15,
+          "default": false,
+          "disabled": false
+        },
+        {
+          "id": "link",
+          "label": "Link",
+          "required": false,
+          "type": "edit_string",
+          "active": true,
+          "position": 16,
+          "default": false,
+          "disabled": false
+        },
+        {
+          "id": "documents",
+          "label": "Dokumente",
+          "required": false,
+          "type": "files",
+          "active": false,
+          "position": 17,
+          "default": false,
+          "disabled": false
+        },
+        {
+          "id": "created_by",
+          "label": "Erstellt von",
+          "required": false,
+          "type": "user",
+          "active": false,
+          "position": 5,
+          "default": false,
+          "disabled": false
+        },
+        {
+          "id": "updated_by",
+          "label": "Aktualisiert von",
+          "required": false,
+          "type": "user",
+          "active": false,
+          "position": 18,
+          "default": false,
+          "disabled": false
+        },
+        {
+          "id": "location",
+          "label": "Ort",
+          "required": false,
+          "type": "location",
+          "active": false,
+          "position": 19,
+          "default": false,
+          "disabled": false
+        },
+        {
+          "id": "slug",
+          "label": "Slug",
+          "required": false,
+          "type": "string",
+          "active": false,
+          "position": 20,
+          "default": false,
+          "hidden": false,
+          "disabled": false
+        },
+        {
+          "id": "lang",
+          "label": "Sprache",
+          "required": false,
+          "type": "lang",
+          "active": false,
+          "position": 21,
+          "default": false,
+          "hidden": false,
+          "disabled": false
+        }
+      ],
+      "data_fields": [],
+      "categories": [
+        {
+          "id": "5dbd6fdc-c045-4cb8-8ca4-b6a3a0c33836",
+          "moduleId": "ezoyvqq3iC",
+          "label": "Kategorie",
+          "key": "",
+          "connected_class": "Category",
+          "is_multi": true,
+          "position": 1,
+          "category_ids": [
+            "8e8dfe14-269c-4a31-9f9e-7358f183c626"
+          ]
+        }
+      ]
+    }
+  ],
+  "downloadedFiles": [
+    {
+      "objectId": "wdS8xHZRG2",
+      "originalUrl": "https://uefbsna5l6ijyse42wipewpjwu804d.files-sashido.cloud/3738e8efb6f8d5fda2f4af6c65f71422_team-profil-teamwork-link3d_2.webp",
+      "localPath": "wdS8xHZRG2-team-profil-teamwork-link3d.webp",
+      "filename": "wdS8xHZRG2-team-profil-teamwork-link3d.webp",
+      "type": "image",
+      "thumbnailPath": "thumbnails/wdS8xHZRG2-team-profil-teamwork-link3d-480w.webp"
+    },
+    {
+      "objectId": "pa6JcVayH6",
+      "originalUrl": "https://uefbsna5l6ijyse42wipewpjwu804d.files-sashido.cloud/74547c089c2cd7744f5ab4541fa3c408_team-profil-mitarbeiter-link3d.webp",
+      "localPath": "pa6JcVayH6-team-profil-mitarbeiter-link3d.webp",
+      "filename": "pa6JcVayH6-team-profil-mitarbeiter-link3d.webp",
+      "type": "image",
+      "thumbnailPath": "thumbnails/pa6JcVayH6-team-profil-mitarbeiter-link3d-480w.webp"
+    },
+    {
+      "objectId": "9BJMV2JoEg",
+      "originalUrl": "https://uefbsna5l6ijyse42wipewpjwu804d.files-sashido.cloud/afdd9ac61714212d2d62a2bfdfc58579_palastvilla_mauchenheim.jpg",
+      "localPath": "9BJMV2JoEg-Mauchenheim_02.jpg",
+      "filename": "9BJMV2JoEg-Mauchenheim_02.jpg",
+      "type": "image",
+      "thumbnailPath": "thumbnails/9BJMV2JoEg-Mauchenheim_02-480w.webp"
+    },
+    {
+      "objectId": "xnGbXf6qm5",
+      "originalUrl": "https://uefbsna5l6ijyse42wipewpjwu804d.files-sashido.cloud/ae28c9518944b68206f838b789bc4ce1_palastvilla_mauchenheim_03.jpg",
+      "localPath": "xnGbXf6qm5-Mauchenheim_01.jpg",
+      "filename": "xnGbXf6qm5-Mauchenheim_01.jpg",
+      "type": "image",
+      "thumbnailPath": "thumbnails/xnGbXf6qm5-Mauchenheim_01-480w.webp"
+    },
+    {
+      "objectId": "DoFXv5F7Kp",
+      "originalUrl": "https://uefbsna5l6ijyse42wipewpjwu804d.files-sashido.cloud/d690f1095eb314e9f8a1990a7d815e59_main_image_rottweil.jpg",
+      "localPath": "DoFXv5F7Kp-Rottweil.jpg",
+      "filename": "DoFXv5F7Kp-Rottweil.jpg",
+      "type": "image",
+      "thumbnailPath": "thumbnails/DoFXv5F7Kp-Rottweil-480w.webp"
+    },
+    {
+      "objectId": "fHQZaSsZbN",
+      "originalUrl": "https://uefbsna5l6ijyse42wipewpjwu804d.files-sashido.cloud/df60e343382b8b49ecb316c9ec96a739_generate_image.jpg",
+      "localPath": "fHQZaSsZbN-generate_image.jpg",
+      "filename": "fHQZaSsZbN-generate_image.jpg",
+      "type": "image",
+      "thumbnailPath": "thumbnails/fHQZaSsZbN-generate_image-480w.webp"
+    },
+    {
+      "objectId": "RTEnpPUKsp",
+      "originalUrl": "https://uefbsna5l6ijyse42wipewpjwu804d.files-sashido.cloud/1025192e9b5cda452808432ad6fc9e37_palastvilla_mauchenheim_02.jpg",
+      "localPath": "RTEnpPUKsp-palastvilla_mauchenheim_02.jpg",
+      "filename": "RTEnpPUKsp-palastvilla_mauchenheim_02.jpg",
+      "type": "image",
+      "thumbnailPath": "thumbnails/RTEnpPUKsp-palastvilla_mauchenheim_02-480w.webp"
+    },
+    {
+      "objectId": "h79uUFXjZZ",
+      "originalUrl": "https://uefbsna5l6ijyse42wipewpjwu804d.files-sashido.cloud/8746450b7fbcb4eee463db942b530d50_generate_image%202.jpg",
+      "localPath": "h79uUFXjZZ-generate_image (2).jpg",
+      "filename": "h79uUFXjZZ-generate_image (2).jpg",
+      "type": "image",
+      "thumbnailPath": "thumbnails/h79uUFXjZZ-generate_image (2)-480w.webp"
+    }
+  ],
+  "webpages": [
+    {
+      "id": "V2VicGFnZTppb3RBaTllY0Zr",
+      "objectId": "iotAi9ecFk",
+      "categories": [],
+      "createdAt": "2026-10-01T10:36:15.154Z",
+      "updatedAt": "2026-10-12T12:15:13.251Z"
+    },
+    {
+      "id": "V2VicGFnZTppRXNTTzRVUnZ4",
+      "objectId": "iEsSO4URvx",
+      "categories": [],
+      "createdAt": "2026-09-28T12:27:52.142Z",
+      "updatedAt": "2026-10-12T09:51:23.377Z"
+    }
+  ],
+  "categorys": [
+    {
+      "id": "Q2F0ZWdvcnk6YWZ3SXd3U2Nqaw==",
+      "objectId": "afwIwwScjk",
+      "title": "Interaktivität",
+      "translations": null,
+      "createdAt": "2026-09-25T06:59:45.253Z",
+      "updatedAt": "2026-09-25T06:59:45.253Z"
+    },
+    {
+      "id": "Q2F0ZWdvcnk6UW5wdmU4VzZUNQ==",
+      "objectId": "Qnpve8W6T5",
+      "title": "3D Rekonstruktion",
+      "translations": null,
+      "createdAt": "2026-09-25T06:58:59.548Z",
+      "updatedAt": "2026-09-25T06:58:59.548Z"
+    },
+    {
+      "id": "Q2F0ZWdvcnk6QkdhbXp2MHNNMQ==",
+      "objectId": "BGamzv0sM1",
+      "title": "Visualisierung",
+      "translations": null,
+      "createdAt": "2026-09-24T13:23:36.086Z",
+      "updatedAt": "2026-09-24T13:23:36.086Z"
+    }
+  ],
+  "images": [
+    {
+      "id": "SW1hZ2U6d2RTOHhIWlJHMg==",
+      "objectId": "wdS8xHZRG2",
+      "file": {
+        "name": "3738e8efb6f8d5fda2f4af6c65f71422_team-profil-teamwork-link3d_2.webp",
+        "url": "https://uefbsna5l6ijyse42wipewpjwu804d.files-sashido.cloud/3738e8efb6f8d5fda2f4af6c65f71422_team-profil-teamwork-link3d_2.webp"
+      },
+      "title": "team-profil-teamwork-link3d.webp",
+      "description": "",
+      "connected_elements": [],
+      "categories": [],
+      "translations": null,
+      "createdAt": "2026-10-01T14:21:24.792Z",
+      "updatedAt": "2026-10-01T14:21:24.792Z",
+      "filePath": "wdS8xHZRG2-team-profil-teamwork-link3d.webp",
+      "thumbnailPath": "thumbnails/wdS8xHZRG2-team-profil-teamwork-link3d-480w.webp"
+    },
+    {
+      "id": "SW1hZ2U6cGE2SmNWYXlINg==",
+      "objectId": "pa6JcVayH6",
+      "file": {
+        "name": "74547c089c2cd7744f5ab4541fa3c408_team-profil-mitarbeiter-link3d.webp",
+        "url": "https://uefbsna5l6ijyse42wipewpjwu804d.files-sashido.cloud/74547c089c2cd7744f5ab4541fa3c408_team-profil-mitarbeiter-link3d.webp"
+      },
+      "title": "team-profil-mitarbeiter-link3d",
+      "description": "",
+      "connected_elements": [],
+      "categories": [],
+      "translations": null,
+      "createdAt": "2026-10-01T11:16:36.546Z",
+      "updatedAt": "2026-10-01T11:16:36.546Z",
+      "filePath": "pa6JcVayH6-team-profil-mitarbeiter-link3d.webp",
+      "thumbnailPath": "thumbnails/pa6JcVayH6-team-profil-mitarbeiter-link3d-480w.webp"
+    },
+    {
+      "id": "SW1hZ2U6OUJKTVYySm9FZw==",
+      "objectId": "9BJMV2JoEg",
+      "file": {
+        "name": "afdd9ac61714212d2d62a2bfdfc58579_palastvilla_mauchenheim.jpg",
+        "url": "https://uefbsna5l6ijyse42wipewpjwu804d.files-sashido.cloud/afdd9ac61714212d2d62a2bfdfc58579_palastvilla_mauchenheim.jpg"
+      },
+      "title": "Mauchenheim_02",
+      "description": "",
+      "connected_elements": null,
+      "categories": [],
+      "translations": null,
+      "createdAt": "2026-09-25T07:43:55.337Z",
+      "updatedAt": "2026-09-25T07:43:55.337Z",
+      "filePath": "9BJMV2JoEg-Mauchenheim_02.jpg",
+      "thumbnailPath": "thumbnails/9BJMV2JoEg-Mauchenheim_02-480w.webp"
+    },
+    {
+      "id": "SW1hZ2U6eG5HYlhmNnFtNQ==",
+      "objectId": "xnGbXf6qm5",
+      "file": {
+        "name": "ae28c9518944b68206f838b789bc4ce1_palastvilla_mauchenheim_03.jpg",
+        "url": "https://uefbsna5l6ijyse42wipewpjwu804d.files-sashido.cloud/ae28c9518944b68206f838b789bc4ce1_palastvilla_mauchenheim_03.jpg"
+      },
+      "title": "Mauchenheim_01",
+      "description": "",
+      "connected_elements": null,
+      "categories": [],
+      "translations": null,
+      "createdAt": "2026-09-25T07:43:54.090Z",
+      "updatedAt": "2026-09-25T07:43:54.090Z",
+      "filePath": "xnGbXf6qm5-Mauchenheim_01.jpg",
+      "thumbnailPath": "thumbnails/xnGbXf6qm5-Mauchenheim_01-480w.webp"
+    },
+    {
+      "id": "SW1hZ2U6RG9GWHY1RjdLcA==",
+      "objectId": "DoFXv5F7Kp",
+      "file": {
+        "name": "d690f1095eb314e9f8a1990a7d815e59_main_image_rottweil.jpg",
+        "url": "https://uefbsna5l6ijyse42wipewpjwu804d.files-sashido.cloud/d690f1095eb314e9f8a1990a7d815e59_main_image_rottweil.jpg"
+      },
+      "title": "Rottweil",
+      "description": "",
+      "connected_elements": null,
+      "categories": [],
+      "translations": null,
+      "createdAt": "2026-09-25T07:03:38.802Z",
+      "updatedAt": "2026-09-25T07:03:38.802Z",
+      "filePath": "DoFXv5F7Kp-Rottweil.jpg",
+      "thumbnailPath": "thumbnails/DoFXv5F7Kp-Rottweil-480w.webp"
+    },
+    {
+      "id": "SW1hZ2U6ZkhRWmFTc1piTg==",
+      "objectId": "fHQZaSsZbN",
+      "file": {
+        "name": "df60e343382b8b49ecb316c9ec96a739_generate_image.jpg",
+        "url": "https://uefbsna5l6ijyse42wipewpjwu804d.files-sashido.cloud/df60e343382b8b49ecb316c9ec96a739_generate_image.jpg"
+      },
+      "title": "generate_image.jpg",
+      "description": "",
+      "connected_elements": [
+        {
+          "value": "OwScjoILPf",
+          "className": "Article",
+          "property": "image"
+        }
+      ],
+      "categories": [],
+      "translations": null,
+      "createdAt": "2026-08-15T19:20:54.041Z",
+      "updatedAt": "2026-08-15T19:20:57.804Z",
+      "filePath": "fHQZaSsZbN-generate_image.jpg",
+      "thumbnailPath": "thumbnails/fHQZaSsZbN-generate_image-480w.webp"
+    },
+    {
+      "id": "SW1hZ2U6UlRFbnBQVUtzcA==",
+      "objectId": "RTEnpPUKsp",
+      "file": {
+        "name": "1025192e9b5cda452808432ad6fc9e37_palastvilla_mauchenheim_02.jpg",
+        "url": "https://uefbsna5l6ijyse42wipewpjwu804d.files-sashido.cloud/1025192e9b5cda452808432ad6fc9e37_palastvilla_mauchenheim_02.jpg"
+      },
+      "title": "palastvilla_mauchenheim_02.jpg",
+      "description": "",
+      "connected_elements": [
+        {
+          "value": "7ODA66zOgQ",
+          "className": "Article",
+          "property": "image"
+        }
+      ],
+      "categories": [],
+      "translations": null,
+      "createdAt": "2026-08-15T19:20:36.516Z",
+      "updatedAt": "2026-08-15T19:20:39.516Z",
+      "filePath": "RTEnpPUKsp-palastvilla_mauchenheim_02.jpg",
+      "thumbnailPath": "thumbnails/RTEnpPUKsp-palastvilla_mauchenheim_02-480w.webp"
+    },
+    {
+      "id": "SW1hZ2U6aDc5dVVGWGpaWg==",
+      "objectId": "h79uUFXjZZ",
+      "file": {
+        "name": "8746450b7fbcb4eee463db942b530d50_generate_image 2.jpg",
+        "url": "https://uefbsna5l6ijyse42wipewpjwu804d.files-sashido.cloud/8746450b7fbcb4eee463db942b530d50_generate_image%202.jpg"
+      },
+      "title": "generate_image (2).jpg",
+      "description": "",
+      "connected_elements": [
+        {
+          "value": "kY0QjER2MI",
+          "className": "Article",
+          "property": "image"
+        }
+      ],
+      "categories": [],
+      "translations": null,
+      "createdAt": "2026-08-15T19:19:44.460Z",
+      "updatedAt": "2026-08-15T19:20:01.950Z",
+      "filePath": "h79uUFXjZZ-generate_image (2).jpg",
+      "thumbnailPath": "thumbnails/h79uUFXjZZ-generate_image (2)-480w.webp"
+    }
+  ],
+  "articles": [
+    {
+      "id": "QXJ0aWNsZTpSZ2tEakhQY0RB",
+      "objectId": "RgkDjHPcDA",
+      "title": "3D-Rekonstruktionen zur Stadtgeschichte Rottweil",
+      "description": "Deutscher Text",
+      "text": "<p>This is a Text</p>",
+      "image": "DoFXv5F7Kp",
+      "state": "published",
+      "gallery": null,
+      "active": null,
+      "date": "2025-02-20",
+      "link": "https://www.dominikanermuseum.de/",
+      "categories": [
+        "Qnpve8W6T5"
+      ],
+      "translations": {
+        "de-DE": {
+          "title": "titel",
+          "description": "Deutscher Text",
+          "text": "<p>DAs ist ein Text auf Deutsch</p>"
+        },
+        "en-EN": {
+          "title": "Title",
+          "description": "Englischer Text",
+          "text": "<p>This is a Text</p>"
+        }
+      },
+      "createdAt": "2026-05-10T14:31:00.789Z",
+      "updatedAt": "2026-09-30T15:45:17.524Z"
+    },
+    {
+      "id": "QXJ0aWNsZTo3T0RBNjZ6T2dR",
+      "objectId": "7ODA66zOgQ",
+      "title": "Smartphone-App Palastvilla Mauchenheim",
+      "description": "Im Auftrag der Gemeinde Mauchenheim im Landkreis Alzey-Worms, Rheinland-Pfalz entsteht eine interaktive Smartphone-App zur Palastvilla Mauchenheim.\n\nÜber interaktive 360-Grad-Panoramen und GPS-Koordinaten kann der Besucher vor Ort die Gestalt des eindrucksvollen Gebäudes hautnah erleben und auf eine Vielzahl zusätzlicher Informationen zugreifen.\n\nVier Schauspieler werden in historische Rollen schlüpfen und beim Betreten der Innenräume zur Geschichte des Ortes berichten.\n\nFür die bessere Orientierung vor Ort werden in das Gelände eingelassene Schwellen die Mauerverläufe markieren.\n\nEinen Gesamtüberblick verschaffen wird ein wetterfestes Modell der Palastvilla und der zugehörigen Nebengebäude.",
+      "text": null,
+      "image": "RTEnpPUKsp",
+      "state": "published",
+      "gallery": [
+        "9BJMV2JoEg",
+        "xnGbXf6qm5"
+      ],
+      "active": null,
+      "date": "2024-03-30",
+      "link": null,
+      "categories": [
+        "afwIwwScjk"
+      ],
+      "translations": null,
+      "createdAt": "2026-05-10T14:24:50.320Z",
+      "updatedAt": "2026-09-25T07:44:07.904Z"
+    },
+    {
+      "id": "QXJ0aWNsZTpPd1Njam9JTFBm",
+      "objectId": "OwScjoILPf",
+      "title": "3D-Rekonstruktion Linienbandkeramische Siedlung",
+      "description": "Für das Stadtmuseum Mainburg haben wir im Mai 2022 die 3D-Rekonstruktion einer Linienbandkeramischen Siedlung fertiggestellt.",
+      "text": null,
+      "image": "fHQZaSsZbN",
+      "state": "published",
+      "gallery": null,
+      "active": null,
+      "date": "2024-01-10",
+      "link": null,
+      "categories": [
+        "Qnpve8W6T5",
+        "afwIwwScjk"
+      ],
+      "translations": null,
+      "createdAt": "2026-04-30T11:19:39.335Z",
+      "updatedAt": "2026-09-25T07:07:16.138Z"
+    },
+    {
+      "id": "QXJ0aWNsZTprWTBRakVSMk1J",
+      "objectId": "kY0QjER2MI",
+      "title": "Römisches Ingelheim",
+      "description": "Animationsfilm zur Stadtentwicklung Römisches Militär in Mainz",
+      "text": null,
+      "image": "h79uUFXjZZ",
+      "state": "published",
+      "gallery": null,
+      "active": null,
+      "date": "2022-04-12",
+      "link": "https://www.museum-ingelheim.de/",
+      "categories": [
+        "BGamzv0sM1"
+      ],
+      "translations": null,
+      "createdAt": "2026-04-27T13:07:36.663Z",
+      "updatedAt": "2026-09-25T07:08:35.024Z"
+    }
+  ]
+}

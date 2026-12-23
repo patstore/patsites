@@ -113,6 +113,7 @@ export interface DownloadedFile {
   filename: string;
   type: "image" | "document";
   thumbnailPath?: string;
+  mediumPath?: string;
 }
 
 ${interfaces}

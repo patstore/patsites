@@ -1,4 +1,13 @@
-export { PageTransition, type PageTransitionProps } from "./PageTransition.tsx";
+export {
+	PAGE_TRANSITIONING_ATTR,
+	PageTransition,
+	type PageTransitionProps
+} from "./PageTransition.tsx";
+export {
+	departWithElement,
+	type DepartureOptions,
+	type DepartureRect
+} from "./depart.ts";
 export {
 	TransitionElement,
 	type TransitionElementProps

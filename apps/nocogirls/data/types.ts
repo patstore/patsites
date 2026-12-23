@@ -14,6 +14,7 @@ export interface DownloadedFile {
   filename: string;
   type: "image" | "document";
   thumbnailPath?: string;
+  mediumPath?: string;
 }
 
 export interface UserClass {
@@ -138,6 +139,7 @@ export interface ImageClass {
   active?: boolean | null;
   filePath?: string;
   thumbnailPath?: string;
+  mediumPath?: string;
 }
 
 export interface BuildTimeData {
