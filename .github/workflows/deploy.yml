@@ -37,7 +37,8 @@ jobs:
             {"name":"coloproktologen","secret":"COOLIFY_WEBHOOK_COLOPROKTOLOGEN"},
             {"name":"tvstg","secret":"COOLIFY_WEBHOOK_TVSTG"},
             {"name":"nocogirls","secret":"COOLIFY_WEBHOOK_NOCOGIRLS"},
-            {"name":"digitale-archaeologie","secret":"COOLIFY_WEBHOOK_DIGITALE_ARCHAEOLOGIE"}
+            {"name":"digitale-archaeologie","secret":"COOLIFY_WEBHOOK_DIGITALE_ARCHAEOLOGIE"},
+            {"name":"patwork","secret":"COOLIFY_WEBHOOK_PATWORK"}
           ]'
 
           select_all=0
