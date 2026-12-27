@@ -4,7 +4,7 @@ import { SEO, breadcrumbList, pageUrl } from "@/components";
 import { useLocaleStore } from "@/i18n/locale";
 import { seoCopy } from "@/i18n/seo";
 
-const canonical = pageUrl("/preise");
+const canonical = pageUrl("/konfigurator");
 
 export const Route = createFileRoute("/preise")({
 	component: PreiseComponent
@@ -51,7 +51,7 @@ function PreiseComponent() {
 						},
 						breadcrumbList([
 							{ name: copy.homeCrumb, path: "/" },
-							{ name: copy.pricingCrumb, path: "/preise" }
+							{ name: copy.pricingCrumb, path: "/konfigurator" }
 						])
 					]
 				}}

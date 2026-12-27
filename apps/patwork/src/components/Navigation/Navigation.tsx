@@ -52,8 +52,11 @@ const Navigation = () => {
 						<Link className="head-navigation-link" to="/projekte">
 							{copy.routes.projekte}
 						</Link>
-						<Link className="head-navigation-link" to="/preise">
-							{copy.routes.preise}
+						<Link
+							className="head-navigation-link"
+							to="/konfigurator"
+						>
+							{copy.routes.konfigurator}
 						</Link>
 						<Link className="head-navigation-link" to="/kontakt">
 							{copy.routes.kontakt}
@@ -111,13 +114,13 @@ const Navigation = () => {
 					</Link>
 					<Link
 						className="head-navigation-link-mobile"
-						to="/preise"
+						to="/konfigurator"
 						activeProps={{
 							className: "head-navigation-link-mobile--active"
 						}}
 						onClick={closeMobile}
 					>
-						{copy.routes.preise}
+						{copy.routes.konfigurator}
 					</Link>
 					<Link
 						className="head-navigation-link-mobile"

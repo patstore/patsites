@@ -2,7 +2,6 @@ import { useLayoutEffect } from "react";
 import { Layout } from "@components";
 import { HeadContent, ProjectsContent } from "./content";
 import "./home.scss";
-import { AnimateContent } from "@/animations";
 
 const Home = () => {
 	useLayoutEffect(() => {

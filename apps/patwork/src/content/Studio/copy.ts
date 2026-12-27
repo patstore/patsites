@@ -12,38 +12,38 @@ export const studioCopy = {
 		approach:
 			"Patwork ist ein Design- und Entwicklungsstudio mit Fokus auf eine kreative, moderne und kundenindividuelle Gestaltung von Webseiten und Webanwendungen.",
 		aboutLead:
-			"Ich bin Front-End-Entwickler mit über 8 Jahren Erfahrung im Bereich Webdesign und -entwicklung. Seit ich digitale Inhalte gestalte, suche ich die Verbindung zwischen visueller Ästhetik und technischer Funktionalität.",
+			"Ich bin selbstständiger Full-Stack-Entwickler mit über 8 Jahren Erfahrung im Bereich Webdesign und -entwicklung. Ich gestalte digitale Inhalte mit dem Ziel der Verbindung von visueller Ästhetik und technischer Funktionalität.",
 		aboutBody1:
-			"Als unabhängiger Webentwickler und Designer arbeite ich nah an Kommunikation, klaren Abläufen und einer persönlichen Zusammenarbeit. Während des gesamten Prozesses arbeite ich direkt mit dir.",
+			"Da jedes Projekt individuelle Anforderungen und Besonderheiten mit sich bringt, ist die kundennahe Kommunikation und enge Zusammenarbeit ein wesentlicher Bestandteil meiner Arbeit.",
 		aboutBody2:
-			"Jedes Projekt soll die Lücke zwischen Bedienbarkeit, Kundenzufriedenheit und der Komplexität der modernen digitalen Welt schließen. Deshalb bleibt die Zusammenarbeit direkt, und die Webseite so aufgebaut, dass du sie später selbst weiterführen kannst.",
+			"Jedes meiner Projekte schließt die Lücke zwischen Bedienbarkeit, Kundenanforderungen und der Komplexität der modernen digitalen Welt.",
 		serviceItems: [
 			"Webdesign",
 			"Webentwicklung",
-			"Patstore CMS",
-			"Inhaltspflege",
+			"Inhaltsverwaltung und -pflege",
 			"App Entwicklung"
 		],
 		servicesLead:
-			"Patwork hat nicht nur die Erstellung eines visuellen Designs zum Ziel, sondern verfolgt einen ganzheitlichen Ansatz, der deine Strategie unterstützt und ergänzt.",
+			"Patwork hat nicht nur die Erstellung eines visuellen Designs zum Ziel, sondern verfolgt einen ganzheitlichen Ansatz, der digitale Strategien unterstützt und ergänzt.",
 		approachCards: [
 			{
-				title: "Ganzheitlicher Lösungsansatz",
-				text: "Ein digitales Produkt muss ansprechend, funktional, robust und flexibel sein. Im Kern steht deshalb nicht nur die Umsetzung, sondern die Integration in deine bestehenden Prozesse und Strukturen."
+				title: "Individualität",
+				text: "Für jedes Projekt wird die passende Lösung gewählt. Gemeinsam werden Anforderungen und Ziele geklärt sowie mögliche Entwicklungen mit berücksichtigt."
 			},
 			{
-				title: "Zugeschnittene Entwicklung",
-				text: "Zeit, Budget und Kapazität bleiben im Rahmen, den du setzt. Die Entwicklung legt von Anfang an Wert auf sinnvolle Nutzung bestehender und neuer Funktionen, damit du die Lösung eigenständig weiterführen kannst."
+				title: "Effizienz",
+				text: "Zeit, Budget und Kapazität bleiben in gesetztem Rahmen. Die Entwicklung nimmt sowohl die sinnvolle Nutzung bestehender als auch neuer Funktionen in den Blick."
 			},
 			{
-				title: "Flexibilität",
-				text: "Für jedes Projekt wählen wir die passende Lösung. Gemeinsam klären wir die Anforderungen, verbinden Bestehendes mit der technischen Umsetzung und nehmen spätere Entwicklungen früh mit in den Blick."
+				title: "Nachhaltigkeit",
+				text: "Im Kern eines Projektes steht sowohl die Umsetzung als auch die Integration in bestehende Prozesse und Strukturen, die eigenständig weitergeführt werden können."
 			}
 		],
 		faqKosten: "Wie viel kostet eine Webseite?",
 		faqKostenAnswer:
-			"Die Preise beginnen bei 1650 Euro. Für eine genaue Kalkulation deiner Anforderungen nutze den",
+			"Der Preis für eine Webseite beginnt bei 1.650,- Euro. Für eine genaue Kalkulation der individuellen  Anforderungen kann der",
 		faqKostenLink: "Projektkonfigurator",
+		faqKostenAfter: "verwendet werden.",
 		faqFunktionen: "Welche Funktionen werden angeboten?",
 		faqFunktionenLead:
 			"Die Webseite lässt sich mit den folgenden Modulen erweitern. Jedes Modul ergänzt die Inhaltsverwaltung um einen klaren Aufgabenbereich.",
@@ -167,38 +167,38 @@ export const studioCopy = {
 		approach:
 			"Patwork is a design and development studio focused on creative, modern, and client-specific websites and web applications.",
 		aboutLead:
-			"I am a front-end developer with more than 8 years of experience in web design and development. Since I started creating digital content, I have been looking for the connection between visual aesthetics and technical function.",
+			"I am a self-employed full-stack developer with more than 8 years of experience in web design and development. I create digital content with the goal of connecting visual aesthetics and technical function.",
 		aboutBody1:
-			"As an independent web developer and designer I work closely on communication, clear processes, and personal collaboration. Throughout the project I work directly with you.",
+			"Since each project has individual requirements and peculiarities, close communication and personal collaboration are essential parts of my work.",
 		aboutBody2:
-			"Every project should close the gap between usability, client satisfaction, and the complexity of the modern digital world. That is why collaboration stays direct, and the website is built so you can continue it yourself later.",
+			"Every project closes the gap between usability, client requirements, and the complexity of the modern digital world.",
 		serviceItems: [
 			"Web design",
 			"Web development",
-			"Patstore CMS",
-			"Content maintenance",
+			"Content Management and Maintenance",
 			"App development"
 		],
 		servicesLead:
-			"Patwork aims for more than a visual design. The work follows a complete approach that supports and extends your strategy.",
+			"Patwork aims for more than a visual design. The work follows a complete approach that supports and extends digital strategies.",
 		approachCards: [
 			{
-				title: "Complete solution approach",
-				text: "A digital product needs to be appealing, functional, robust, and flexible. The core is therefore not only delivery, but integration into your existing processes and structures."
+				title: "Individuality",
+				text: "For each project, the fitting solution is chosen. Together the requirements and goals are clarified, and possible developments are taken into account."
 			},
 			{
-				title: "Tailored development",
-				text: "Time, budget, and capacity stay within the frame you set. From the start, development focuses on sensible use of existing and new features so you can continue the solution yourself."
+				title: "Efficiency",
+				text: "Time, budget, and capacity stay within the frame set. Development focuses on sensible use of existing and new features."
 			},
 			{
-				title: "Flexibility",
-				text: "We choose the fitting solution for each project. Together we clarify the requirements, connect what already exists with the technical implementation, and keep later developments in view early."
+				title: "Sustainability",
+				text: "The core of a project is both implementation and integration into existing processes and structures that can be continued independently."
 			}
 		],
 		faqKosten: "How much does a website cost?",
 		faqKostenAnswer:
-			"Prices start at 1650 euros. For a precise calculation of your requirements, use the",
+			"Prices start at 1,650 EUR. For a precise calculation of your requirements, use the",
 		faqKostenLink: "project configurator",
+		faqKostenAfter: ".",
 		faqFunktionen: "Which features are offered?",
 		faqFunktionenLead:
 			"The website can be extended with the following modules. Each module adds a clear area of work to the content management.",

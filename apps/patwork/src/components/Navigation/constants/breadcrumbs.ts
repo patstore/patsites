@@ -5,7 +5,7 @@ import { navigationCopy, type Locale } from "@/i18n/locale";
 export const BREADCRUMBS = {
 	studio: { to: "/studio" },
 	projekte: { to: "/projekte" },
-	preise: { to: "/preise" },
+	konfigurator: { to: "/konfigurator" },
 	kontakt: { to: "/kontakt" },
 	schritte: { to: "/schritte" },
 	impressum: { to: "/impressum" },

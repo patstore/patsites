@@ -46,6 +46,11 @@ code {
 	min-height: 0;
 	overflow: hidden;
 	position: relative;
+	@media (max-width: 768px) {
+		margin: 0;
+		height: auto;
+		padding: 12px;
+	}
 }
 
 .theme-toggle {

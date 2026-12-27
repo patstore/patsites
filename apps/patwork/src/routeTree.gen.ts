@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DatenschutzRouteImport } from './routes/datenschutz'
 import { Route as ImpressumRouteImport } from './routes/impressum'
+import { Route as KonfiguratorRouteImport } from './routes/konfigurator'
 import { Route as KontaktRouteImport } from './routes/kontakt'
 import { Route as PreiseRouteImport } from './routes/preise'
 import { Route as ProjekteRouteRouteImport } from './routes/projekte/route'
@@ -33,6 +34,11 @@ const DatenschutzRoute = DatenschutzRouteImport.update({
 const ImpressumRoute = ImpressumRouteImport.update({
   id: '/impressum',
   path: '/impressum',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KonfiguratorRoute = KonfiguratorRouteImport.update({
+  id: '/konfigurator',
+  path: '/konfigurator',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KontaktRoute = KontaktRouteImport.update({
@@ -76,6 +82,7 @@ export interface FileRoutesByFullPath {
   '/projekte': typeof ProjekteRouteRouteWithChildren
   '/datenschutz': typeof DatenschutzRoute
   '/impressum': typeof ImpressumRoute
+  '/konfigurator': typeof KonfiguratorRoute
   '/kontakt': typeof KontaktRoute
   '/preise': typeof PreiseRoute
   '/schritte': typeof SchritteRoute
@@ -87,6 +94,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/datenschutz': typeof DatenschutzRoute
   '/impressum': typeof ImpressumRoute
+  '/konfigurator': typeof KonfiguratorRoute
   '/kontakt': typeof KontaktRoute
   '/preise': typeof PreiseRoute
   '/schritte': typeof SchritteRoute
@@ -100,6 +108,7 @@ export interface FileRoutesById {
   '/projekte': typeof ProjekteRouteRouteWithChildren
   '/datenschutz': typeof DatenschutzRoute
   '/impressum': typeof ImpressumRoute
+  '/konfigurator': typeof KonfiguratorRoute
   '/kontakt': typeof KontaktRoute
   '/preise': typeof PreiseRoute
   '/schritte': typeof SchritteRoute
@@ -114,6 +123,7 @@ export interface FileRouteTypes {
     | '/projekte'
     | '/datenschutz'
     | '/impressum'
+    | '/konfigurator'
     | '/kontakt'
     | '/preise'
     | '/schritte'
@@ -125,6 +135,7 @@ export interface FileRouteTypes {
     | '/'
     | '/datenschutz'
     | '/impressum'
+    | '/konfigurator'
     | '/kontakt'
     | '/preise'
     | '/schritte'
@@ -137,6 +148,7 @@ export interface FileRouteTypes {
     | '/projekte'
     | '/datenschutz'
     | '/impressum'
+    | '/konfigurator'
     | '/kontakt'
     | '/preise'
     | '/schritte'
@@ -150,6 +162,7 @@ export interface RootRouteChildren {
   ProjekteRouteRoute: typeof ProjekteRouteRouteWithChildren
   DatenschutzRoute: typeof DatenschutzRoute
   ImpressumRoute: typeof ImpressumRoute
+  KonfiguratorRoute: typeof KonfiguratorRoute
   KontaktRoute: typeof KontaktRoute
   PreiseRoute: typeof PreiseRoute
   SchritteRoute: typeof SchritteRoute
@@ -177,6 +190,13 @@ declare module '@tanstack/react-router' {
       path: '/impressum'
       fullPath: '/impressum'
       preLoaderRoute: typeof ImpressumRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/konfigurator': {
+      id: '/konfigurator'
+      path: '/konfigurator'
+      fullPath: '/konfigurator'
+      preLoaderRoute: typeof KonfiguratorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/kontakt': {
@@ -250,6 +270,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProjekteRouteRoute: ProjekteRouteRouteWithChildren,
   DatenschutzRoute: DatenschutzRoute,
   ImpressumRoute: ImpressumRoute,
+  KonfiguratorRoute: KonfiguratorRoute,
   KontaktRoute: KontaktRoute,
   PreiseRoute: PreiseRoute,
   SchritteRoute: SchritteRoute,

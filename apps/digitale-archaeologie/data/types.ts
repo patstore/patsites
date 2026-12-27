@@ -14,6 +14,7 @@ export interface DownloadedFile {
   filename: string;
   type: "image" | "document";
   thumbnailPath?: string;
+  mediumPath?: string;
 }
 
 export interface WebpageClass {
@@ -48,6 +49,7 @@ export interface ImageClass {
   connected_elements?: any[] | null;
   filePath?: string;
   thumbnailPath?: string;
+  mediumPath?: string;
 }
 
 export interface ArticleClass {

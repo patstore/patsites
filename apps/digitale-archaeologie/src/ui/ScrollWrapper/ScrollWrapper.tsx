@@ -53,10 +53,16 @@ function KeyboardScroll() {
 }
 
 /** A horizontal panel row. A vertical wheel moves it sideways. */
-export function ScrollWrapper({ children }: { children: ReactNode }) {
+export function ScrollWrapper({
+	children,
+	orientation = "horizontal"
+}: {
+	children: ReactNode;
+	orientation?: "horizontal" | "vertical";
+}) {
 	return (
 		<SmoothScroll
-			orientation="horizontal"
+			orientation={orientation}
 			options={scrollOptions}
 			className={styles.wrapper}
 			style={{ height: "100%", whiteSpace: "normal" }}

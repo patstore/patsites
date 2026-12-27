@@ -4,6 +4,7 @@ import { PageSeo, seoCopyFor } from "@components";
 import { useProjects } from "@provider";
 import { ScrollWrapper } from "@ui";
 import styles from "./Project.module.scss";
+import { useMediaQuery } from "usehooks-ts";
 
 function formatDate(date: unknown, language: string): string {
 	if (typeof date !== "string" || !date) {
@@ -21,6 +22,7 @@ export function Project({ slug }: { slug: string }) {
 	const project = useProjects().find((item) => item.slug === slug);
 	const copy = seoCopyFor(language);
 	const path = `/projekte/${slug}`;
+	const isMobile = useMediaQuery("(max-width: 768px)");
 
 	if (!project) {
 		return (
@@ -35,6 +37,8 @@ export function Project({ slug }: { slug: string }) {
 
 	const date = formatDate(project.date, language);
 
+	console.log(isMobile);
+
 	return (
 		<section className="page">
 			<PageSeo
@@ -43,7 +47,7 @@ export function Project({ slug }: { slug: string }) {
 				description={project.description}
 				type="article"
 			/>
-			<ScrollWrapper>
+			<ScrollWrapper orientation={isMobile ? "vertical" : "horizontal"}>
 				<div className={styles.project_panel}>
 					<div className={styles.project_intro}>
 						<div>
@@ -69,6 +73,14 @@ export function Project({ slug }: { slug: string }) {
 							<Image
 								id={project.image}
 								alt={project.title ?? ""}
+								style={
+									isMobile
+										? {
+												height: "auto",
+												aspectRatio: "16/9"
+											}
+										: undefined
+								}
 							/>
 						</div>
 					) : null}

@@ -54,7 +54,8 @@ const ProjektFigure: FC<{
 }) => {
 	const title = image.title?.trim() ?? "";
 	const description = image.description?.trim() ?? "";
-	const showCaption = showImageHeadline && Boolean(title || description);
+	// const showCaption = showImageHeadline && Boolean(title || description);
+	const showCaption = false;
 
 	return (
 		<figure

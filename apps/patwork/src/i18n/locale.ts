@@ -11,7 +11,7 @@ export const navigationCopy = {
 		routes: {
 			studio: "Studio",
 			projekte: "Projekte",
-			preise: "Preise",
+			konfigurator: "Konfigurator",
 			kontakt: "Kontakt",
 			schritte: "Schritte",
 			impressum: "Impressum",
@@ -27,7 +27,7 @@ export const navigationCopy = {
 		routes: {
 			studio: "Studio",
 			projekte: "Projects",
-			preise: "Pricing",
+			konfigurator: "Configurator",
 			kontakt: "Contact",
 			schritte: "Steps",
 			impressum: "Imprint",

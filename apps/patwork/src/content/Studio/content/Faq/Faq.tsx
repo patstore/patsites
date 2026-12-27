@@ -89,8 +89,8 @@ const Faq = () => {
 										{copy.faqKostenAnswer}{" "}
 										<Link to="/preise">
 											{copy.faqKostenLink}
-										</Link>
-										.
+										</Link>{" "}
+										{copy.faqKostenAfter}
 									</p>
 								) : null}
 								{id === "funktionen" ? (

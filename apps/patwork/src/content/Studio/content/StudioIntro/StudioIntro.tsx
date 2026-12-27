@@ -1,4 +1,4 @@
-import portraitUrl from "./images/patrick_hanke.jpg";
+import portraitUrl from "./images/redde_bw.jpg";
 import { useLocaleStore } from "@/i18n/locale";
 import { studioCopy } from "../../copy";
 import styles from "../../Studio.module.scss";

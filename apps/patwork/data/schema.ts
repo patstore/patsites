@@ -57,6 +57,7 @@ export const imageSchema = z.looseObject({
   connected_elements: z.array(z.any()).nullable().optional(),
   filePath: z.string().optional(),
   thumbnailPath: z.string().optional(),
+  mediumPath: z.string().optional(),
 });
 
 export const articleSchema = z.looseObject({

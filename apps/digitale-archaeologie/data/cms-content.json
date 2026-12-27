@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-22T09:13:15.542Z",
+    "generatedAt": "2026-12-23T11:49:46.823Z",
     "projectId": "iGN7zfnk9R",
     "source": "cms",
     "languages": [
@@ -112,6 +112,32 @@
         "value": "wdS8xHZRG2"
       }
     ],
+    "/artikel": [
+      {
+        "path": "artikel.title",
+        "value": "Artikel"
+      },
+      {
+        "path": "artikel.lede",
+        "value": "Dies ist die Artikelseite."
+      },
+      {
+        "path": "de-DE.artikel.title",
+        "value": "Artikel"
+      },
+      {
+        "path": "de-DE.artikel.lede",
+        "value": "Dies ist die Artikelseite."
+      },
+      {
+        "path": "en-EN.artikel.title",
+        "value": "Artikel"
+      },
+      {
+        "path": "en-EN.artikel.lede",
+        "value": "Dies ist die Artikelseite."
+      }
+    ],
     "/": [
       {
         "path": "home_start.title",
@@ -168,6 +194,32 @@
       {
         "path": "about.service-image",
         "value": ""
+      }
+    ],
+    "/projects": [
+      {
+        "path": "projects.title",
+        "value": "Alle Projekte"
+      },
+      {
+        "path": "projects.lede",
+        "value": "Eine Übersicht über unserer Projekte der letzten Jahre."
+      },
+      {
+        "path": "de-DE.projects.title",
+        "value": "Alle Projekte"
+      },
+      {
+        "path": "de-DE.projects.lede",
+        "value": "Eine Übersicht über unserer Projekte der letzten Jahre."
+      },
+      {
+        "path": "en-EN.projects.title",
+        "value": "Alle Projekte"
+      },
+      {
+        "path": "en-EN.projects.lede",
+        "value": "Eine Übersicht über unserer Projekte der letzten Jahre."
       }
     ]
   }

@@ -17,25 +17,14 @@ const Kontakt = () => {
 					</div>
 					<dl className="details w-100">
 						<div className="detail">
-							<dt>{copy.addressLabel}</dt>
+							<dt className="label">{copy.emailLabel}</dt>
 							<dd>
-								{copy.address.map((line, index) => (
-									<span key={line}>
-										{index > 0 ? <br /> : null}
-										{line}
-									</span>
-								))}
+								<a href={`mailto:${copy.email}`}>
+									{copy.email}
+								</a>
 							</dd>
 						</div>
 						<div className={styles.contact_details}>
-							<div className="detail">
-								<dt className="label">{copy.emailLabel}</dt>
-								<dd>
-									<a href={`mailto:${copy.email}`}>
-										{copy.email}
-									</a>
-								</dd>
-							</div>
 							<div className="detail">
 								<dt className="label">{copy.phoneLabel}</dt>
 								<dd>
