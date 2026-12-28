@@ -3,7 +3,7 @@ import { kontaktCopy } from "./copy";
 import { useLocaleStore } from "@/i18n/locale";
 import ContactForm from "./components/ContactForm";
 import styles from "./Kontakt.module.scss";
-import portraitUrl from "./images/redde_bw.jpg";
+import portraitUrl from "./images/redde_small.jpg";
 
 const Kontakt = () => {
 	const locale = useLocaleStore((state) => state.locale);
@@ -43,8 +43,8 @@ const Kontakt = () => {
 						</div>
 					</dl>
 				</header>
-				<div className="page-content right justify-end">
-					{/* <p className="large bold">{copy.formIntroText}</p> */}
+				<div className="page-content right align-self-end">
+					<p className="large	">{copy.formIntroText}</p>
 					<ContactForm />
 				</div>
 			</article>

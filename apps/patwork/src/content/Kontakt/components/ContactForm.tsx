@@ -200,11 +200,7 @@ const ContactForm = ({ className }: ContactFormProps) => {
 						</label>
 					</span>
 				</div>
-				<button
-					className="full"
-					type="submit"
-					disabled={loading || !privacy}
-				>
+				<button type="submit" disabled={loading || !privacy}>
 					{loading ? copy.sending : copy.submit}
 				</button>
 				{error ? (

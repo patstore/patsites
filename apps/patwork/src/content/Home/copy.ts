@@ -6,7 +6,7 @@ export const homeCopy = {
 		titleLine2: "Studio",
 		intro: "Patwork ist ein Design- und Entwicklungsstudio mit Fokus auf eine kreative, moderne und kundenindividuelle Gestaltung von Webseiten und Webanwendungen.",
 		allWorks: "Projekte",
-		configurator: "Projekt Konfigurator",
+		configurator: "Konfigurator",
 		projectCounter: (current: number, total: number, title?: string) =>
 			title
 				? `Projekt ${current} von ${total}: ${title}`
@@ -18,7 +18,7 @@ export const homeCopy = {
 		titleLine2: "Studio",
 		intro: "Patwork is a design and development studio focused on creative, modern, and client-specific websites and web applications.",
 		allWorks: "Projects",
-		configurator: "Project Configurator",
+		configurator: "Configurator",
 		projectCounter: (current: number, total: number, title?: string) =>
 			title
 				? `Project ${current} of ${total}: ${title}`

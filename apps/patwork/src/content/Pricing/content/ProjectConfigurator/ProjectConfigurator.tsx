@@ -147,9 +147,8 @@ const ProjectConfigurator = () => {
 			brief,
 			copy,
 			honeypot,
-			name: snapshot.name,
-			email: snapshot.email,
-			phone: snapshot.phone
+			snapshot,
+			extracted
 		});
 		setSending(false);
 		if (result.ok) {

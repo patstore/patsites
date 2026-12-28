@@ -414,7 +414,7 @@ const de: ConfiguratorCopy = {
 		sending: "Sendet",
 		download: "PDF herunterladen",
 		subject: "Projektkonfiguration",
-		success: "Die Konfiguration ist angekommen. Wir melden uns.",
+		success: "Die Konfiguration ist angekommen.",
 		error: "Das Senden hat nicht geklappt. Die Angaben bleiben gespeichert.",
 		unavailable:
 			"Das Senden ist gerade nicht eingerichtet. Die PDF bleibt verfügbar."

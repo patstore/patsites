@@ -63,7 +63,7 @@ const NavigationContent = ({
 						data-inline={inline}
 					></div>
 					<Link className="head-navigation-link" to="/preise">
-						{copy.routes.preise}
+						{copy.routes.konfigurator}
 					</Link>
 					<div
 						className="head-navigation-content-separator"
@@ -139,7 +139,7 @@ const NavigationContent = ({
 						}}
 						onClick={closeMobile}
 					>
-						{copy.routes.preise}
+						{copy.routes.konfigurator}
 					</Link>
 
 					<Link

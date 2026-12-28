@@ -363,16 +363,6 @@
 	}
 }
 
-.back {
-	grid-area: back;
-	justify-self: start;
-
-	&:disabled {
-		opacity: 0.35;
-		cursor: not-allowed;
-	}
-}
-
 .next,
 .nextSpacer {
 	grid-area: next;
@@ -380,13 +370,6 @@
 }
 
 .next {
-	border: none;
-	padding: 12px 18px;
-	background: var(--color-dark);
-	color: var(--color-white);
-	text-transform: uppercase;
-	letter-spacing: 0.08em;
-
 	&.blocked {
 		opacity: 0.45;
 	}
@@ -394,11 +377,6 @@
 	&:disabled {
 		opacity: 0.45;
 		cursor: progress;
-	}
-
-	:global([data-theme="dark"]) & {
-		background: var(--color-primary);
-		color: #101010;
 	}
 }
 
@@ -1309,12 +1287,6 @@
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 12px 16px;
-
-	.back,
-	.next {
-		grid-area: auto;
-		justify-self: auto;
-	}
 }
 
 .modalSpacer {
