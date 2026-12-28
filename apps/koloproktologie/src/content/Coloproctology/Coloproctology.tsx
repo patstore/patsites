@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { Layout } from "@components";
-import { highlightText } from "@styles";
 import { Button, ContentContainer, Divider, HeadContent } from "@ui";
 import ColoproctologyHeadContent from "./components/ColoproctologyHeadContent";
 import settings from "@settings";

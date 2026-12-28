@@ -1,3 +1,4 @@
+import fallbackCoverImage from "../images/coloproctology_cover_1_2026.webp";
 import { contentBox, topline } from "@styles";
 import {
 	Button,
@@ -14,6 +15,8 @@ const Coloproctology: React.FC<{ color?: "light" | "white" }> = ({
 	color = "light"
 }) => {
 	const [rssData, setRssData] = useState<any>(null);
+	const coverImage =
+		rssData?.items?.[0]?.enclosure?.url || fallbackCoverImage;
 
 	useEffect(() => {
 		fetch("/api/rss", {
@@ -22,8 +25,20 @@ const Coloproctology: React.FC<{ color?: "light" | "white" }> = ({
 				"Content-Type": "application/json"
 			}
 		})
-			.then((data) => data.json())
-			.then(setRssData);
+			.then((response) => {
+				if (!response.ok) {
+					return null;
+				}
+				return response.json();
+			})
+			.then((data) => {
+				if (Array.isArray(data?.items)) {
+					setRssData(data);
+				}
+			})
+			.catch(() => {
+				setRssData(null);
+			});
 	}, []);
 
 	return (
@@ -52,7 +67,7 @@ const Coloproctology: React.FC<{ color?: "light" | "white" }> = ({
 				>
 					<div css={{ flex: 1 }}>
 						<img
-							src={rssData?.items[0]?.enclosure?.url}
+							src={coverImage}
 							alt="Coloproctology"
 							width={210}
 						/>
