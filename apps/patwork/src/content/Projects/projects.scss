@@ -86,6 +86,9 @@
 	width: auto;
 	height: auto;
 	padding-right: var(--padding-right);
+	@media (max-width: $media-screen) {
+		display: none;
+	}
 }
 
 .projects-intro-mobile {

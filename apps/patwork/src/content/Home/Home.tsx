@@ -25,7 +25,7 @@ const Home = () => {
 		<Layout>
 			<div className="page">
 				<HeadContent />
-				<div className="page-content right align-end">
+				<div className="page-content right align-end justify-end">
 					<ProjectsContent />
 				</div>
 			</div>
