@@ -31,6 +31,11 @@ export type SmoothScrollProps = {
 };
 
 const viewportStyle = (orientation: ScrollOrientation): CSSProperties => ({
+	// Keep the scrollport above a body-pinned transition clone (z-index 1).
+	// Safari traps inner z-index values inside this overflow container.
+	position: "relative",
+	zIndex: 2,
+	isolation: "isolate",
 	height: "100dvh",
 	width: "100%",
 	// 100vw includes the scrollbar and overflows the screen. 100% matches the layout

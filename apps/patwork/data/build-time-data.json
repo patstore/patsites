@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-28T10:40:08.535Z",
+    "generatedAt": "2026-12-28T12:39:33.190Z",
     "projectId": "wDPzX80JYO",
     "moduleCount": 9,
     "states": null,
@@ -1262,6 +1262,14 @@
       "type": "document"
     },
     {
+      "objectId": "4laY6qy0CZ",
+      "originalUrl": "https://uefbsna5l6ijyse42wipewpjwu804d.files-sashido.cloud/5a1c9f67a40cc69eed95b74ead094ad0_team.jpeg",
+      "localPath": "4laY6qy0CZ-Team.jpeg",
+      "filename": "4laY6qy0CZ-Team.jpeg",
+      "type": "image",
+      "thumbnailPath": "thumbnails/4laY6qy0CZ-Team-480w.webp"
+    },
+    {
       "objectId": "2wqHaQO2bN",
       "originalUrl": "https://uefbsna5l6ijyse42wipewpjwu804d.files-sashido.cloud/4eb03e7377171e5f5190c9a67f1d768f_tvstg_04.png",
       "localPath": "2wqHaQO2bN-tvstg_04.png",
@@ -1543,6 +1551,22 @@
     }
   ],
   "images": [
+    {
+      "id": "SW1hZ2U6NGxhWTZxeTBDWg==",
+      "objectId": "4laY6qy0CZ",
+      "categories": [],
+      "file": {
+        "name": "5a1c9f67a40cc69eed95b74ead094ad0_team.jpeg",
+        "url": "https://uefbsna5l6ijyse42wipewpjwu804d.files-sashido.cloud/5a1c9f67a40cc69eed95b74ead094ad0_team.jpeg"
+      },
+      "title": "Team",
+      "description": "",
+      "gallery": null,
+      "connected_elements": [],
+      "translations": null,
+      "filePath": "4laY6qy0CZ-Team.jpeg",
+      "thumbnailPath": "thumbnails/4laY6qy0CZ-Team-480w.webp"
+    },
     {
       "id": "SW1hZ2U6MndxSGFRTzJiTg==",
       "objectId": "2wqHaQO2bN",
@@ -2098,22 +2122,6 @@
   ],
   "articles": [
     {
-      "id": "QXJ0aWNsZTpuNFowQk5pZ2ht",
-      "objectId": "n4Z0BNighm",
-      "categories": null,
-      "title": "Test 02",
-      "description": null,
-      "text": "<p>Test 123</p>",
-      "image": null,
-      "state": "published",
-      "gallery": null,
-      "date": null,
-      "link": null,
-      "slug": "test-02",
-      "data": null,
-      "translations": null
-    },
-    {
       "id": "QXJ0aWNsZTpnN3VQUG92REhH",
       "objectId": "g7uPPovDHG",
       "categories": [],
@@ -2184,24 +2192,6 @@
       "translations": null
     },
     {
-      "id": "QXJ0aWNsZToxZmtrU3g5NmpR",
-      "objectId": "1fkkSx96jQ",
-      "categories": [
-        "x0UKTfJlUs"
-      ],
-      "title": "patwork",
-      "description": "Beschreibung",
-      "text": null,
-      "image": null,
-      "state": "published",
-      "gallery": null,
-      "date": "2025-08-01",
-      "link": null,
-      "slug": "patwork",
-      "data": null,
-      "translations": null
-    },
-    {
       "id": "QXJ0aWNsZTo3Y2xCMmNhZ1dO",
       "objectId": "7clB2cagWN",
       "categories": [
@@ -2211,7 +2201,7 @@
       "title": "Bei Lisa.",
       "description": "Die Webseite eines lokalen Friseursalons in Freiburg St. Georgen. ",
       "text": "<p>Das Haarstudio Bei Lisa. ist ein lokaler Friseursalon in Freiburg St. Georgen. Wir haben die Webseite komplett neu gestaltet um den Salon und das Team besser in Szene zu setzen. Die grundlegende Farbgebung der Seite ist geprägt von der Inneneinrichtung des Salons und dem Farbfilter der Fotografien. Die Presliste und und die Personen können über ein Content Management System verwaltet werden. <a target=\"_blank\" rel=\"nofollow\" href=\"https://haarstudio-marita.de/\"><br></a></p>",
-      "image": "eAvwBxPK9u",
+      "image": "4laY6qy0CZ",
       "state": "published",
       "gallery": [
         "1OfJURsQtF",
@@ -2314,6 +2304,17 @@
     }
   ],
   "forms": [
+    {
+      "id": "Rm9ybTpHR3k2OTJ1Rk1l",
+      "objectId": "GGy692uFMe",
+      "categories": null,
+      "title": "Konfigurator",
+      "text": null,
+      "state": "draft",
+      "gallery": null,
+      "file": null,
+      "label": "Konfigurator"
+    },
     {
       "id": "Rm9ybTp4QXdnNkpCWVVi",
       "objectId": "xAwg6JBYUb",
