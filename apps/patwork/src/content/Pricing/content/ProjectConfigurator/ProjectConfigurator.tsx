@@ -430,7 +430,6 @@ const ProjectConfigurator = () => {
 					<div className={styles.startActions}>
 						<button
 							type="button"
-							className={styles.startButton}
 							onClick={() => openStep(snapshot.step)}
 							disabled={!canStart}
 						>
@@ -438,9 +437,9 @@ const ProjectConfigurator = () => {
 						</button>
 						<button
 							type="button"
-							className={styles.restartButton}
 							disabled={!hasConfiguratorData(snapshot)}
 							onClick={restart}
+							className="light"
 						>
 							{copy.restart}
 						</button>

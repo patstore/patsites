@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-10T10:10:21.277Z",
+    "generatedAt": "2026-12-28T10:23:58.368Z",
     "projectId": "JRxDkaxCoI",
     "moduleCount": 12,
     "states": null,
@@ -2552,6 +2552,38 @@
       "localPath": "MrPokMqzBB-Inkontinez Kongress 2025.pdf",
       "filename": "MrPokMqzBB-Inkontinez Kongress 2025.pdf",
       "type": "document"
+    },
+    {
+      "objectId": "B5Ra5hdBRU",
+      "originalUrl": "https://uefbsna5l6ijyse42wipewpjwu804d.files-sashido.cloud/75cfacd0571e8877ee049824f0f3474a_Merry%20X-Mas%20DGK.jpg",
+      "localPath": "B5Ra5hdBRU-Merry X-Mas DGK.jpg",
+      "filename": "B5Ra5hdBRU-Merry X-Mas DGK.jpg",
+      "type": "image",
+      "thumbnailPath": "thumbnails/B5Ra5hdBRU-Merry X-Mas DGK-480w.webp"
+    },
+    {
+      "objectId": "tuUnjCB2cI",
+      "originalUrl": "https://uefbsna5l6ijyse42wipewpjwu804d.files-sashido.cloud/c045a6c243338cd482e5dfd910feff85_Merry%20X-Mas%20DGK.jpg",
+      "localPath": "tuUnjCB2cI-Merry X-Mas DGK.jpg",
+      "filename": "tuUnjCB2cI-Merry X-Mas DGK.jpg",
+      "type": "image",
+      "thumbnailPath": "thumbnails/tuUnjCB2cI-Merry X-Mas DGK-480w.webp"
+    },
+    {
+      "objectId": "fEB5Cs2Fnn",
+      "originalUrl": "https://uefbsna5l6ijyse42wipewpjwu804d.files-sashido.cloud/8b9e3adf32bc0497f23b3f09cef83f02_Next_2.jpg",
+      "localPath": "fEB5Cs2Fnn-Next_2.jpg",
+      "filename": "fEB5Cs2Fnn-Next_2.jpg",
+      "type": "image",
+      "thumbnailPath": "thumbnails/fEB5Cs2Fnn-Next_2-480w.webp"
+    },
+    {
+      "objectId": "oB1hG70GKD",
+      "originalUrl": "https://uefbsna5l6ijyse42wipewpjwu804d.files-sashido.cloud/a11e870abb30d231e8cfcbf2670f36c6_Nachwuchsinitiative_3_Hinweise.png",
+      "localPath": "oB1hG70GKD-Nachwuchsinitiative_3_Hinweise.png",
+      "filename": "oB1hG70GKD-Nachwuchsinitiative_3_Hinweise.png",
+      "type": "image",
+      "thumbnailPath": "thumbnails/oB1hG70GKD-Nachwuchsinitiative_3_Hinweise-480w.webp"
     },
     {
       "objectId": "beE2CRCKMc",
@@ -5485,6 +5517,62 @@
     }
   ],
   "images": [
+    {
+      "id": "SW1hZ2U6QjVSYTVoZEJSVQ==",
+      "objectId": "B5Ra5hdBRU",
+      "categories": [],
+      "title": "Merry X-Mas DGK.jpg",
+      "description": "",
+      "connected_elements": [],
+      "file": {
+        "name": "75cfacd0571e8877ee049824f0f3474a_Merry X-Mas DGK.jpg",
+        "url": "https://uefbsna5l6ijyse42wipewpjwu804d.files-sashido.cloud/75cfacd0571e8877ee049824f0f3474a_Merry%20X-Mas%20DGK.jpg"
+      },
+      "filePath": "B5Ra5hdBRU-Merry X-Mas DGK.jpg",
+      "thumbnailPath": "thumbnails/B5Ra5hdBRU-Merry X-Mas DGK-480w.webp"
+    },
+    {
+      "id": "SW1hZ2U6dHVVbmpDQjJjSQ==",
+      "objectId": "tuUnjCB2cI",
+      "categories": [],
+      "title": "Merry X-Mas DGK.jpg",
+      "description": "",
+      "connected_elements": [],
+      "file": {
+        "name": "c045a6c243338cd482e5dfd910feff85_Merry X-Mas DGK.jpg",
+        "url": "https://uefbsna5l6ijyse42wipewpjwu804d.files-sashido.cloud/c045a6c243338cd482e5dfd910feff85_Merry%20X-Mas%20DGK.jpg"
+      },
+      "filePath": "tuUnjCB2cI-Merry X-Mas DGK.jpg",
+      "thumbnailPath": "thumbnails/tuUnjCB2cI-Merry X-Mas DGK-480w.webp"
+    },
+    {
+      "id": "SW1hZ2U6ZkVCNUNzMkZubg==",
+      "objectId": "fEB5Cs2Fnn",
+      "categories": [],
+      "title": "Next_2.jpg",
+      "description": "",
+      "connected_elements": [],
+      "file": {
+        "name": "8b9e3adf32bc0497f23b3f09cef83f02_Next_2.jpg",
+        "url": "https://uefbsna5l6ijyse42wipewpjwu804d.files-sashido.cloud/8b9e3adf32bc0497f23b3f09cef83f02_Next_2.jpg"
+      },
+      "filePath": "fEB5Cs2Fnn-Next_2.jpg",
+      "thumbnailPath": "thumbnails/fEB5Cs2Fnn-Next_2-480w.webp"
+    },
+    {
+      "id": "SW1hZ2U6b0IxaEc3MEdLRA==",
+      "objectId": "oB1hG70GKD",
+      "categories": [],
+      "title": "Nachwuchsinitiative_3_Hinweise.png",
+      "description": "",
+      "connected_elements": [],
+      "file": {
+        "name": "a11e870abb30d231e8cfcbf2670f36c6_Nachwuchsinitiative_3_Hinweise.png",
+        "url": "https://uefbsna5l6ijyse42wipewpjwu804d.files-sashido.cloud/a11e870abb30d231e8cfcbf2670f36c6_Nachwuchsinitiative_3_Hinweise.png"
+      },
+      "filePath": "oB1hG70GKD-Nachwuchsinitiative_3_Hinweise.png",
+      "thumbnailPath": "thumbnails/oB1hG70GKD-Nachwuchsinitiative_3_Hinweise-480w.webp"
+    },
     {
       "id": "SW1hZ2U6YmVFMkNSQ0tNYw==",
       "objectId": "beE2CRCKMc",

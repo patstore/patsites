@@ -11,6 +11,7 @@
 	align-items: center;
 	padding-left: var(--padding-left);
 	padding-right: var(--padding-right);
+	background-color: transparent !important;
 }
 
 .head-navigation-content {
@@ -172,6 +173,7 @@
 	letter-spacing: 0.08em;
 	text-transform: lowercase;
 	color: inherit;
+	margin-left: 60px;
 }
 
 .head-navigation-lang-item {

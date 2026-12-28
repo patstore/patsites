@@ -45,6 +45,7 @@
 		padding: 0 var(--padding-left) 0 var(--padding-left);
 		@media (max-width: $media-screen) {
 			padding: 0 0 30px;
+			top: var(--padding-top);
 		}
 	}
 	&.right {
@@ -78,6 +79,9 @@
 	}
 	&.justify-end {
 		justify-content: flex-end;
+		@media (max-width: $media-screen) {
+			justify-content: flex-start;
+		}
 	}
 	@media (max-width: $media-screen) {
 		position: relative;
@@ -116,10 +120,14 @@
 		@media (max-width: $media-screen) {
 			padding: 0;
 		}
+		&.align-self-end {
+			align-self: flex-end;
+		}
+		&.justify-self-end {
+			justify-self: flex-end;
+		}
 	}
-	&.justify-end {
-		justify-content: flex-end;
-	}
+
 	@media (max-width: $media-screen) {
 		flex: 1 1 100%;
 		width: 100%;

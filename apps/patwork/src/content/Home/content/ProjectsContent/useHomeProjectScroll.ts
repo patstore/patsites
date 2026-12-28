@@ -25,7 +25,10 @@ function wheelDistance(event: WheelEvent) {
  * The home page itself does not scroll. Wheel, arrow keys, and the
  * scroll indicator step the project slider instead.
  */
-export function useHomeProjectScroll(onStep: (direction: 1 | -1) => boolean) {
+export function useHomeProjectScroll(
+	onStep: (direction: 1 | -1) => boolean,
+	setUserHasScrolled: (userHasScrolled: boolean) => void
+) {
 	const onStepRef = useRef(onStep);
 	onStepRef.current = onStep;
 
@@ -38,6 +41,7 @@ export function useHomeProjectScroll(onStep: (direction: 1 | -1) => boolean) {
 			if (now < coolUntil) return;
 			const moved = onStepRef.current(direction);
 			if (moved) coolUntil = now + COOLDOWN;
+			setUserHasScrolled(true);
 		};
 
 		const onWheel = (event: WheelEvent) => {

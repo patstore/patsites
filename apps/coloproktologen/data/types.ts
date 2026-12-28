@@ -14,6 +14,7 @@ export interface DownloadedFile {
   filename: string;
   type: "image" | "document";
   thumbnailPath?: string;
+  mediumPath?: string;
 }
 
 export interface EmailClass {
@@ -141,6 +142,7 @@ export interface ImageClass {
   file?: { __typename?: string; name?: string; url: string } | null;
   filePath?: string;
   thumbnailPath?: string;
+  mediumPath?: string;
 }
 
 export interface UserClass {

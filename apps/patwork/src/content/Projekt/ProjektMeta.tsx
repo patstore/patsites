@@ -62,7 +62,7 @@ const ProjektMeta: FC<{ project: ArticleClass }> = ({ project }) => {
 			<div className={styles.metaBody}>
 				<div className={styles.metaIntro}>
 					<p className={styles.kicker}>{copy.website}</p>
-					<h1>{title}</h1>
+					<h1 className="small lowercase">{title}</h1>
 				</div>
 				{url ? (
 					<a

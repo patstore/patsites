@@ -8,20 +8,6 @@
 	background-color: var(--color-bg);
 }
 
-.header:global(.page-header.left) {
-	top: var(--padding-top);
-	align-self: flex-start;
-	justify-content: flex-start;
-	height: auto;
-	min-height: calc(100dvh - var(--padding-top));
-	padding-bottom: 36px;
-	gap: 72px;
-}
-
-.header :global(.headline) {
-	margin-bottom: 0;
-}
-
 .chapterNav {
 	display: flex;
 	flex-direction: column;

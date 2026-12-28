@@ -25,11 +25,14 @@ h1 {
 	&.bold {
 		font-weight: 600;
 	}
-	&.uppercase {
-		text-transform: uppercase;
+	&.lowercase {
+		text-transform: none;
 	}
 	&.margin_bottom {
 		margin-bottom: 120px;
+	}
+	&.small {
+		font-size: calc(24px + 2.4vw);
 	}
 	&.large {
 		font-size: calc(48px + 4.2vw);

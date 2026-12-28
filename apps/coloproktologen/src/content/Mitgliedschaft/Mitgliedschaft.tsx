@@ -1,5 +1,5 @@
 import { Layout } from "@components";
-import { Divider, HeadContent } from "@ui";
+import { HeadContent } from "@ui";
 import React from "react";
 import { Manual, Membership } from "./components";
 import { Coloproctology } from "../Bcd/components";

@@ -109,7 +109,7 @@ const Studio = () => {
 	return (
 		<Layout>
 			<article className={`page ${styles.page}`} id="studio">
-				<header className={`page-header left ${styles.header}`}>
+				<header className={`page-header left justify-end`}>
 					<div className="headline">
 						<h1>{copy.title}</h1>
 						<p>{copy.intro}</p>

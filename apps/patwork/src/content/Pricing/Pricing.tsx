@@ -33,7 +33,7 @@ const Pricing = () => {
 						<p>{copy.intro}</p>
 					</div>
 				</header>
-				<div className="page-content right">
+				<div className="page-content right align-self-end">
 					<ProjectConfigurator />
 				</div>
 			</article>

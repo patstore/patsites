@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-11T12:51:14.723Z",
+    "generatedAt": "2026-12-28T10:20:20.024Z",
     "projectId": "EgRR0prozh",
     "moduleCount": 10,
     "states": null,
@@ -1970,6 +1970,14 @@
       "type": "document"
     },
     {
+      "objectId": "9nq7fr3PwQ",
+      "originalUrl": "https://uefbsna5l6ijyse42wipewpjwu804d.files-sashido.cloud/61f6c9b59eb1853bbf20282f9063ac64_Next_2.jpg",
+      "localPath": "9nq7fr3PwQ-Next_2.jpg",
+      "filename": "9nq7fr3PwQ-Next_2.jpg",
+      "type": "image",
+      "thumbnailPath": "thumbnails/9nq7fr3PwQ-Next_2-480w.webp"
+    },
+    {
       "objectId": "Qe8CmMzThP",
       "originalUrl": "https://uefbsna5l6ijyse42wipewpjwu804d.files-sashido.cloud/3f4115b63b4e96c804215795a050c608_Kongress%20am%20Park%20bei%20Daemmerung.jpg",
       "localPath": "Qe8CmMzThP-Kongress am Park bei Dämmerung.jpg",
@@ -3932,12 +3940,34 @@
   ],
   "locations": [
     {
+      "id": "TG9jYXRpb246RXZOSDBYc1NTSA==",
+      "objectId": "EvNH0XsSSH",
+      "categories": null,
+      "title": "Proktologie in Berlin",
+      "description": "Dr. med. Anais Kohsow",
+      "coordinates": {
+        "latitude": 52.5131394,
+        "longitude": 13.3943386
+      },
+      "data": {
+        "strasse": "Taubenstraße 20",
+        "plz": "10117",
+        "ort": "Berlin",
+        "tel": "03020607731",
+        "fax": "03020607739",
+        "email": "kontakt@proktologie-in-berlin.de"
+      }
+    },
+    {
       "id": "TG9jYXRpb246eEtSQzhKQVZURQ==",
       "objectId": "xKRC8JAVTE",
       "categories": null,
       "title": "Asklepios Klinikum Bad Abbach",
       "description": null,
-      "coordinates": null,
+      "coordinates": {
+        "latitude": 48.92672770000001,
+        "longitude": 12.055058599999999
+      },
       "data": {
         "strasse": "Kaiser-Karl V.-Allee 3",
         "plz": "93077",
@@ -19205,6 +19235,21 @@
   ],
   "entrys": [
     {
+      "id": "RW50cnk6dFR6dnNVVWJrTA==",
+      "objectId": "tTzvsUUbkL",
+      "categories": [
+        "hSXInJfDmK"
+      ],
+      "title": " GKV-Beitragssatzstabilisierung und Notfallreform",
+      "description": "Beitragsstabilisierungsgesetz und Hybrid-DRG 2027",
+      "text": "<p>Die Umsetzung des Beitragsstabilisierungsgesetzes ist weiterhin offen. Für die Hybrid-DRG liegt eine neue Vergütungsvereinbarung für 2027 vor, die zwischen Eingriffen mit und ohne Übernachtung unterscheidet. Im Mitgliederbereich erfahren Sie, welche Änderungen für die Koloproktologie relevant sind und welche Fragen zur Abrechnung noch offen sind.<br><br><strong>Mitglied im BCD?</strong><br>Jetzt einloggen und die Informationen im Mitgliederbereich abrufen.</p><p><strong>Noch kein Mitglied?</strong><br>Profitieren Sie von aktuellen berufspolitischen Informationen, praxisrelevanten Arbeitshilfen und weiteren Leistungen des BCD.</p><p><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://coloproktologen.de/mitgliedschaft/\"><strong>Mehr über die Mitgliedschaft erfahren</strong></a></p>",
+      "image": null,
+      "date": "2026-12-11",
+      "link": null,
+      "documents": null,
+      "file": null
+    },
+    {
       "id": "RW50cnk6OVZPWVh6Ujd6WA==",
       "objectId": "9VOYXzR7zX",
       "categories": [
@@ -20446,6 +20491,21 @@
   ],
   "webpages": [],
   "images": [
+    {
+      "id": "SW1hZ2U6OW5xN2ZyM1B3UQ==",
+      "objectId": "9nq7fr3PwQ",
+      "categories": [],
+      "title": "Next_2.jpg",
+      "description": "",
+      "text": null,
+      "connected_elements": [],
+      "file": {
+        "name": "61f6c9b59eb1853bbf20282f9063ac64_Next_2.jpg",
+        "url": "https://uefbsna5l6ijyse42wipewpjwu804d.files-sashido.cloud/61f6c9b59eb1853bbf20282f9063ac64_Next_2.jpg"
+      },
+      "filePath": "9nq7fr3PwQ-Next_2.jpg",
+      "thumbnailPath": "thumbnails/9nq7fr3PwQ-Next_2-480w.webp"
+    },
     {
       "id": "SW1hZ2U6UWU4Q21NelRoUA==",
       "objectId": "Qe8CmMzThP",

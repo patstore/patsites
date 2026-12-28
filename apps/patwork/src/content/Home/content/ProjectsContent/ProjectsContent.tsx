@@ -110,6 +110,7 @@ const ProjectsContent = () => {
 	const viewportRef = useRef<HTMLDivElement>(null);
 	const programmatic = useRef(false);
 	const drag = useRef({ x: 0, y: 0, moved: false });
+	const [userHasScrolled, setUserHasScrolled] = useState(false);
 
 	countRef.current = count;
 	isMobileRef.current = isMobile;
@@ -144,7 +145,17 @@ const ProjectsContent = () => {
 		return true;
 	}, []);
 
-	useHomeProjectScroll(step);
+	useHomeProjectScroll(step, setUserHasScrolled);
+
+	useEffect(() => {
+		const timeout = setTimeout(() => {
+			if (activeIndex < count - 1 && !userHasScrolled) {
+				step(+1);
+			}
+		}, 4000);
+
+		return () => clearTimeout(timeout);
+	}, [activeIndex, count, userHasScrolled]);
 
 	useEffect(() => {
 		if (count === 0) return;
@@ -223,9 +234,6 @@ const ProjectsContent = () => {
 		</p>
 	);
 
-	console.log({ activeIndex });
-	console.log({ current, total });
-
 	return (
 		<>
 			<section
@@ -234,6 +242,11 @@ const ProjectsContent = () => {
 			>
 				<div className={styles.meta}>{titleNode}</div>
 				<div className={styles.frame}>
+					<div className={styles.desktop_counter_container}>
+						<p>
+							{current} / {total}
+						</p>
+					</div>
 					<div
 						ref={viewportRef}
 						className={styles.viewport}
@@ -263,12 +276,7 @@ const ProjectsContent = () => {
 					</div>
 				</div>
 			</section>
-			<Footer
-				fixed={[true, true]}
-				current={current}
-				total={total}
-				counterLabel={counterLabel}
-			/>
+			<Footer fixed={[true, true]} />
 		</>
 	);
 };

@@ -5,8 +5,12 @@ import { Button, ContentContainer, Divider, HeadContent } from "@ui";
 import ColoproctologyHeadContent from "./components/ColoproctologyHeadContent";
 import settings from "@settings";
 
+const FALLBACK_COVER_IMAGE = "/coloproctology_cover_1_2026.webp";
+
 const Coloproctology: React.FC = () => {
 	const [rssData, setRssData] = useState<any>(null);
+	const coverImage =
+		rssData?.items?.[0]?.enclosure?.url || FALLBACK_COVER_IMAGE;
 
 	useEffect(() => {
 		fetch("/api/rss", {
@@ -15,8 +19,20 @@ const Coloproctology: React.FC = () => {
 				"Content-Type": "application/json"
 			}
 		})
-			.then((data) => data.json())
-			.then(setRssData);
+			.then((response) => {
+				if (!response.ok) {
+					return null;
+				}
+				return response.json();
+			})
+			.then((data) => {
+				if (Array.isArray(data?.items)) {
+					setRssData(data);
+				}
+			})
+			.catch(() => {
+				setRssData(null);
+			});
 	}, []);
 
 	return (
@@ -24,7 +40,7 @@ const Coloproctology: React.FC = () => {
 			<HeadContent
 				title="Coloproctology"
 				subtitle="Das Verbandsorgan der DGK und BCD."
-				image={rssData?.items[0]?.enclosure?.url}
+				image={coverImage}
 				content={<ColoproctologyHeadContent />}
 			/>
 			<ContentContainer largeBackground={settings.colors.light}>

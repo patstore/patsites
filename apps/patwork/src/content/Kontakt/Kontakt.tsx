@@ -3,6 +3,7 @@ import { kontaktCopy } from "./copy";
 import { useLocaleStore } from "@/i18n/locale";
 import ContactForm from "./components/ContactForm";
 import styles from "./Kontakt.module.scss";
+import portraitUrl from "./images/redde_bw.jpg";
 
 const Kontakt = () => {
 	const locale = useLocaleStore((state) => state.locale);
@@ -14,6 +15,14 @@ const Kontakt = () => {
 					<div className="headline">
 						<h1>{copy.title}</h1>
 						<p>{copy.intro}</p>
+						<div className={styles.portrait_container}>
+							<img
+								src={portraitUrl}
+								alt="Patrick Hanke"
+								className={styles.portrait}
+							/>
+							<h3>Patrick Hanke</h3>
+						</div>
 					</div>
 					<dl className="details w-100">
 						<div className="detail">
