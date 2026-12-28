@@ -20,15 +20,7 @@ const Pricing = () => {
 								locale === "de" ? copy.title : undefined
 							}
 						>
-							{locale === "de" ? (
-								<>
-									Projekt
-									<wbr />
-									konfigurator
-								</>
-							) : (
-								copy.title
-							)}
+							{locale === "de" ? <>Konfigurator</> : copy.title}
 						</h1>
 						<p>{copy.intro}</p>
 					</div>

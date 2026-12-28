@@ -14,6 +14,7 @@ import {
 } from "./content";
 import { studioCopy } from "./copy";
 import styles from "./Studio.module.scss";
+import portraitUrl from "./images/redde_bw.jpg";
 
 const chapterIds = ["about", "services", "faq"] as const;
 
@@ -114,7 +115,7 @@ const Studio = () => {
 						<h1>{copy.title}</h1>
 						<p>{copy.intro}</p>
 					</div>
-					<nav
+					{/* <nav
 						className={styles.chapterNav}
 						aria-label={copy.navLabel}
 					>
@@ -136,10 +137,18 @@ const Studio = () => {
 								</button>
 							);
 						})}
-					</nav>
+					</nav> */}
+					<figure className={styles.portrait}>
+						<figcaption>Patrick Hanke</figcaption>
+						<img
+							src={portraitUrl}
+							alt="Patrick Hanke"
+							width={220}
+							height={260}
+						/>
+					</figure>
 				</header>
 				<div className={`page-content right ${styles.content}`}>
-					<StudioIntro />
 					<AboutContent />
 					<Leistungen />
 					<Faq />

@@ -12,7 +12,7 @@ const StudioCta = () => {
 			<h2 id="studio-cta-heading" className={styles.ctaTitle}>
 				{copy.ctaTitle}
 			</h2>
-			<p>
+			<p className="large">
 				{copy.ctaBefore} <Link to="/kontakt">{copy.ctaContact}</Link>{" "}
 				{copy.ctaMiddle}{" "}
 				<Link to="/preise">{copy.ctaConfigurator}</Link>

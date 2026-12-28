@@ -12,7 +12,7 @@ export const kontaktCopy = {
 		phone: "+49 151 64716453",
 		phoneHref: "tel:+4915164716453",
 		formIntroText:
-			"Schreibe uns eine Nachricht mit Namen, Email und dem Vorhaben. Wir freuen uns so schnell wie möglich zu antworten.",
+			"Schreibe uns eine Nachricht mit Namen, Email und dem Vorhaben. Ich freue mich so schnell wie möglich zu antworten.",
 		text: "Text",
 		textPlaceholder: "Deine Nachricht ...",
 		emailPlaceholder: "name@email.de",
@@ -41,7 +41,7 @@ export const kontaktCopy = {
 		phone: "+49 151 64716453",
 		phoneHref: "tel:+4915164716453",
 		formIntroText:
-			"Write us a message with your name, email, and what you have in mind. We look forward to replying as soon as we can.",
+			"Write us a message with your name, email, and what you have in mind. I look forward to replying as soon as I can.",
 		text: "Text",
 		textPlaceholder: "Your message ...",
 		emailPlaceholder: "name@email.com",

@@ -131,7 +131,7 @@ export type ConfiguratorCopy = {
 
 const de: ConfiguratorCopy = {
 	title: "Konfigurator",
-	intro: "Trage rechts Daten über dein Projekt ein und starte den Konfigurator.",
+	intro: "Trage rechts Daten über dein Projekt ein und starte den Konfigurator. Wähle die Punkte aus, die zu deiner Webseite oder deinem Projekt passen. Am Ende erhälst du eine Einschätzung für den Umfang und die Kosten.",
 	stepOf: (step) => `Schritt ${String(step).padStart(2, "0")} / 06`,
 	back: "Zurück",
 	next: "Weiter",
@@ -423,7 +423,7 @@ const de: ConfiguratorCopy = {
 
 const en: ConfiguratorCopy = {
 	title: "Configurator",
-	intro: "The configurator records what the website needs to carry. Goals, interactions, and features add up to a size, the basis for the next conversation.",
+	intro: "Enter the data about your project on the right and start the configurator. Select the points that fit your website or project. At the end you will receive an estimate for the scope and costs.",
 	stepOf: (step) => `Step ${String(step).padStart(2, "0")} / 06`,
 	back: "Back",
 	next: "Next",
