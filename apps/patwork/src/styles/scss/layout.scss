@@ -45,7 +45,7 @@
 		padding: 0 var(--padding-left) 0 var(--padding-left);
 		@media (max-width: $media-screen) {
 			padding: 0 0 30px;
-			top: var(--padding-top);
+			top: 30px;
 		}
 	}
 	&.right {
