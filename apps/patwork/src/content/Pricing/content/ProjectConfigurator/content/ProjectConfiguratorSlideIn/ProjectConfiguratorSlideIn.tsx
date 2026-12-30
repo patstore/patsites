@@ -25,13 +25,15 @@ const ProjectConfiguratorSlideIn = ({
 	const configurator = configuratorCopy[locale];
 	const tag =
 		contentKey && isPricingTag(contentKey) ? copy.tags[contentKey] : null;
-	const title = tag?.title ?? copy.infoTitle;
+	const monthlyFee = contentKey === "monthlyFee" ? copy.monthlyFee : null;
+	const title = monthlyFee?.title ?? tag?.title ?? copy.infoTitle;
+	const explanation = monthlyFee?.explanation ?? tag?.explanation ?? null;
 
 	return (
 		<SlideIn isOpen={isOpen} setIsOpen={setIsOpen} title={title}>
-			{tag ? (
+			{explanation ? (
 				<div className={styles.body}>
-					<p className={styles.explanation}>{tag.explanation}</p>
+					<p className={styles.explanation}>{explanation}</p>
 				</div>
 			) : (
 				<InfoPanel copy={configurator} brief={brief} />

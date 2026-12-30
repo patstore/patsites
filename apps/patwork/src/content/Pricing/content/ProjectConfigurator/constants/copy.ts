@@ -114,6 +114,8 @@ export type ConfiguratorCopy = {
 		forms: (count: number) => string;
 		custom: string;
 		shop: string;
+		monthlyFee: string;
+		estimateNote: string;
 		modules: Record<string, string>;
 		tags: Record<PricingTag, string>;
 		tagHelp: Record<PricingTag, string>;
@@ -159,7 +161,7 @@ const de: ConfiguratorCopy = {
 	startButton: "Konfigurator starten",
 	restart: "Neu starten",
 	planner: "Projektplaner",
-	printPdf: "Print PDF",
+	printPdf: "Drucken",
 	descriptions: {
 		goals: {
 			represent: "Ein klarer Auftritt für das Unternehmen.",
@@ -358,7 +360,7 @@ const de: ConfiguratorCopy = {
 	},
 	pricing: {
 		summary: "Zusammenfassung",
-		basePrice: "Basispreis",
+		basePrice: "Element",
 		included: "inklusive",
 		from: "von",
 		to: "bis",
@@ -370,6 +372,9 @@ const de: ConfiguratorCopy = {
 		forms: (count) => `${count} Formulare.`,
 		custom: "Individuelle Bausteine",
 		shop: "Ein Webshop ist ausgewählt.",
+		monthlyFee: `Monatliche Gebühr:`,
+		estimateNote:
+			"Die angezeigten Preise sind unverbindliche Richtwerte und dienen ausschließlich der ersten Orientierung. Sie stellen kein verbindliches Angebot dar. Der tatsächliche Endpreis kann je nach individuellen Gegebenheiten abweichen und wird nach genauerer Betrachtung der Anforderungen festgelegt.",
 		modules: {
 			home: "Home",
 			imprint: "Impressum",
@@ -452,7 +457,7 @@ const en: ConfiguratorCopy = {
 	startButton: "Start configurator",
 	restart: "Restart",
 	planner: "Project Planner",
-	printPdf: "Print PDF",
+	printPdf: "Print",
 	descriptions: {
 		goals: {
 			represent: "A clear presence for the business.",
@@ -651,7 +656,7 @@ const en: ConfiguratorCopy = {
 	},
 	pricing: {
 		summary: "Summary",
-		basePrice: "Base price",
+		basePrice: "Element",
 		included: "included",
 		from: "from",
 		to: "to",
@@ -663,6 +668,9 @@ const en: ConfiguratorCopy = {
 		forms: (count) => `${count} forms.`,
 		custom: "Custom elements",
 		shop: "A webshop is selected.",
+		monthlyFee: `Monthly fee:`,
+		estimateNote:
+			"The prices shown are non-binding guide values and are intended solely for initial orientation. They do not constitute a binding offer. The actual final price may differ depending on the individual circumstances and will be set after a closer review of the requirements.",
 		modules: {
 			home: "Home",
 			imprint: "Imprint",

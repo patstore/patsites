@@ -4,15 +4,10 @@ export const START_PRICE_NO_DESIGN = 1250;
 export const DISCOUNT_PERCENT = 5;
 export const BASIC_DURATION = 24;
 export const BASIC_DURATION_NO_DESIGN = 16;
-export const WEEKLY_CAPACITY = 12;
+export const WEEKLY_CAPACITY = 8;
 
 export type PricingTag =
-	| "page"
-	| "subpages"
-	| "cms"
-	| "form"
-	| "custom"
-	| "shop";
+	"page" | "subpages" | "cms" | "form" | "custom" | "shop";
 
 export type ModuleHours = number | "included";
 
@@ -130,7 +125,7 @@ export const PRICING_MODULES: PricingModule[] = [
 	{
 		id: "events",
 		functions: ["eventPage"],
-		website: 8,
+		website: 6,
 		configuration: 4,
 		variability: 1.5,
 		tags: ["cms", "page", "subpages", "form"]
@@ -139,7 +134,7 @@ export const PRICING_MODULES: PricingModule[] = [
 		id: "email",
 		functions: ["newsletter"],
 		website: 0,
-		configuration: 8,
+		configuration: 4,
 		variability: 1.2,
 		tags: ["cms", "form"]
 	},
@@ -147,7 +142,7 @@ export const PRICING_MODULES: PricingModule[] = [
 		id: "businessSeo",
 		disabled: true,
 		website: 0,
-		configuration: 8,
+		configuration: 4,
 		variability: 1.2,
 		tags: ["cms"]
 	},
@@ -156,7 +151,7 @@ export const PRICING_MODULES: PricingModule[] = [
 		goals: ["multilingual"],
 		functions: ["multilingual"],
 		website: 1,
-		configuration: 4,
+		configuration: 2,
 		variability: 2,
 		tags: ["cms"]
 	},
@@ -164,7 +159,7 @@ export const PRICING_MODULES: PricingModule[] = [
 		id: "search",
 		functions: ["search"],
 		website: 8,
-		configuration: 2,
+		configuration: 1,
 		variability: 1.5,
 		tags: ["page"]
 	},
@@ -173,14 +168,14 @@ export const PRICING_MODULES: PricingModule[] = [
 		functions: ["portal"],
 		website: 12,
 		configuration: 4,
-		variability: 2,
+		variability: 1.8,
 		tags: ["cms", "subpages"]
 	},
 	{
 		id: "booking",
 		functions: ["booking"],
 		website: 8,
-		configuration: 6,
+		configuration: 4,
 		variability: 1.6,
 		tags: ["page", "subpages", "cms", "form"]
 	},
@@ -196,7 +191,7 @@ export const PRICING_MODULES: PricingModule[] = [
 		id: "shop",
 		functions: ["ecommerce"],
 		website: 28,
-		configuration: 28,
+		configuration: 18,
 		variability: 1.6,
 		tags: ["custom", "shop", "cms", "form"]
 	}

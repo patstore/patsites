@@ -53,7 +53,7 @@
 	position: relative;
 	width: 100%;
 	margin-block: auto;
-	padding: 8px 20px 28px;
+	padding: 8px 12px 28px;
 
 	fieldset {
 		margin: 0;
@@ -65,6 +65,9 @@
 		display: flex;
 		flex-direction: column;
 		gap: 8px;
+		@media (max-width: $media-screen) {
+			padding: 0px;
+		}
 	}
 
 	legend {
@@ -545,6 +548,9 @@
 	background: var(--color-bg);
 	border-radius: var(--border-radius);
 	padding: 12px;
+	@media (max-width: $media-screen) {
+		padding: 0px;
+	}
 }
 
 .label {
@@ -784,6 +790,7 @@
 
 .pricingHead {
 	display: flex;
+	flex-wrap: wrap;
 	align-items: baseline;
 	justify-content: space-between;
 	gap: 16px;
@@ -810,6 +817,15 @@
 .pricingDiscount {
 	font-weight: 500;
 	color: var(--color-darkgrey);
+}
+
+.pricingTableWrap {
+	width: 100%;
+	max-width: 100%;
+}
+
+.pricingTagsMobile {
+	display: none;
 }
 
 .pricingTable {
@@ -899,6 +915,16 @@
 		margin: 0;
 		max-width: none;
 	}
+}
+
+.pricingEstimateNote {
+	margin: 0;
+	max-width: none;
+	padding: 14px 16px;
+	background: var(--color-primary);
+	color: var(--color-dark);
+	font-size: var(--font-size-semismall);
+	line-height: 1.45;
 }
 
 .groupTitle {
@@ -1258,6 +1284,10 @@
 	padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
 	border-top: var(--border-width) solid var(--color-border);
 	background: var(--color-bg);
+	@media (max-width: $media-screen) {
+		flex-direction: column;
+		align-items: stretch;
+	}
 }
 
 .modalMessages {
@@ -1284,9 +1314,48 @@
 
 .modalActions {
 	display: flex;
-	flex-wrap: wrap;
+	// flex-wrap: wrap;
 	align-items: center;
 	gap: 12px 16px;
+	@media (max-width: $media-screen) {
+		flex-direction: column;
+		align-items: stretch;
+	}
+}
+
+.monthlyFee {
+	display: flex;
+	flex-direction: row;
+	gap: 4px;
+	align-items: center;
+	justify-content: space-between;
+	background: var(--color-light);
+	padding: 12px;
+
+	p {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+	}
+}
+
+.monthlyFeeInfo {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 18px;
+	height: 18px;
+	padding: 0;
+	border: 1px solid var(--color-border);
+	border-radius: 50%;
+	background: transparent;
+	color: inherit;
+	cursor: pointer;
+}
+.submitButton {
+	@media (max-width: $media-screen) {
+		width: 100%;
+	}
 }
 
 .modalSpacer {
@@ -1302,8 +1371,68 @@
 		font-size: 18px;
 	}
 
+	.progress {
+		flex-direction: row;
+		align-items: center;
+	}
+
+	.step {
+		display: flex;
+		flex: 1 1 0;
+		justify-content: center;
+		width: auto;
+		padding: 4px 0;
+	}
+
+	.stepCopy {
+		display: none;
+	}
+
+	.marker {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		align-self: center;
+		width: 100%;
+	}
+
+	.connector {
+		top: 50%;
+		bottom: auto;
+		left: calc(50% + 14px);
+		width: calc(100% - 28px);
+		height: 2px;
+		transform: translateY(-50%);
+	}
+
+	.rail,
 	.modal .rail {
-		max-height: 34dvh;
+		max-height: none;
+		overflow: visible;
+		padding: 12px 16px;
+	}
+
+	.pricingTableWrap {
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+
+	.pricingTable {
+		width: 100%;
+		max-width: 100%;
+	}
+
+	.pricingTagsCell {
+		display: none;
+	}
+
+	.pricingTagsMobile {
+		display: block;
+		margin-top: 6px;
+	}
+
+	.pricingTable td:first-child {
+		white-space: normal;
 	}
 
 	.modalSpacer {
@@ -1361,6 +1490,7 @@
 	.modalBar,
 	.honeypot,
 	.tagHelp,
+	.monthlyFeeInfo,
 	.stepLead {
 		display: none !important;
 	}
@@ -1394,4 +1524,11 @@
 		print-color-adjust: exact;
 		-webkit-print-color-adjust: exact;
 	}
+}
+
+.divider {
+	width: 100%;
+	height: 1px;
+	background: var(--color-border);
+	margin: 12px 0;
 }

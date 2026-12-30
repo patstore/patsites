@@ -253,7 +253,7 @@ const ProjectConfigurator = () => {
 								<div className={styles.modalActions}>
 									<button
 										type="button"
-										className={styles.back}
+										className={"light"}
 										onClick={() => {
 											if (snapshot.step > 1) {
 												data.setStep(
@@ -266,6 +266,15 @@ const ProjectConfigurator = () => {
 									>
 										{copy.back}
 									</button>
+									{snapshot.step === 6 && (
+										<button
+											type="button"
+											onClick={download}
+											disabled={!complete}
+										>
+											{copy.printPdf}
+										</button>
+									)}
 								</div>
 
 								<div className={styles.modalMessages}>
@@ -306,27 +315,9 @@ const ProjectConfigurator = () => {
 											{copy.next}
 										</button>
 									) : (
-										<div className={styles.modalActions}>
-											<button
-												type="button"
-												onClick={download}
-												disabled={!complete}
-											>
-												{copy.printPdf}
-											</button>
-											<button
-												type="button"
-												className={styles.next}
-												onClick={() =>
-													void sendInquiry()
-												}
-												disabled={!complete || sending}
-											>
-												{sending
-													? copy.submit.sending
-													: copy.submit.send}
-											</button>
-										</div>
+										<div
+											className={styles.modalActions}
+										></div>
 									)}
 								</div>
 								<div
@@ -346,6 +337,20 @@ const ProjectConfigurator = () => {
 										}
 									/>
 								</div>
+								{snapshot.step === 6 && (
+									<div>
+										<button
+											type="button"
+											className={styles.submitButton}
+											onClick={() => void sendInquiry()}
+											disabled={!complete || sending}
+										>
+											{sending
+												? copy.submit.sending
+												: copy.submit.send}
+										</button>
+									</div>
+								)}
 							</div>
 							<ProjectConfiguratorSlideIn
 								isOpen={slideOpen}

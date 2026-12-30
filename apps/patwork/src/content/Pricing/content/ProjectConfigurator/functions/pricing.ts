@@ -51,7 +51,19 @@ export type PricingResult = {
 	forms: number;
 	customItems: string[];
 	hasShop: boolean;
+	monthlyFee: {
+		amount: number;
+		plus: boolean;
+	};
 };
+
+/** Monthly hosting fee from the configuration hours. */
+export function monthlyFeeFor(configurationHours: number) {
+	if (configurationHours <= 3) return { amount: 6, plus: false };
+	if (configurationHours <= 6) return { amount: 12, plus: false };
+	if (configurationHours <= 12) return { amount: 18, plus: false };
+	return { amount: 24, plus: true };
+}
 
 function hoursOf(value: PricingModule["website"]) {
 	return value === "included" ? 0 : value;
@@ -138,9 +150,8 @@ export function calculatePricing(data: ConfiguratorData): PricingResult {
 		(module) => module.id === "categories"
 	);
 	if (categories && moduleActive(categories, data, activeIds)) {
-		const selected = categories.countFrom?.filter((id) =>
-			activeIds.has(id)
-		).length ?? 0;
+		const selected =
+			categories.countFrom?.filter((id) => activeIds.has(id)).length ?? 0;
 		const configurationHours = selected * hoursOf(categories.configuration);
 		modules.push({
 			id: categories.id,
@@ -149,10 +160,7 @@ export function calculatePricing(data: ConfiguratorData): PricingResult {
 			configurationHours,
 			variability: categories.variability,
 			website: rangeFor(0, categories.variability),
-			configuration: rangeFor(
-				configurationHours,
-				categories.variability
-			),
+			configuration: rangeFor(configurationHours, categories.variability),
 			combined: rangeFor(configurationHours, categories.variability),
 			custom: false,
 			shop: false
@@ -167,6 +175,7 @@ export function calculatePricing(data: ConfiguratorData): PricingResult {
 		(sum, module) => sum + module.configurationHours,
 		0
 	);
+
 	const websiteUndiscounted = modules.reduce(
 		(sum, module) => addRange(sum, module.website),
 		{ min: startPrice, max: startPrice }
@@ -210,6 +219,7 @@ export function calculatePricing(data: ConfiguratorData): PricingResult {
 		customItems: modules
 			.filter((module) => module.custom)
 			.map((module) => module.id),
-		hasShop: modules.some((module) => module.shop)
+		hasShop: modules.some((module) => module.shop),
+		monthlyFee: monthlyFeeFor(configurationHours)
 	};
 }

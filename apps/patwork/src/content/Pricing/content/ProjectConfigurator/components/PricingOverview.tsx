@@ -1,6 +1,8 @@
+import { Info } from "lucide-react";
 import type { Locale } from "@/i18n/locale";
 import type { ConfiguratorCopy } from "../constants/copy";
 import type { PricingTag } from "../constants/pricing";
+import type { SlideInKey } from "../content";
 import { calculatePricing, type PriceRange } from "../functions/pricing";
 import type { ConfiguratorData } from "../types";
 import styles from "../ProjectConfigurator.module.scss";
@@ -9,7 +11,7 @@ type PricingOverviewProps = {
 	copy: ConfiguratorCopy;
 	data: ConfiguratorData;
 	locale: Locale;
-	onExplainTag: (tag: PricingTag) => void;
+	onExplainTag: (key: SlideInKey) => void;
 };
 
 function formatEuro(value: number, locale: Locale) {
@@ -82,12 +84,15 @@ const PricingOverview = ({
 		pricing.website.discountPercent,
 		pricing.configuration.discountPercent
 	);
+	const monthlyFee = `${formatEuro(pricing.monthlyFee.amount, locale)}${
+		pricing.monthlyFee.plus ? "+" : ""
+	}`;
 
 	return (
 		<div className={styles.pricingOverview}>
 			<section className={styles.pricingCategory}>
 				<header className={styles.pricingHead}>
-					<h4>{copy.pricing.summary}</h4>
+					<h4>{copy.pricing.summary}</h4> <br />
 					<p className={styles.pricingHeadPrice}>
 						{discount ? (
 							<span className={styles.pricingDiscount}>
@@ -97,44 +102,63 @@ const PricingOverview = ({
 						<span>{formatRange(pricing.total, locale, copy)}</span>
 					</p>
 				</header>
-				<table className={styles.pricingTable}>
-					<thead>
-						<tr>
-							<th>{copy.pricing.basePrice}</th>
-							<th />
-							<th>{copy.pricing.total}</th>
-						</tr>
-					</thead>
-					<tbody>
-						{pricing.modules.map((module) => (
-							<tr key={module.id}>
-								<td scope="row">
-									{copy.pricing.modules[module.id] ??
-										module.id}
-								</td>
+				<div className={styles.pricingTableWrap}>
+					<table className={styles.pricingTable}>
+						<thead>
+							<tr>
+								<th>{copy.pricing.basePrice}</th>
+								<th className={styles.pricingTagsCell} />
+								<th>{copy.pricing.total}</th>
+							</tr>
+						</thead>
+						<tbody>
+							{pricing.modules.map((module) => (
+								<tr key={module.id}>
+									<td scope="row">
+										<span>
+											{copy.pricing.modules[module.id] ??
+												module.id}
+										</span>
+										<div
+											className={styles.pricingTagsMobile}
+										>
+											<TagList
+												tags={module.tags}
+												copy={copy}
+												onExplainTag={onExplainTag}
+											/>
+										</div>
+									</td>
+									<td className={styles.pricingTagsCell}>
+										<TagList
+											tags={module.tags}
+											copy={copy}
+											onExplainTag={onExplainTag}
+										/>
+									</td>
+									<td>
+										{formatRange(
+											module.combined,
+											locale,
+											copy
+										)}
+									</td>
+								</tr>
+							))}
+						</tbody>
+						<tfoot>
+							<tr>
 								<td>
-									<TagList
-										tags={module.tags}
-										copy={copy}
-										onExplainTag={onExplainTag}
-									/>
+									<span>{copy.pricing.total}</span>
 								</td>
+								<td className={styles.pricingTagsCell} />
 								<td>
-									{formatRange(module.combined, locale, copy)}
+									{formatRange(pricing.total, locale, copy)}
 								</td>
 							</tr>
-						))}
-					</tbody>
-					<tfoot>
-						<tr>
-							<td>
-								<span>{copy.pricing.total}</span>
-							</td>
-							<td />
-							<td>{formatRange(pricing.total, locale, copy)}</td>
-						</tr>
-					</tfoot>
-				</table>
+						</tfoot>
+					</table>
+				</div>
 			</section>
 			<section className={styles.pricingSummary}>
 				<p className={styles.pricingTotal}>
@@ -158,7 +182,24 @@ const PricingOverview = ({
 					</p>
 				) : null}
 				{pricing.hasShop ? <p>{copy.pricing.shop}</p> : null}
+				<div className={styles.monthlyFee}>
+					<p>
+						{copy.pricing.monthlyFee}
+						<button
+							type="button"
+							className={styles.monthlyFeeInfo}
+							aria-label={copy.pricing.monthlyFee}
+							onClick={() => onExplainTag("monthlyFee")}
+						>
+							<Info size={14} aria-hidden="true" />
+						</button>
+					</p>
+					<p>{monthlyFee}</p>
+				</div>
 			</section>
+			<p className={styles.pricingEstimateNote}>
+				{copy.pricing.estimateNote}
+			</p>
 		</div>
 	);
 };

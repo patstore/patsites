@@ -1,10 +1,14 @@
 import type { Locale } from "@/i18n/locale";
 import type { PricingTag } from "../../../constants/pricing";
 
-export type SlideInKey = "info" | PricingTag;
+export type SlideInKey = "info" | "monthlyFee" | PricingTag;
 
 export type SlideInCopy = {
 	infoTitle: string;
+	monthlyFee: {
+		title: string;
+		explanation: string;
+	};
 	tags: Record<
 		PricingTag,
 		{
@@ -16,6 +20,11 @@ export type SlideInCopy = {
 
 const de: SlideInCopy = {
 	infoTitle: "Projektkonfigurator",
+	monthlyFee: {
+		title: "Monatliche Gebühr",
+		explanation:
+			"Die monatlichen Gebühren ergeben sich aus den erwartet Inhaltselementen des Content Management Systems, deren Pflegeaufwand variieren kann. Ein weiterer Faktor ist die Anzahl der aktiven passive Nutzer des Systems, beispielsweise durch einen E-Mail Newsletter oder einen Nutzerbereich."
+	},
 	tags: {
 		page: {
 			title: "1 Seite",
@@ -52,6 +61,11 @@ const de: SlideInCopy = {
 
 const en: SlideInCopy = {
 	infoTitle: "Project configurator",
+	monthlyFee: {
+		title: "Monthly fee",
+		explanation:
+			"The monthly fees come from the expected content elements of the content management system, whose maintenance effort can vary. Another factor is the number of active and passive users of the system, for example through an email newsletter or a user area."
+	},
 	tags: {
 		page: {
 			title: "1 page",
@@ -89,5 +103,5 @@ const en: SlideInCopy = {
 export const slideInCopy: Record<Locale, SlideInCopy> = { de, en };
 
 export function isPricingTag(key: SlideInKey): key is PricingTag {
-	return key !== "info";
+	return key !== "info" && key !== "monthlyFee";
 }

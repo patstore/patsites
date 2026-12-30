@@ -10,7 +10,8 @@ type InfoPanelProps = {
 const InfoPanel = ({ copy, brief }: InfoPanelProps) => {
 	return (
 		<div className={styles.infoBody}>
-			<p>{copy.intro}</p>
+			{/* <p>{copy.intro}</p> */}
+			<div className={styles.divider}></div>
 			{brief.scale ? (
 				<div className={styles.scale}>
 					<p className={styles.scaleValue}>{brief.scale}</p>

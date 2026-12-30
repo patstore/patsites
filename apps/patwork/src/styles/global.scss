@@ -279,6 +279,9 @@ button {
 		padding: 8px 16px;
 		font-size: var(--font-size-semismall);
 	}
+	@media (max-width: $media-screen) {
+		padding: 9px 18px;
+	}
 }
 
 button:hover {

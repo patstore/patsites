@@ -42,6 +42,7 @@ const Pagination = ({
 						className={className}
 						disabled={!clickable}
 						aria-current={step === currentStep ? "step" : undefined}
+						aria-label={item.title}
 						onClick={() => {
 							if (!clickable) return;
 							setStep(step);
